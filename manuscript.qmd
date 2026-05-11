@@ -1,0 +1,206 @@
+---
+title: "TACTICS: Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection for Combinatorial Library Screening"
+author:
+  - name: Aakankschit Nandkeolyar
+    affiliation: University of California, Irvine
+    email: anandkeo@uci.edu
+    corresponding: false
+  - name: David L. Mobley
+    affiliation: University of California, Irvine
+    corresponding: true
+keywords:
+  - Thompson Sampling
+  - combinatorial library
+  - virtual screening
+  - drug discovery
+  - Bayesian optimization
+date: today
+abstract: |
+  TODO — 200-word abstract.
+  Frame: TACTICS extends Thompson Sampling for combinatorial library screening with two algorithmic enhancements (GMIC-weighted criticality rotation in RWS; σ-based best-arm identification in TT-TS) that target gaps identified by Klarich 2024, Zhao 2025, and Riley 2024.
+  Headline result: best-TACTICS beats best-Legacy on 24/25 libraries at top-100 across 25 libraries spanning ROCS similarity and docking-based scoring.
+  Mechanism explained by a three-axis SAR-landscape framework characterizing hit concentration, mean-reachability, and σ-robustness.
+---
+
+<!--
+  CONVENTIONS for this file:
+  - One sentence per line (clean diffs, stable line numbers for collaborator comments).
+  - Heptabase card IDs in HTML comments anchor each paragraph to its source card.
+  - Source data:
+      $TACTICS_OUTPUTS = ~/hpc3/TACTICS/outputs/full_benchmark_ema_cats/
+      Figure scripts live in scripts/, render to figures/.
+  - Live preview: `quarto preview manuscript.qmd`
+  - One-shot PDF:  `quarto render manuscript.qmd --to pdf`
+-->
+
+# Introduction
+
+<!-- Source cards:
+     [OBJECTIVE] TACTICS Manuscript — Aims and Contribution Statement (9471bb1b-b04c-4f2c-bcc8-42f53c294e81)
+     [RESEARCH GAP] Klarich 2024 — Open Questions (402f94ee-cd57-41ef-977d-9e7d8c0fa27b)
+     [RESEARCH GAP] Zhao 2025 — Open Questions and Extension Opportunities (3cc58e43-6710-4902-9b85-792202da9615)
+     [RESEARCH GAP] Systematic Gaps in the Combinatorial-TS Literature (e8723de0-72c5-4607-89c3-cff89d1fdb29)
+-->
+
+TODO — Combinatorial library scale problem and why exhaustive screening is infeasible.
+
+TODO — Thompson Sampling background and its application to combinatorial chemistry [@klarich2024; @zhao2025].
+
+TODO — Open gaps in the prior art: theoretical mismatch (TS regret vs tail-finding), warmup duplication, signal-blind round-robin rotation, opaque α/β adaptation, untested behavior on docking-based scoring [@riley2024].
+
+TODO — Contribution statement: TT-TS as σ-based best-arm identification; GMIC criticality rotation; lean Enhanced warmup exploitation; three-axis SAR-landscape framework as post-hoc mechanistic characterization.
+
+# Methods
+
+## TACTICS algorithm
+
+<!-- Source cards (Methods 2.1 bridge cards):
+     [METHOD] TACTICS RWS — From Zhao's Signal-Blind Rotation to GMIC-Driven Criticality (7e34aa1e-1aa4-484d-abfb-ebe2a01c3c52)
+     [METHOD] TACTICS TT-TS — From Klarich's TS-Regret-vs-Tail-Finding Mismatch to σ-Based Best-Arm Identification (0bc83dbd-9977-41ed-8c26-81969cb20115)
+     [METHOD] Lean Enhanced Warmup — How TACTICS Exploits the Information Asymmetry (27cbde69-d7d0-4dc9-8011-e483876d6dce)
+     [METHOD] TACTICS Library Diagnostics — From Riley's Qualitative Argument to Quantitative SAR-Landscape Characterization (a9f61a61-61fe-4cdd-b782-59defd48b98b)
+-->
+
+### Lean Enhanced warmup
+
+TODO — Zhao's Enhanced warmup (stochastic parallel pairing), used unchanged in TACTICS at `num_warmup_trials = 5`.
+
+TODO — Information-asymmetry exploitation on imbalanced libraries (thrombin: 147 obs/acid vs 5 obs/amine).
+
+### RWS with GMIC-weighted criticality rotation
+
+TODO — GMIC formula: Var(μᵢ) / mean(σᵢ²) per component.
+
+TODO — Criticality-weighted component rotation replaces Zhao's symmetric round-robin.
+
+TODO — CATS multiplier: bidirectional temperature modulation gated by GMIC asymmetry.
+
+### TT-TS with adaptive heated_scale
+
+TODO — Two-sample posterior disagreement primitive (σ-based, not μ-based).
+
+TODO — EMA-smoothed adaptive heated_scale: decays on saturation, grows on under-exploration.
+
+TODO — Mechanism: bypasses non-additive SAR by operating on posterior uncertainty rather than reagent means.
+
+## Benchmark design
+
+<!-- Source card: [METHOD] Benchmark Methods — Libraries, Parameters, Implementation (739bb5d0-063c-419d-9403-acc82c1f301a) -->
+
+### Libraries
+
+TODO — 25 libraries: 20 ROCS similarity (10 × 2-comp, 10 × 3-comp) + 4 docking (thrombin, amide, quinazoline, adenine-FRED) + 1 cross-pipeline (adenine-HYBRID).
+
+TODO — Library sizes 130×3,844 (thrombin) to 29 × 688 × 294 (adenine), 500K to 20M products total.
+
+### Scoring functions
+
+TODO — ROCS similarity (OpenEye), FRED Chemgauss4 docking, HYBRID Chemgauss4 docking with Lenselink-prepared A2A receptor.
+
+### Methods compared
+
+TODO — TACTICS TT-TS, TACTICS RWS, Legacy RWS (Zhao 2025), Legacy TS (Klarich 2024), Balanced-Greedy baseline.
+
+### Evaluation budget
+
+<!-- Source card: [METHOD] Evaluation Budget Equality and Warmup × Selection Pairings (84ae91a7-14c0-412b-b458-ad361d59976c) -->
+
+TODO — 2% of library, batch_size=100, 20 replicates, fixed seeds.
+
+## Statistical analysis
+
+<!-- Source cards:
+     [METHOD] Statistical Analysis Framework (cdfa2e00-4a3f-408e-a1f2-e6d96b19c983)
+     [METHOD] Planned-Comparison Welch's t-test for TACTICS-vs-Legacy Pairs (Bonferroni-4) (005cb64e-cbfc-4aab-bcc9-35cc732330d4)
+-->
+
+TODO — Repeated-measures ANOVA + Tukey HSD per library (FWER-controlled within library).
+
+TODO — Friedman + Nemenyi across libraries (non-parametric, robust to score-type heterogeneity).
+
+TODO — Planned Welch's t-test on 4 TACTICS-vs-Legacy pairs with Bonferroni-4 correction; reported alongside Tukey for libraries with heterogeneous variance.
+
+TODO — Cohen's d (paired for within-library, independent for Welch) for effect sizes.
+
+# Results
+
+## Headline empirical claim
+
+<!-- Source card: [RESULT] Integrated 25-Library Benchmark — TACTICS Beats Legacy on 24/25 Libraries (7c446b85-4905-4162-8f52-9456a45310f8) -->
+
+TODO — Best-TACTICS beats best-Legacy on 24/25 libraries at top-100 (range +0.1 to +18.8 pp; orru tied at −0.1).
+
+TODO — Aggregate top-100: TACTICS TT-TS = 86.4 ± 15.7 (winner), TACTICS RWS = 85.9 ± 15.5, Legacy RWS = 82.9, Bal-Greedy = 82.0, Legacy TS = 81.1.
+
+TODO — Per-library Figure 2 (bars by library, methods grouped); aggregate Figure 3 (cross-library Friedman ranks).
+
+## Cross-docking-pipeline validation
+
+TODO — Adenine FRED 4EIY vs adenine HYBRID Lenselink-A2A: same chemistry, different scoring → different optimal method, both predicted by three-axis framework.
+
+TODO — FRED axes (49%, 36%, +3.16) → RWS = 94.5 dominant; HYBRID axes (70%, 20%, +6.33) → TT-TS = 94.5 dominant.
+
+## Top-N sensitivity
+
+TODO — ROCS: TACTICS advantage grows monotonically from +2.0 pp at top-25 to +4.6 pp at top-250 (Legacy RWS decays 1.7× faster than TT-TS).
+
+TODO — Docking: TT-TS preserves advantage at narrow top-N; advantage shrinks at wider top-N as more hits become mean-separable (greedy-reachable).
+
+# Discussion
+
+## Three-axis SAR-landscape framework
+
+<!-- Source card: [METHOD] TACTICS RWS — Three-Axis SAR-Landscape Framework for Paper 1 (a19b3878-be4e-4e57-b02e-605ff68eaea5) -->
+
+TODO — Axes: (1) hidden-hub size, (2) μ-reachable share, (3) hidden-hub σ-robustness.
+
+TODO — Framework is post-hoc mechanistic explanation, not prescriptive (requires ground truth).
+
+TODO — Practical recommendation: use both TACTICS methods on every library, take max — failure modes are anti-correlated.
+
+## TACTICS as efficient learning
+
+<!-- Source card: [DISCUSSION] TACTICS as Efficient Learning (cfc20ceb-f4dd-4823-a916-dd9348b56bdb) -->
+
+TODO — Connect to Zhao Figure 5: both TS and RWS recovery decay with top-100 diversity; RWS decays steadier than TS.
+
+TODO — TACTICS extends one mechanistic step: GMIC-driven reallocation is gentler than Zhao's symmetric thermal cycling.
+
+## ROCS top-N decay and the single-component bottleneck
+
+<!-- Source card: [DISCUSSION] ROCS SAR Erosion at Wider Top-N and Legacy RWS Single-Component Exploration Bottleneck (bf67bcd4-6136-45dd-a75f-2ca409da7e0d) -->
+
+TODO — Legacy RWS can only explore one component per iteration; second-SAR-series discoveries require coordinated multi-component exploration.
+
+TODO — TACTICS GMIC + TT-TS disagreement operate per-component independently, enabling parallel exploration.
+
+## Limitations and future work
+
+TODO — Framework requires ground truth → not prospective.
+
+TODO — GMIC observation-density threshold (fails when reagent count > ~5-10% of budget) — Paper 1b refinement target.
+
+TODO — Single non-additive docking exemplar (adenine); broader docking benchmark needed.
+
+TODO — No imbalanced ROCS libraries in benchmark — gap acknowledged.
+
+# Conclusion
+
+TODO — One-paragraph summary of headline claim + framework + practical recommendation.
+
+# Data and code availability
+
+TODO — Code: https://github.com/aakankschit/TACTICS (will become public at submission).
+
+TODO — Benchmark outputs: archived to Zenodo at submission (`outputs/full_benchmark_ema_cats/`).
+
+TODO — Manuscript source: this repository.
+
+# Acknowledgements
+
+TODO — UCI HPC3; OpenEye license (academic).
+
+# References
+
+::: {#refs}
+:::

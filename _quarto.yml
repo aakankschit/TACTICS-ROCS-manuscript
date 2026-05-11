@@ -1,0 +1,26 @@
+project:
+  type: default
+  output-dir: _output
+
+bibliography: references.bib
+# csl: rsc-digital-discovery.csl  # download from https://github.com/citation-style-language/styles then uncomment
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+    theme: cosmo
+  pdf:
+    documentclass: article
+    geometry:
+      - margin=1in
+    number-sections: true
+    toc: false
+    fig-pos: H
+    keep-tex: true
+
+execute:
+  echo: false
+  warning: false

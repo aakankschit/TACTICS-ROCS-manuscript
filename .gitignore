@@ -1,0 +1,38 @@
+# Quarto build artifacts
+_output/
+_freeze/
+_site/
+.quarto/
+*.tex
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Rendered preview PDFs (regenerate from source)
+manuscript.pdf
+manuscript.html
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# macOS AppleDouble (SSHFS / Finder noise)
+.DS_Store
+._*
+
+# Python (for scripts/)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local notes that shouldn't be shared
+NOTES.md
+scratch/

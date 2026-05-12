@@ -2,12 +2,13 @@
 title: "TACTICS: Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection for Combinatorial Library Screening"
 author:
   - name: Aakankschit Nandkeolyar
-    affiliation: University of California, Irvine
     email: anandkeo@uci.edu
-    corresponding: false
-  - name: David L. Mobley
     affiliation: University of California, Irvine
-    corresponding: true
+  - name: David L. Mobley
+    email: dmobley@uci.edu
+    affiliation: University of California, Irvine
+    attributes:
+      corresponding: true
 keywords:
   - Thompson Sampling
   - combinatorial library

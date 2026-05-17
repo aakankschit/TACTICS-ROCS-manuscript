@@ -43,7 +43,9 @@ abstract: |
      [RESEARCH GAP] Systematic Gaps in the Combinatorial-TS Literature (e8723de0-72c5-4607-89c3-cff89d1fdb29)
 -->
 
-TODO — Combinatorial library scale problem and why exhaustive screening is infeasible.
+Modern combinatorial libraries routinely exceed 10^9 enumerable compounds, placing exhaustive virtual screening out of reach even for the largest academic compute allocations.
+A typical docking campaign at this scale would consume on the order of a million CPU-hours, and most of that work is spent scoring compounds that are unlikely to be hits.
+This motivates active-learning approaches that allocate compute toward promising regions of chemical space while sampling enough of the periphery to avoid missing structurally novel hits.
 
 TODO — Thompson Sampling background and its application to combinatorial chemistry [@klarich2024; @zhao2025].
 

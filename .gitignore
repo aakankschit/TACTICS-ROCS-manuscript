@@ -27,11 +27,18 @@ manuscript.html
 .DS_Store
 ._*
 
-# Python (for scripts/)
+# Python (for code/)
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
+
+# Benchmark outputs — large, regenerable, not committed.
+outputs/
+
+# Bundled-data downloads — fetched by data/download_scores.py from Zenodo.
+data/scores/
 
 # Local notes that shouldn't be shared
 NOTES.md

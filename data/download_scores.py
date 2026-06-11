@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-"""Fetch score parquets for the TACTICS Paper 1 benchmark.
+"""Fetch score parquets for the TACTICS Paper 1 (ROCS) benchmark.
 
-Score parquets total ~3.4 GB across 28 libraries (smallest ~5 MB, largest
-~170 MB) and are deposited on Zenodo as a separate artifact from this code
-repository. This script downloads them into ../data/scores/.
+Score parquets total ~2.6 GB across the 20 ROCS libraries (smallest ~98 MB,
+largest ~139 MB) and are deposited on Zenodo as a separate artifact from this
+code repository. This script downloads them into ../data/scores/.
 
   After Zenodo deposit:
     python data/download_scores.py
@@ -11,8 +11,8 @@ repository. This script downloads them into ../data/scores/.
   From a local mirror (useful for development or air-gapped clusters):
     python data/download_scores.py --source file:///path/to/local/scores
 
-  Skip the docking pipeline you don't need:
-    python data/download_scores.py --skip hybrid
+  Download only specific libraries:
+    python data/download_scores.py --only rxn206,betti
 
 Configuration
 -------------
@@ -40,16 +40,12 @@ from urllib.request import urlopen
 # TODO: replace with the actual Zenodo DOI on manuscript acceptance.
 ZENODO_DOI = "10.5281/zenodo.PLACEHOLDER"
 
-# Files to download. Generated from config.LIBRARIES so adding a library
-# elsewhere automatically extends this list. SHA-256 sums are filled in by
-# the deposit process — leave None for now to skip integrity checking.
+# Files to download — the 20 ROCS libraries. Mirrors config.LIBRARIES.
+# SHA-256 sums are filled in by the deposit process — leave None for now to
+# skip integrity checking.
 EXPECTED_FILES: dict[str, dict] = {
     # lib_id: {"size_mb": int, "sha256": str | None}
-    "adenine":                    {"size_mb": 48,  "sha256": None},
-    "adenine_hybrid":             {"size_mb": 49,  "sha256": None},
-    "amide":                      {"size_mb": 75,  "sha256": None},
     "amide-suzuki":               {"size_mb": 117, "sha256": None},
-    "amide_hybrid":               {"size_mb": 79,  "sha256": None},
     "betti":                      {"size_mb": 129, "sha256": None},
     "dobener":                    {"size_mb": 118, "sha256": None},
     "groebke-blackburn-bienayme": {"size_mb": 133, "sha256": None},
@@ -59,8 +55,6 @@ EXPECTED_FILES: dict[str, dict] = {
     "passerini":                  {"size_mb": 121, "sha256": None},
     "petasis":                    {"size_mb": 112, "sha256": None},
     "poparov":                    {"size_mb": 113, "sha256": None},
-    "quinazoline":                {"size_mb": 168, "sha256": None},
-    "quinazoline_hybrid":         {"size_mb": 171, "sha256": None},
     "rxn101":                     {"size_mb": 135, "sha256": None},
     "rxn102a":                    {"size_mb": 138, "sha256": None},
     "rxn108b":                    {"size_mb": 139, "sha256": None},
@@ -71,8 +65,6 @@ EXPECTED_FILES: dict[str, dict] = {
     "rxn206":                     {"size_mb": 136, "sha256": None},
     "rxn207":                     {"size_mb": 133, "sha256": None},
     "rxn208":                     {"size_mb": 137, "sha256": None},
-    "thrombin":                   {"size_mb": 5,   "sha256": None},
-    "thrombin_hybrid":            {"size_mb": 5,   "sha256": None},
 }
 
 
@@ -143,13 +135,8 @@ def main():
         help=f"Zenodo DOI (default {ZENODO_DOI}).",
     )
     parser.add_argument(
-        "--skip", type=str, default=None,
-        choices=["hybrid", "fred", "rocs", "docking"],
-        help="Skip a class of libraries (saves bandwidth).",
-    )
-    parser.add_argument(
         "--only", type=str, default=None,
-        help="Comma-separated lib_ids to download (default: all).",
+        help="Comma-separated lib_ids to download (default: all 20 ROCS).",
     )
     parser.add_argument(
         "--dry-run", action="store_true",
@@ -169,33 +156,13 @@ def main():
 
     # Filter the file list.
     files = dict(EXPECTED_FILES)
-    if args.skip:
-        before = len(files)
-        if args.skip == "hybrid":
-            files = {k: v for k, v in files.items() if not k.endswith("_hybrid")}
-        elif args.skip == "fred":
-            # FRED = the 4 base docking libraries (adenine/thrombin/amide/quinazoline)
-            FRED = {"adenine", "thrombin", "amide", "quinazoline"}
-            files = {k: v for k, v in files.items() if k not in FRED}
-        elif args.skip == "docking":
-            # All 8 docking libs (FRED + HYBRID).
-            files = {k: v for k, v in files.items()
-                     if not (k.startswith(("adenine", "thrombin", "amide", "quinazoline"))
-                             and k != "amide-suzuki")}
-        elif args.skip == "rocs":
-            # 20 ROCS = everything except docking.
-            DOCKING = {"adenine", "thrombin", "amide", "quinazoline",
-                       "adenine_hybrid", "thrombin_hybrid", "amide_hybrid",
-                       "quinazoline_hybrid"}
-            files = {k: v for k, v in files.items() if k in DOCKING}
-        print(f"  --skip {args.skip}: {before} -> {len(files)} files")
     if args.only:
         wanted = set(args.only.split(","))
         files = {k: v for k, v in files.items() if k in wanted}
 
     total_mb = sum(v["size_mb"] for v in files.values())
     print("=" * 70)
-    print("TACTICS Paper 1 — score-data downloader")
+    print("TACTICS Paper 1 (ROCS) — score-data downloader")
     print("=" * 70)
     print(f"  Source:      {base_url}")
     print(f"  Destination: {SCORES_DIR}")

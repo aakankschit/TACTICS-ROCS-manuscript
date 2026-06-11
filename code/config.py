@@ -97,20 +97,6 @@ LIBRARIES: tuple[LibrarySpec, ...] = (
     LibrarySpec("passerini",                  "passerini",    False, 140_715),
     LibrarySpec("petasis",                    "petasis",      False, 139_270),
     LibrarySpec("poparov",                    "poparov",      False, 140_584),
-
-    # ── Docking (1 query each) ───────────────────────────────────────────────
-    # FRED 4EIY adenine / 2ZFF thrombin / 2ZDT JNK3 amide+quinazoline.
-    LibrarySpec("adenine",     "adenine",     True,   7_800),
-    LibrarySpec("thrombin",    "thrombin",    True,   3_400),
-    LibrarySpec("amide",       "amide",       True,  95_000),
-    LibrarySpec("quinazoline", "quinazoline", True,  80_000),
-
-    # HYBRID variants — same reagents and SMARTS as their FRED counterparts,
-    # different docking receptors. `folder_name` points at the base library.
-    LibrarySpec("adenine_hybrid",     "adenine",     True,   7_800),
-    LibrarySpec("thrombin_hybrid",    "thrombin",    True,   3_400),
-    LibrarySpec("amide_hybrid",       "amide",       True,  95_000),
-    LibrarySpec("quinazoline_hybrid", "quinazoline", True,  80_000),
 )
 
 # Lookup by lib_id (callers should prefer LIBRARIES_BY_ID over scanning).

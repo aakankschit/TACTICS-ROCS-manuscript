@@ -6,6 +6,21 @@ author:
   - name: Aakankschit Nandkeolyar
     email: anandkeo@uci.edu
     affiliation: University of California, Irvine
+    attributes:
+      equal-contributor: true
+  - name: Remco van den Broek
+    affiliation: Leiden University
+    attributes:
+      equal-contributor: true
+  - name: Donald J. M. van Pinxteren
+    affiliation: Groningen University
+  - name: Gerard J.P. van Western
+    affiliation: Leiden University
+  - name: Willem Jespers
+    email: w.jespers@rug.nl
+    affiliation: Groningen University
+    attributes:
+      corresponding: true
   - name: David L. Mobley
     email: dmobley@uci.edu
     affiliation: University of California, Irvine
@@ -39,15 +54,22 @@ author:
      [RESEARCH GAP] Systematic Gaps in the Combinatorial-TS Literature (e8723de0-72c5-4607-89c3-cff89d1fdb29)
 -->
 
-## 1.1 Combinatorial library screening at production scale
+## 1.1 Hit identification on ultra-large combinatorial libraries
 
-- **Combinatorial libraries are too large to screen exhaustively.**
-  State the scale problem in one paragraph: industrial libraries reach 10⁶–10⁹ products from a few hundred reagents per component; exhaustive virtual screening at physics-based scoring (docking, ROCS similarity) is infeasible at production scale.
-  Frame the algorithmic objective: select a small fraction (≤2%) of products for evaluation while recovering the majority of the top-K best-scoring compounds.
+- **Hit identification has shifted from in-house screening collections to outsourced campaigns on CRO-supplied combinatorial space.**
+  Over the past decade, major pharmaceutical companies have steadily devolved the hit-finding stage of small-molecule discovery to contract research organizations — Enamine, WuXi AppTec, Pharmaron, Evotec — that supply both the chemical matter and, increasingly, the virtual-screening infrastructure that nominates which products to synthesize.
+  This restructuring places combinatorial libraries, rather than curated screening decks, at the center of modern hit identification.
+  [@schuhmacher2016; @mullard2017; @sadybekov2023]
 
-- **The make-on-demand and DEL era has made combinatorial screening a routine production problem, not an edge case.**
-  Tie the scale problem to current chemistry practice: make-on-demand collections (Enamine REAL ≈ 50 × 10⁹ products), DNA-encoded libraries (10⁹–10¹³), and commercial reagent catalogues now routinely fuel discovery campaigns whose enumerated chemical spaces exceed any tractable scoring budget by 4–8 orders of magnitude.
-  Imbalance is structural to these libraries, not incidental: commercial availability and synthetic accessibility skew reagent counts per component to 10:1–30:1 routinely (e.g., thrombin 130 × 3,844, adenine 30 × 688 × 294), and screening algorithms must perform under that asymmetry rather than only on balanced toy libraries.
+- **CRO-supplied combinatorial libraries reach 10⁹–10¹³ products and exceed any tractable scoring budget by 4–8 orders of magnitude.**
+  The dominant offerings — Enamine REAL (~50 × 10⁹ make-on-demand products from ~140 reactions × 140,000 building blocks), WuXi GalaXi (~10¹⁰), eMolecules eXplore (~10¹⁰), and DNA-encoded libraries (10⁹–10¹³) — are constructed combinatorially from reagent sets that range from balanced toy panels to highly imbalanced production libraries (e.g., 130 × 3,844 amines/acids in published thrombin benchmarks, 30 × 688 × 294 in the adenine-A2A library used here).
+  Because the pharma–CRO transaction is structured around scoring access rather than physical inventory, the binding resource is no longer synthesis capacity but the number of products a virtual-screening pipeline can score.
+  [@grygorenko2020; @goodnow2017; @hoffmann2019; @warr2022]
+
+- **Exhaustive physics-based scoring of these libraries is infeasible, motivating algorithmic selection that recovers most of the top-K while scoring ≤1–2% of the enumerated space.**
+  Brute-force docking demonstrations on 10⁹–10¹⁰ product collections — Lyu's V-SYNTHES work, Gorgulla's VirtualFlow, Sadybekov's synthon-based docking of 11 × 10⁹ compounds — require 10⁵–10⁶ CPU hours and remain accessible to only a handful of academic and industrial groups; ROCS similarity at the same scale is comparably impractical.
+  The practical alternative, and the algorithmic objective of this work, is to select a small fraction of products for evaluation while recovering the majority of the top-K best-scoring compounds.
+  [@lyu2019; @gorgulla2020; @sadybekov2022; @bellmann2022]
 
 ## 1.2 Thompson Sampling for combinatorial library screening
 

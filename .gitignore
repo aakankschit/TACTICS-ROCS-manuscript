@@ -43,3 +43,9 @@ data/scores/
 # Local notes that shouldn't be shared
 NOTES.md
 scratch/
+
+# MCP / Claude config — may embed API keys; never commit.
+.mcp.json
+.claude.json
+.claude.json.bak.*
+.claude/settings.local.json

@@ -1,41 +1,75 @@
-% TACTICS manuscript bibliography
-% Populate full BibTeX entries below; placeholders shown for the most-cited works.
-% Citation keys are referenced from manuscript.qmd as [@key].
+@article{ash2025,
+  title = {Practically {{Significant Method Comparison Protocols}} for {{Machine Learning}} in {{Small Molecule Drug Discovery}}},
+  author = {Ash, Jeremy R. and Wognum, Cas and {Rodr{\'i}guez-P{\'e}rez}, Raquel and Aldeghi, Matteo and Cheng, Alan C. and Clevert, Djork-Arn{\'e} and Engkvist, Ola and Fang, Cheng and Price, Daniel J. and {Hughes-Oliver}, Jacqueline M. and Walters, W. Patrick},
+  year = 2025,
+  month = sep,
+  journal = {Journal of Chemical Information and Modeling},
+  volume = {65},
+  number = {18},
+  pages = {9398--9411},
+  publisher = {American Chemical Society},
+  issn = {1549-9596},
+  doi = {10.1021/acs.jcim.5c01609},
+  urldate = {2026-03-19},
+  abstract = {Machine Learning (ML) methods that relate molecular structure to properties are frequently proposed as in silico surrogates for expensive or time-consuming experiments. In small molecule drug discovery, such methods inform high-stakes decisions like compound synthesis and in vivo studies. This application lies at the intersection of multiple scientific disciplines. When comparing new ML methods to baseline or state-of-the-art approaches, statistically rigorous method comparison protocols and domain-appropriate performance metrics are essential to ensure replicability and ultimately the adoption of ML in small molecule drug discovery. This paper proposes a set of guidelines to incentivize rigorous and domain-appropriate techniques for method comparison tailored to small molecule property modeling. These guidelines, accompanied by annotated examples using open-source software tools, lay a foundation for robust ML benchmarking and thus the development of more impactful methods.},
+  file = {/Users/aakankschitnandkeolyar/Zotero/storage/B7YCN8AI/Ash et al. - 2025 - Practically Significant Method Comparison Protocols for Machine Learning in Small Molecule Drug Disc.pdf}
+}
 
 @article{klarich2024,
-  author  = {Klarich, K. and Goldman, B. and Kramer, T. and Walters, W. P. and Smith, J. and others},
-  title   = {Thompson Sampling: An Efficient Method for Searching Ultralarge Synthesis-on-Demand Databases},
+  title = {Thompson {{Sampling}}-{{An Efficient Method}} for {{Searching Ultralarge Synthesis}} on {{Demand Databases}}},
+  author = {Klarich, Kathryn and Goldman, Brian and Kramer, Trevor and Riley, Patrick and Walters, W. Patrick},
+  year = 2024,
+  month = feb,
   journal = {Journal of Chemical Information and Modeling},
-  year    = {2024},
-  note    = {TODO — verify volume, pages, DOI}
+  volume = {64},
+  number = {4},
+  pages = {1158--1171},
+  issn = {1549-9596, 1549-960X},
+  doi = {10.1021/acs.jcim.3c01790},
+  urldate = {2024-04-04},
+  copyright = {https://creativecommons.org/licenses/by-nc-nd/4.0/},
+  langid = {english},
+  file = {/Users/aakankschitnandkeolyar/Zotero/storage/JW2G4VN9/Klarich et al. - 2024 - Thompson Sampling─An Efficient Method for Searchin.pdf}
+}
+
+@article{wang2026,
+  title = {The {{Last Mile Problem}}: {{A Critical Assessment}} of {{Physics-Based}} and {{AI Tools}} for {{Small Molecule Binding Prediction}} in {{Virtual Screening}}},
+  shorttitle = {The {{Last Mile Problem}}},
+  author = {Wang, Xiaowen and Hentabli, Hamza and Mettu, Akhila and Gautam, Shubha and Kireev, Dmitri},
+  year = 2026,
+  month = may,
+  journal = {Journal of Chemical Information and Modeling},
+  volume = {66},
+  number = {10},
+  pages = {5964--5977},
+  publisher = {American Chemical Society},
+  issn = {1549-9596},
+  doi = {10.1021/acs.jcim.6c00942},
+  urldate = {2026-06-05},
+  abstract = {Docking-based virtual screening (VS) is essential for hit finding in the initial stage of drug or probe discovery. However, it remains prone to high false-positive rates, often resulting in unsuccessful screening campaigns. MD-based alchemical free-energy methods offer a promising solution to improve VS hit rates but are highly resource-intensive. Real-world and benchmark studies incorporating alchemical absolute binding free energy (ABFE) calculations could help optimize their use in VS pipelines. Here, we present a large-scale benchmark to evaluate the comparative value of ABFE calculations in VS workflows. Two data sets were used: a curated set of 632 ligand--protein complexes from the PDBbind database to assess ABFE quantitative accuracy and a set of 315 binders and decoys from the Database of Useful Decoys (DUD-E) to evaluate predictive power in a VS context. Alongside alchemical ABFE, we benchmarked computationally affordable end-state physics-based methods and five machine-learning (ML) models. The study ranked BFE predictors consistently with their computational cost, with alchemical ABFE performing well across both benchmarks. End-state methods scored well in recognizing actives from decoys in the DUD-E data set but showed little correlation with experimental values in PDBbind. Most ML models performed well on PDBbind, likely due to training overlap, but failed on DUD-E, except for GNINA and Boltz-2, which demonstrated a degree of generalization comparable to end-state physics-based methods. Overall, a staged approach involving Boltz-2 as a primary filter followed by alchemical ABFE is likely to robustly and cost-efficiently enrich docking-based VS hit lists with true actives.},
+  file = {/Users/aakankschitnandkeolyar/Zotero/storage/6RTYDHDQ/Wang et al. - 2026 - The Last Mile Problem A Critical Assessment of Physics-Based and AI Tools for Small Molecule Bindin.pdf}
 }
 
 @article{zhao2025,
-  author  = {Zhao, H. and Walters, W. P. and others},
-  title   = {TODO — Zhao 2025 title (RWS extension of Thompson Sampling)},
-  journal = {TODO},
-  year    = {2025},
-  note    = {Code: https://github.com/PatWalters/TS\_2025}
+  title = {Enhanced {{Thompson}} Sampling by Roulette Wheel Selection for Screening Ultralarge Combinatorial Libraries},
+  author = {Zhao, Hongtao and Nittinger, Eva and Yu, Melissa A. and Gathiaka, Symon and Walters, W. Patrick and Tyrchan, Christian},
+  year = 2025,
+  month = oct,
+  journal = {Journal of Cheminformatics},
+  volume = {17},
+  number = {1},
+  pages = {154},
+  issn = {1758-2946},
+  doi = {10.1186/s13321-025-01105-1},
+  urldate = {2025-10-14},
+  abstract = {Chemical space exploration has gained significant interest with the increasing availability of building blocks, enabling the creation of ultralarge virtual libraries containing billions or trillions of compounds. However, challenges remain in selecting the most suitable compounds for synthesis, especially in hit expansion. Thompson sampling, a probabilistic search method, has recently been proposed to improve efficiency by operating in reagent space rather than product space. Here, we address some of its limitations by introducing a roulette wheel selection method combined with a thermal cycling approach to balance greedy search and diversity-driven exploration. The effectiveness of this method is demonstrated through 109 queries against twenty distinct 1-million-compound libraries using ROCS.},
+  keywords = {Chemical space,Combinatorial libraries,Thompson sampling,Ultralarge libraries,Virtual screening},
+  file = {/Users/aakankschitnandkeolyar/Zotero/storage/7AJY5C9P/Zhao et al. - 2025 - Enhanced Thompson sampling by roulette wheel selection for screening ultralarge combinatorial librar.pdf;/Users/aakankschitnandkeolyar/Zotero/storage/VSYKNIUF/s13321-025-01105-1.html}
 }
 
-@misc{riley2024,
-  author  = {Riley, P.},
-  title   = {Thompson Sampling and the Question of Additivity in Docking},
-  year    = {2024},
-  note    = {TODO — confirm URL / archived snapshot}
-}
-
-@article{ash2025,
-  author  = {Ash, J. and others},
-  title   = {TODO — Ash et al. 2025 (JCIM) — statistical-framework reference},
-  journal = {Journal of Chemical Information and Modeling},
-  year    = {2025},
-  note    = {TODO — DOI}
-}
-
-@article{lenselink2017,
-  author  = {Lenselink, E. B. and others},
-  title   = {TODO — Lenselink A2A receptor preparation},
-  journal = {TODO},
-  year    = {2017}
+@misc{zotero-item-10260,
+  title = {Digging {{Deeper}} into {{Thompson Sampling}} - {{A Guest Blog Post}} by {{Patrick Riley}}},
+  journal = {Digging Deeper into Thompson Sampling - A Guest Blog Post by Patrick Riley},
+  urldate = {2026-05-20},
+  file = {/Users/aakankschitnandkeolyar/Zotero/storage/J4GPIUZK/digging-deeper-into-thompson-sampling.html}
 }

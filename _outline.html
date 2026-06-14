@@ -12,7 +12,7 @@
 <meta name="author" content="Gerard J. P. van Western">
 <meta name="author" content="Willem Jespers">
 <meta name="author" content="David L. Mobley">
-<meta name="dcterms.date" content="2026-06-13">
+<meta name="dcterms.date" content="2026-06-14">
 
 <title>Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Combinatorial Screening</title>
 <style>
@@ -2451,7 +2451,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">June 13, 2026</p>
+      <p class="date">June 14, 2026</p>
     </div>
   </div>
   
@@ -2474,8 +2474,8 @@ window.Quarto = {
 <section id="hit-identification-on-ultra-large-combinatorial-libraries" class="level2">
 <h2 class="anchored" data-anchor-id="hit-identification-on-ultra-large-combinatorial-libraries">1.1 Hit identification on ultra-large combinatorial libraries</h2>
 <ul>
-<li><p><strong>Hit identification has shifted from in-house screening collections to outsourced campaigns on CRO-supplied combinatorial space.</strong> Over the past decade, hit-finding in small-molecule discovery has increasingly devolved to contract research organizations — Enamine, WuXi AppTec, Pharmaron, Evotec — that supply both the chemical matter and the virtual-screening infrastructure that nominates which products to synthesize. This places combinatorial libraries, rather than curated screening decks, at the center of modern hit identification. <span class="citation" data-cites="schuhmacher2016 mullard2017 sadybekov2023">(<a href="#ref-schuhmacher2016" role="doc-biblioref"><strong>schuhmacher2016?</strong></a>; <a href="#ref-mullard2017" role="doc-biblioref"><strong>mullard2017?</strong></a>; <a href="#ref-sadybekov2023" role="doc-biblioref"><strong>sadybekov2023?</strong></a>)</span></p></li>
-<li><p><strong>CRO-supplied combinatorial libraries reach 10⁹–10¹³ products and exceed any tractable scoring budget by orders of magnitude.</strong> The dominant offerings — Enamine REAL (~50 × 10⁹ make-on-demand products from ~140 reactions × 140,000 building blocks), WuXi GalaXi (~10¹⁰), eMolecules eXplore (~10¹⁰), and DNA-encoded libraries (10⁹–10¹³) — are constructed combinatorially from reagent sets spanning balanced panels to highly imbalanced production libraries. Because the pharma–CRO transaction is structured around scoring access rather than physical inventory, the binding resource is the number of products a virtual-screening pipeline can score. <span class="citation" data-cites="grygorenko2020 goodnow2017 hoffmann2019 warr2022">(<a href="#ref-grygorenko2020" role="doc-biblioref"><strong>grygorenko2020?</strong></a>; <a href="#ref-goodnow2017" role="doc-biblioref"><strong>goodnow2017?</strong></a>; <a href="#ref-hoffmann2019" role="doc-biblioref"><strong>hoffmann2019?</strong></a>; <a href="#ref-warr2022" role="doc-biblioref"><strong>warr2022?</strong></a>)</span></p></li>
+<li><p><strong>Hit identification has shifted from in-house screening collections to outsourced campaigns on CRO-supplied combinatorial space.</strong> Over the past decade, hit-finding in small-molecule discovery has increasingly devolved to contract research organizations — Enamine, WuXi AppTec, Pharmaron, Evotec — that supply both the chemical matter and the virtual-screening infrastructure that nominates which products to synthesize. This places combinatorial libraries, rather than curated screening decks, at the center of modern hit identification. <span class="citation" data-cites="schuhmacher2016 mullard2017 sadybekov2023">(<a href="#ref-schuhmacher2016" role="doc-biblioref">Schuhmacher et al. 2016</a>; <a href="#ref-mullard2017" role="doc-biblioref">Mullard 2017</a>; <a href="#ref-sadybekov2023" role="doc-biblioref">Sadybekov and Katritch 2023</a>)</span></p></li>
+<li><p><strong>CRO-supplied combinatorial libraries reach 10⁹–10¹³ products and exceed any tractable scoring budget by orders of magnitude.</strong> The dominant offerings — Enamine REAL (~50 × 10⁹ make-on-demand products from ~140 reactions × 140,000 building blocks), WuXi GalaXi (~10¹⁰), eMolecules eXplore (~10¹⁰), and DNA-encoded libraries (10⁹–10¹³) — are constructed combinatorially from reagent sets spanning balanced panels to highly imbalanced production libraries. Because the pharma–CRO transaction is structured around scoring access rather than physical inventory, the binding resource is the number of products a virtual-screening pipeline can score. <span class="citation" data-cites="grygorenko2020 goodnow2017 hoffmann2019 warr2022">(<a href="#ref-grygorenko2020" role="doc-biblioref">Grygorenko et al. 2020</a>; <a href="#ref-goodnow2017" role="doc-biblioref">Goodnow et al. 2017</a>; <a href="#ref-hoffmann2019" role="doc-biblioref">Hoffmann and Gastreich 2019</a>; <a href="#ref-warr2022" role="doc-biblioref">Warr et al. 2022</a>)</span></p></li>
 <li><p><strong>Exhaustive scoring of these libraries is infeasible, motivating algorithmic selection that recovers most of the top-K while scoring ≤1–2% of the enumerated space.</strong> Brute-force similarity or docking demonstrations on 10⁹–10¹⁰-product collections require 10⁵–10⁶ CPU hours and remain accessible to only a handful of groups. The practical alternative, and the algorithmic objective of this work, is to select a small fraction of products for evaluation while recovering the majority of the top-K best-scoring compounds — equivalently, to recover <em>more</em> top compounds per evaluation spent.</p></li>
 </ul>
 </section>
@@ -2902,14 +2902,35 @@ Figure 10: Figure 8 — Layer 2 (within-component intensity), rxn206 query 047:
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-goodnow2017" class="csl-entry" role="listitem">
+Goodnow, Robert A., Christoph E. Dumelin, and Anthony D. Keefe. 2017. <span>“<span>DNA</span>-Encoded Chemistry: Enabling the Deeper Sampling of Chemical Space.”</span> <em>Nature Reviews Drug Discovery</em> 16 (2): 131–47. <a href="https://doi.org/10.1038/nrd.2016.213">https://doi.org/10.1038/nrd.2016.213</a>.
+</div>
+<div id="ref-grygorenko2020" class="csl-entry" role="listitem">
+Grygorenko, Oleksandr O., Dmytro S. Radchenko, Igor Dziuba, Alexander Chuprina, Kateryna E. Gubina, and Yurii S. Moroz. 2020. <span>“Generating Multibillion Chemical Space of Readily Accessible Screening Compounds.”</span> <em>iScience</em> 23 (11): 101681. <a href="https://doi.org/10.1016/j.isci.2020.101681">https://doi.org/10.1016/j.isci.2020.101681</a>.
+</div>
+<div id="ref-hoffmann2019" class="csl-entry" role="listitem">
+Hoffmann, Torsten, and Marcus Gastreich. 2019. <span>“The Next Level in Chemical Space Navigation: Going Far Beyond Enumerable Compound Libraries.”</span> <em>Drug Discovery Today</em> 24 (5): 1148–56. <a href="https://doi.org/10.1016/j.drudis.2019.02.013">https://doi.org/10.1016/j.drudis.2019.02.013</a>.
+</div>
 <div id="ref-klarich2024" class="csl-entry" role="listitem">
 Klarich, Kathryn, Brian Goldman, Trevor Kramer, Patrick Riley, and W. Patrick Walters. 2024. <span>“Thompson <span>Sampling</span>-<span>An Efficient Method</span> for <span>Searching Ultralarge Synthesis</span> on <span>Demand Databases</span>.”</span> <em>Journal of Chemical Information and Modeling</em> 64 (4): 1158–71. <a href="https://doi.org/10.1021/acs.jcim.3c01790">https://doi.org/10.1021/acs.jcim.3c01790</a>.
+</div>
+<div id="ref-mullard2017" class="csl-entry" role="listitem">
+Mullard, Asher. 2017. <span>“The Drug-Maker’s Guide to the Galaxy.”</span> <em>Nature</em> 549 (7673): 445–47. <a href="https://doi.org/10.1038/549445a">https://doi.org/10.1038/549445a</a>.
 </div>
 <div id="ref-rush2005" class="csl-entry" role="listitem">
 Rush, Thomas S., J. Andrew Grant, Lidia Mosyak, and Anthony Nicholls. 2005. <span>“A Shape-Based 3-<span>D</span> Scaffold Hopping Method and Its Application to a Bacterial Protein–Protein Interaction.”</span> <em>Journal of Medicinal Chemistry</em> 48 (5): 1489–95. <a href="https://doi.org/10.1021/jm040163o">https://doi.org/10.1021/jm040163o</a>.
 </div>
 <div id="ref-russo2020" class="csl-entry" role="listitem">
 Russo, Daniel. 2020. <span>“Simple <span>Bayesian</span> Algorithms for Best-Arm Identification.”</span> <em>Operations Research</em> 68 (6): 1625–47. <a href="https://doi.org/10.1287/opre.2019.1911">https://doi.org/10.1287/opre.2019.1911</a>.
+</div>
+<div id="ref-sadybekov2023" class="csl-entry" role="listitem">
+Sadybekov, Anastasiia V., and Vsevolod Katritch. 2023. <span>“Computational Approaches Streamlining Drug Discovery.”</span> <em>Nature</em> 616 (7958): 673–85. <a href="https://doi.org/10.1038/s41586-023-05905-z">https://doi.org/10.1038/s41586-023-05905-z</a>.
+</div>
+<div id="ref-schuhmacher2016" class="csl-entry" role="listitem">
+Schuhmacher, Alexander, Oliver Gassmann, and Markus Hinder. 2016. <span>“Changing <span>R&amp;D</span> Models in Research-Based Pharmaceutical Companies.”</span> <em>Journal of Translational Medicine</em> 14 (1): 105. <a href="https://doi.org/10.1186/s12967-016-0838-4">https://doi.org/10.1186/s12967-016-0838-4</a>.
+</div>
+<div id="ref-warr2022" class="csl-entry" role="listitem">
+Warr, Wendy A., Marc C. Nicklaus, Christos A. Nicolaou, and Matthias Rarey. 2022. <span>“Exploration of Ultralarge Compound Collections for Drug Discovery.”</span> <em>Journal of Chemical Information and Modeling</em> 62 (9): 2021–34. <a href="https://doi.org/10.1021/acs.jcim.2c00224">https://doi.org/10.1021/acs.jcim.2c00224</a>.
 </div>
 <div id="ref-zhao2025" class="csl-entry" role="listitem">
 Zhao, Hongtao, Eva Nittinger, Melissa A. Yu, Symon Gathiaka, W. Patrick Walters, and Christian Tyrchan. 2025. <span>“Enhanced <span>Thompson</span> Sampling by Roulette Wheel Selection for Screening Ultralarge Combinatorial Libraries.”</span> <em>Journal of Cheminformatics</em> 17 (1): 154. <a href="https://doi.org/10.1186/s13321-025-01105-1">https://doi.org/10.1186/s13321-025-01105-1</a>.

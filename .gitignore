@@ -3,6 +3,7 @@ _output/
 _freeze/
 _site/
 .quarto/
+_outline_files/   # byproduct dir; _outline.html is self-contained (embed-resources)
 *.tex
 *.log
 *.aux

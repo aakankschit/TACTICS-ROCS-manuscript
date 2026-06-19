@@ -677,6 +677,151 @@ def _(fig_to_pdf_bytes, mo, np, pl, plt, recovery_all):
 
 
 @app.cell
+def _(fig_to_pdf_bytes, mo, np, pl, plt, recovery_all):
+    """Companion to the chained-decomposition stack — each method's recovery
+    improvement over Legacy Greedy (standard TS), in percentage points, vs
+    top-N, split by component count. Sits directly below the stack figure.
+    All three lines share the same greedy baseline, so they are directly
+    comparable; colored to match the stack.
+
+        Legacy RWS    = recovery(L-RWS) − recovery(L-Grdy)   [pp]
+        TACTICS TT-TS = recovery(TT-TS) − recovery(L-Grdy)   [pp]
+        TACTICS RWS   = recovery(T-RWS) − recovery(L-Grdy)   [pp]
+
+    The vertical gap between a TACTICS line and the Legacy RWS line is the
+    extra improvement TACTICS adds beyond Zhao. The 0-line matters: on 3-comp
+    all three stay positive; on 2-comp the Legacy RWS line crosses below 0
+    (worse than greedy at wider top-N) while the TACTICS lines hold near +5 pp.
+    """
+    _SH_NCOMP = {
+        "rxn101": 2, "rxn102a": 2, "rxn108b": 2, "rxn111b": 2, "rxn114b": 2,
+        "rxn203": 2, "rxn205": 2, "rxn206": 2, "rxn207": 2, "rxn208": 2,
+        "amide-suzuki": 3, "betti": 3, "dobener": 3,
+        "groebke-blackburn-bienayme": 3, "mannich": 3, "niementowski": 3,
+        "orru": 3, "passerini": 3, "petasis": 3, "poparov": 3,
+    }
+    _SH_G = "Legacy Standard-Greedy"
+    _SH_R = "Legacy Enhanced-RWS"
+    _SH_T = "TACTICS Enhanced-TT-TS (GMIC)"
+    _SH_TR = "TACTICS Enhanced-RWS (GMIC)"
+    _SH_ZHAO_COLOR = "#B07AA1"   # Zhao link — matches the bar plot's Legacy-RWS purple
+    _SH_TTTS_COLOR = "#E45756"   # TACTICS TT-TS — matches the bar plot's red
+    _SH_TRWS_COLOR = "#4C78A8"   # TACTICS RWS — matches the bar plot's blue
+
+    _sh = (
+        recovery_all
+        .filter(pl.col("library_id").is_in(set(_SH_NCOMP.keys())))
+        .filter(pl.col("top_n") <= 250)
+        .filter(pl.col("method").is_in([_SH_G, _SH_R, _SH_T, _SH_TR]))
+    )
+    mo.stop(len(_sh) == 0, mo.md("No ROCS data available for the link companion."))
+
+    _sh_per_lib = (
+        _sh.group_by(["library_id", "method", "top_n"])
+        .agg(pl.col("recovery_frac").mean().alias("mean_frac"))
+    )
+    _sh_topn = sorted(_sh["top_n"].unique().to_list())
+
+    _sh_fig, _sh_axes = plt.subplots(
+        1, 2, figsize=(16, 5), facecolor="white", sharey=True
+    )
+    for _sh_pi, _sh_nc in enumerate([2, 3]):
+        _sh_ax = _sh_axes[_sh_pi]
+        _sh_ax.set_facecolor("white")
+        _sh_libs = [_l for _l, _v in _SH_NCOMP.items() if _v == _sh_nc]
+        _sh_zhao, _sh_ttts, _sh_trws = [], [], []
+        for _tn in _sh_topn:
+            _zl, _ttl, _trl = [], [], []
+            for _lib in _sh_libs:
+                _row = _sh_per_lib.filter(
+                    (pl.col("library_id") == _lib) & (pl.col("top_n") == _tn)
+                )
+                _bm = {
+                    _r["method"]: float(_r["mean_frac"])
+                    for _r in _row.iter_rows(named=True)
+                }
+                if not all(_m in _bm for _m in (_SH_G, _SH_R, _SH_T, _SH_TR)):
+                    continue
+                _zl.append((_bm[_SH_R] - _bm[_SH_G]) * 100)    # Legacy RWS over greedy
+                _ttl.append((_bm[_SH_T] - _bm[_SH_G]) * 100)   # TACTICS TT-TS over greedy
+                _trl.append((_bm[_SH_TR] - _bm[_SH_G]) * 100)  # TACTICS RWS over greedy
+            # Mean recovery improvement over Legacy Greedy (pp), across libraries.
+            _sh_zhao.append(float(np.mean(_zl)) if _zl else np.nan)
+            _sh_ttts.append(float(np.mean(_ttl)) if _ttl else np.nan)
+            _sh_trws.append(float(np.mean(_trl)) if _trl else np.nan)
+
+        _sh_x = np.array(_sh_topn)
+        _sh_ax.axhline(0, color="black", linewidth=1.2, zorder=2)
+        _sh_ax.plot(
+            _sh_x, _sh_ttts, marker="D", color=_SH_TTTS_COLOR, linewidth=2.2,
+            markersize=7, label="TACTICS TT-TS − greedy", zorder=4,
+        )
+        _sh_ax.plot(
+            _sh_x, _sh_trws, marker="o", color=_SH_TRWS_COLOR, linewidth=2.2,
+            markersize=7, label="TACTICS RWS − greedy", zorder=3,
+        )
+        _sh_ax.plot(
+            _sh_x, _sh_zhao, marker="^", color=_SH_ZHAO_COLOR, linewidth=2.2,
+            markersize=7, label="Legacy RWS − greedy", zorder=3,
+        )
+        _sh_ax.set_ylim(-3.0, 7.0)
+        _sh_ax.set_xticks(_sh_topn)
+        _sh_ax.set_xticklabels(
+            [str(_t) for _t in _sh_topn], fontsize=12, color="black"
+        )
+        _sh_ax.set_xlabel("Top-N Threshold", fontsize=14, color="black")
+        _sh_ax.set_title(
+            f"{_sh_nc}-Component ROCS Libraries", fontsize=15,
+            fontweight="bold", color="black",
+        )
+        _sh_ax.tick_params(colors="black", labelsize=12)
+        _sh_ax.grid(axis="y", alpha=0.3, color="grey", zorder=1)
+        for _sp in _sh_ax.spines.values():
+            _sp.set_color("black")
+
+    _sh_axes[0].set_ylabel(
+        "Recovery pp improvement over greedy",
+        fontsize=14, color="black",
+    )
+    _sh_h, _sh_l = _sh_axes[0].get_legend_handles_labels()
+    _sh_fig.legend(
+        _sh_h, _sh_l, loc="lower center", ncol=3, fontsize=11,
+        facecolor="white", edgecolor="black", labelcolor="black",
+        bbox_to_anchor=(0.5, -0.06),
+    )
+    _sh_fig.suptitle(
+        "Recovery Improvement over Greedy vs Top-N (ROCS)",
+        fontsize=14, fontweight="bold", color="black", y=1.0,
+    )
+    _sh_fig.tight_layout()
+
+    mo.vstack([
+        plt.gcf(),
+        mo.md(
+            "**Reading guide.** Each line is one method's recovery improvement "
+            "over Legacy Greedy (standard TS), in percentage points, vs top-N — "
+            "all three share the same greedy baseline, so they are directly "
+            "comparable. Colors match the stack (TT-TS red, TACTICS RWS blue, "
+            "Legacy RWS purple). The vertical gap between a TACTICS line and the "
+            "Legacy RWS line is the extra improvement TACTICS adds beyond Zhao. "
+            "On 3-component libraries all three stay positive and the TACTICS "
+            "lines sit modestly above Legacy RWS; on 2-component libraries the "
+            "Legacy RWS line drops below 0 (worse than greedy at wider top-N) "
+            "while the TACTICS lines hold near +5 pp, so TACTICS improves over "
+            "greedy where Legacy RWS regresses. Companion to the "
+            "chained-decomposition stack above."
+        ),
+        mo.download(
+            data=fig_to_pdf_bytes(_sh_fig),
+            filename="rocs_improvement_over_greedy.pdf",
+            mimetype="application/pdf",
+            label="Download as PDF",
+        ),
+    ])
+    return
+
+
+@app.cell
 def _(mo):
     mo.md(r"""
     # Section 2 — Diversity vs Recovery (Zhao Fig 5 extended)

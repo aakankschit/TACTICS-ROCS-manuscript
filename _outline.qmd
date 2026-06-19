@@ -384,24 +384,28 @@ The four selection strategies develop in lineage order, and each strategy's equa
 
 <!-- Source card: [RESULT] ROCS Chained Decomposition (05cf848e-f329-4ed3-baa1-31bcccb006a8) -->
 
-- **Decompose the total TACTICS-vs-Klarich lift into Zhao's RWS contribution plus TACTICS's algorithmic additions.**
-  Split the gain over Klarich-style standard TS into two additive layers: Δ(Legacy RWS, Legacy Greedy) = the "Zhao 2025 lift," and Δ(TACTICS, Legacy RWS) = the algorithmic lift this work adds on top.
-  Pooled across 20 ROCS libraries at top-100, the total lift is **+5.25 pp**: Zhao contributes **+1.73 pp (33%)** and TACTICS **+3.53 pp (67%)**.
+- **Decompose the total lift over standard TS into a Zhao link plus a TACTICS link (a chained split, so the two add to the total).**
+  Take the gain over Klarich-style standard TS (Legacy Greedy) and break it at the Legacy RWS waypoint: Δ(Legacy RWS − Legacy Greedy) is the *Zhao 2025 link* and Δ(TT-TS − Legacy RWS) is the *TACTICS link*; because Legacy RWS cancels, the two sum exactly to the total Δ(TT-TS − Legacy Greedy).
+  Per library we average recovery over its 109 queries × replicates, form the two links, then average across libraries. The total holds at **+5.1–5.5 pp across top-25→250 on both panels** — but the *source* of that gain differs sharply by component count, so we report 2- and 3-component libraries separately.
 
-- **The total lift is stable across top-N, but the credit redistributes toward TACTICS.**
-  Total Δ(TACTICS, Klarich) holds at ~+5.2 pp across top-25→250; the Zhao share falls from 57% (top-25) to **3% (top-250)** while the TACTICS share rises to **97%** — the crossover sits between top-25 and top-50.
-  The answer to "Zhao already published RWS — what did TACTICS add?" is therefore **+3.53 pp at top-100, growing to +5.05 pp at top-250**, regardless of whether Zhao's own contribution is positive.
+- **3-component libraries — Zhao's RWS supplies most of the gain; TACTICS refines an already-working baseline.**
+  The Zhao link stays positive throughout: **+3.71 pp at top-100, falling to +2.55 pp at top-250**. The TACTICS link adds **+1.78 → +2.72 pp** on top, for a total of +5.49 → +5.27 pp. So the Zhao link is the larger contributor at narrow top-N and the two links become comparable by top-250 — TACTICS refining an already-working baseline.
 
-- **On 2-component libraries, Zhao's contribution turns negative — an undocumented pathology TACTICS repairs.**
-  On 2-comp ROCS, Δ(Legacy RWS, Legacy Greedy) crosses **negative at top-100 (−0.26 pp)** and reaches **−2.28 pp at top-250**: Legacy RWS's symmetric thermal cycling actively hurts recovery vs greedy at wider windows.
-  TACTICS recovers this loss (+5.33 → +7.43 pp of algorithmic lift) and adds net positive gain, holding total Δ(TACTICS, Greedy) at ~+5 pp.
-  On 3-comp, Zhao's contribution stays positive (~+3 pp) and TACTICS adds +1 to +2.7 pp on top.
-  This figure is the clearest diagnosis of Zhao's wide-top-N failure — invisible in the standard mean-recovery plot.
+- **2-component libraries — Zhao's RWS link goes *negative* at wide top-N, and TACTICS supplies all of the net gain.**
+  Here the Zhao link crosses below zero — **−0.26 pp at top-100, −2.28 pp at top-250** — so Legacy RWS's symmetric thermal cycling actively *hurts* recovery versus plain greedy at wider windows. The TACTICS link covers that loss and adds net gain on top (**+5.35 → +7.40 pp**), holding the total at ~+5.1 pp; the TACTICS link alone therefore exceeds the net lift, because it must also cancel the negative Zhao link. This two-component failure is invisible in the pooled mean-recovery plot and is the clearest diagnosis of the wide-top-N problem TACTICS repairs.
+
+- **The headline, by component count.** Over standard TS the total gain is ~+5 pp on both panels, but on 3-component chemistry it is mostly Zhao's (TACTICS adds ~1.8–2.7 pp on top), whereas on 2-component chemistry it is *entirely* TACTICS, which additionally repairs a Zhao regression of up to −2.3 pp.
 
 - **Figure callout.**
   Figure 5: chained-decomposition stacked bars (2-comp | 3-comp panels; Zhao segment anchored at zero, extending below when negative; TACTICS segment stacked above; net tick on top) — `rocs_chained_decomposition_stack`.
 
   ![chained decomposition: TACTICS algorithmic lift (upper segment) stacked on the Zhao 2025 lift (lower); on 2-component libraries the Zhao segment crosses below zero at wide top-N and TACTICS recovers it.](figures/rocs_chained_decomposition_stack.png){#fig-decomp}
+
+- **Companion — recovery improvement over greedy vs top-N (@fig-improve-greedy).**
+  Sits directly below the stack: each method's recovery improvement over Legacy Greedy (in pp), by component count, for Legacy RWS, TACTICS TT-TS, and TACTICS RWS — all on the *same* greedy baseline, so the lines are directly comparable. Colors match the stack (TT-TS red, TACTICS RWS blue, Legacy RWS purple). The gap between a TACTICS line and the Legacy RWS line is the extra TACTICS adds beyond Zhao. On 3-comp all three stay positive with the TACTICS lines modestly above Legacy RWS; on 2-comp the Legacy RWS line drops below 0 (worse than greedy at wider top-N) while the TACTICS lines hold near +5 pp. New cell in `manuscript_plots_ROCS.py`.
+  TODO(num) — export `rocs_improvement_over_greedy.{pdf,png}` from the new notebook cell so this caption resolves to a rendered image.
+
+  ![recovery percentage-point improvement over Legacy Greedy vs top-N (2-component | 3-component), for Legacy RWS, TACTICS TT-TS, and TACTICS RWS on a common greedy baseline: on three-component libraries all three improve over greedy and the TACTICS methods sit modestly above Legacy RWS, while on two-component libraries Legacy RWS drops below zero (worse than greedy at wider top-N) and the TACTICS methods hold near +5 pp — TACTICS improves over greedy where Legacy RWS regresses.](figures/rocs_improvement_over_greedy.png){#fig-improve-greedy}
 
 ## 3.4 The advantage is diversity-robust
 

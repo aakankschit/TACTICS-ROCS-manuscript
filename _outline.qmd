@@ -403,7 +403,6 @@ The four selection strategies develop in lineage order, and each strategy's equa
 
 - **Companion — recovery improvement over greedy vs top-N (@fig-improve-greedy).**
   Sits directly below the stack: each method's recovery improvement over Legacy Greedy (in pp), by component count, for Legacy RWS, TACTICS TT-TS, and TACTICS RWS — all on the *same* greedy baseline, so the lines are directly comparable. Colors match the stack (TT-TS red, TACTICS RWS blue, Legacy RWS purple). The gap between a TACTICS line and the Legacy RWS line is the extra TACTICS adds beyond Zhao. On 3-comp all three stay positive with the TACTICS lines modestly above Legacy RWS; on 2-comp the Legacy RWS line drops below 0 (worse than greedy at wider top-N) while the TACTICS lines hold near +5 pp. New cell in `manuscript_plots_ROCS.py`.
-  TODO(num) — export `rocs_improvement_over_greedy.{pdf,png}` from the new notebook cell so this caption resolves to a rendered image.
 
   ![recovery percentage-point improvement over Legacy Greedy vs top-N (2-component | 3-component), for Legacy RWS, TACTICS TT-TS, and TACTICS RWS on a common greedy baseline: on three-component libraries all three improve over greedy and the TACTICS methods sit modestly above Legacy RWS, while on two-component libraries Legacy RWS drops below zero (worse than greedy at wider top-N) and the TACTICS methods hold near +5 pp — TACTICS improves over greedy where Legacy RWS regresses.](figures/rocs_improvement_over_greedy.png){#fig-improve-greedy}
 

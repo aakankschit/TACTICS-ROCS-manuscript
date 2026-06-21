@@ -315,7 +315,7 @@ The 2% point is the canonical operating budget; §3.1 reports the 1--5% sweep th
 -->
 
 The statistical design is ROCS-only and simplified relative to the combined design.
-Because every library here is a 109-query repeated-measures design, a single parametric path suffices: a within-library repeated-measures ANOVA omnibus followed by Tukey HSD [@tukey1949] for FWER-controlled pairwise contrasts.
+Because every library here is a 109-query repeated-measures design, a single parametric path suffices: a within-library repeated-measures ANOVA omnibus followed by Tukey HSD [@tukey1949] for FWER-controlled pairwise contrasts, computed with statsmodels [@seabold2010].
 No non-parametric across-library tests are used --- they belonged to the combined multi-regime design and are unnecessary on this homogeneous ROCS panel --- and likewise the planned-Welch and Bonferroni-4 complement and the dual significance-annotation convention, which are needed only for single-query libraries with heterogeneous variance, are introduced in the companion structure-based paper rather than here.
 
 Within each library, recovery is analysed by repeated-measures ANOVA and Tukey HSD on (query × replicate) blocks.

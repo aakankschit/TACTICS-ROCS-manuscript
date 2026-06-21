@@ -78,6 +78,7 @@ This work therefore extends the Thompson Sampling family rather than replacing i
 Thompson Sampling recovers more than 60% of the top 100 molecules in combinatorial virtual screening [@klarich2024].
 Klarich et al. 2024 introduced Thompson Sampling for this setting, where argmax-over-posterior-samples selection performs well for ligand-similarity scoring [@klarich2024].
 For ROCS scoring it reaches 54--90% top-100 recovery at a 0.1--1% budget across libraries of 94 million to 335 million products.
+Thompson Sampling with shape-based scoring has since been carried into prospective discovery, recovering SARS-CoV-2 macrodomain inhibitors through fragment linking and active learning [@correy2025].
 
 Roulette-wheel selection extends greedy Thompson Sampling and recovers nearly 80% of the top-100 molecules.
 Greedy selection cannot explore chemical space efficiently and misses much of the diversity among the top-scoring compounds.
@@ -265,6 +266,7 @@ It varies two structural axes by design: the reaction component count (two-compo
 The panel comprises 10 two-component and 10 three-component ROCS similarity libraries, each scored against 109 query molecules.
 This composition matches the prior-art condition --- Zhao 2025 [@zhao2025] is ROCS-only --- and extends it with a uniform FWER-controlled analysis across all 20 libraries.
 The libraries and their exhaustive-ROCS ground truth were adopted unchanged from Zhao 2025, and the full dataset-generation details (reaction definitions, reagent enumeration, conformer generation, and the 109 exhaustive ROCS searches per library) are given in Zhao et al. [@zhao2025].
+Reaction products were enumerated from the reagent sets with the RDKit cheminformatics toolkit [@rdkit].
 
 The 10 two-component libraries draw their chemistry and queries from published sources.
 They are `rxn101`--`rxn208` from the eMolecules combinatorial cookbook (Zhao 2025 Table S1 [@zhao2025]), with reagent counts as given in Zhao Table S1 and 109 query molecules per library taken from the fragment-to-lead set of Woodhead et al. [@woodhead2024].
@@ -328,8 +330,9 @@ Queries are the repeated-measures factor --- the same 109 queries are screened b
 Twenty replicates were chosen so the per-cell standard error (≈ σ/√2180) resolves the ~1--2 pp practical-significance threshold the manuscript reports against.
 
 Effect sizes are reported on the recovery scale and validated against Zhao 2025.
-Because all measurements share the % recovery scale, the raw mean difference with a 95% confidence interval is the primary effect-size statement (Cohen's d [@cohen1992] is retained in the parquet outputs for audit).
+Because all measurements share the % recovery scale, the raw mean difference with a 95% confidence interval is reported as the effect size.
 We cross-validate on rxn206 (directly comparable to Zhao): the effect sizes are identical under Zhao's paired-t test and the Ash framework, and the TACTICS framework adds FWER control and effect-size reporting while remaining strictly more conservative.
+Paired and one-sample t-tests, for the cross-validation against Zhao and the per-library difference checks, were computed with SciPy [@virtanen2020].
 
 # Results
 

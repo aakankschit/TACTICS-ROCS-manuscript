@@ -71,11 +71,11 @@ The practical alternative, and the algorithmic objective of this work, is to sel
 ## 1.2 Thompson Sampling for combinatorial library screening
 
 Thompson Sampling is well-matched to combinatorial library screening.
-It stands against the alternatives a reviewer will raise --- surrogate-model active learning [@graff2021], deep-learning structure-based surrogates [@gentile2020], and evolutionary or genetic search [@jensen2019] --- because the multi-armed bandit framing maps naturally onto the (reagent × component) structure, with one arm per reagent and the product score a noisy reward.
+It stands against the alternatives a reviewer will raise --- surrogate-model active learning [@graff2021], deep-learning structure-based surrogates [@gentile2020], and evolutionary or genetic search [@jensen2019] --- because the multi-armed bandit framing maps naturally onto the (reagent × component) structure, with one arm per reagent and the product score a noisy reward [@thompson1933; @russo2018].
 Unlike surrogate-model approaches, which must train a scoring-function- and target-specific regressor and retrain it whenever either changes, Thompson Sampling requires no surrogate training, is agnostic to whether scores come from similarity, structure-based scoring, or future machine-learning predictors, and parallelizes trivially at the batch level --- the right fit for production-scale screening where the scoring call is the expensive part.
 This work therefore extends the Thompson Sampling family rather than replacing it, retaining the deployment properties that make it practical.
 
-Thompson Sampling recovers more than 60% of the top 100 molecules in combinatorial virtual screening.
+Thompson Sampling recovers more than 60% of the top 100 molecules in combinatorial virtual screening [@klarich2024].
 Klarich et al. 2024 introduced Thompson Sampling for this setting, where argmax-over-posterior-samples selection performs well for ligand-similarity scoring [@klarich2024].
 For ROCS scoring it reaches 54--90% top-100 recovery at a 0.1--1% budget across libraries of 94 million to 335 million products.
 
@@ -146,7 +146,7 @@ Following Klarich 2024 and Zhao 2025, compound quality is approximated by an add
 $$ \mathbb{E}[f(\mathbf{r})] \;\approx\; \sum_{c=1}^{C} \theta_{c,i_c}, $$ {#eq-additive}
 with $\theta_{c,i}$ the latent quality of reagent $r_{c,i}$; this lets each reagent carry an independent posterior, turning the $\prod_c n_c$-product search into a structured bandit over $\sum_c n_c$ reagent-arms [@klarich2024; @zhao2025].
 
-Each reagent carries a known-variance Normal belief $\theta_{c,i}\sim\mathcal{N}(\mu_{c,i},\,\sigma_{c,i}^2)$.
+Each reagent carries a known-variance Normal belief $\theta_{c,i}\sim\mathcal{N}(\mu_{c,i},\,\sigma_{c,i}^2)$ [@gelman2013].
 Under the Enhanced warmup used by both TACTICS strategies, every reagent is seeded with the same global warmup moments, and its own warmup observations are then folded in through the conjugate update of @eq-update, so per-reagent differentiation comes from the data rather than the prior:
 $$ \mu_{c,i}^{(0)} = m_{\mathrm{glob}}, \qquad \sigma_{0}^{2} = v_{\mathrm{glob}} \quad (\text{pooled over all warmup scores}). $$ {#eq-prior}
 
@@ -187,7 +187,7 @@ Which component is heated and how hot are both signal-blind, the two gaps that T
 
 Both TACTICS strategies route exploration with one per-component signal, Gaussian Mutual Information Criticality, defined over active reagents,
 $$ \mathrm{GMIC}_c = \tfrac{1}{2}\ln\!\Big(1+\tfrac{\operatorname{Var}_i(\mu_{c,i})}{\operatorname{Mean}_i(\sigma_{c,i}^2)}\Big), $$ {#eq-gmic}
-the log-ratio of between-reagent mean spread (signal) to mean within-reagent variance (noise).
+the log-ratio of between-reagent mean spread (signal) to mean within-reagent variance (noise) [@cover2006].
 A high GMIC means the reagents are distinguishable, so the component is "solved" and ready to exploit; a low GMIC means the reagents are indistinguishable, so the component is "unsolved" and warrants exploration.
 This is the information-theoretic answer to Zhao's signal-blind round-robin: it identifies which component still carries unresolved signal [@zhao2025].
 
@@ -275,7 +275,8 @@ They are amide-suzuki, betti, dobener, groebke-blackburn-bienayme, mannich, niem
 ### Scoring function
 
 Products were scored by ROCS similarity (OpenEye) as a maximize objective.
-Each query was scored against every product by ROCS [@rush2005] (OpenEye), following Zhao 2025 [@zhao2025], and the score is the TanimotoCombo --- shape plus color/pharmacophore overlap, each in the range 0--1, for a maximum of 2.0.
+Each query was scored against every product by ROCS [@rush2005; @hawkins2007] (OpenEye), following Zhao 2025 [@zhao2025], and the score is the TanimotoCombo --- shape plus color/pharmacophore overlap, each in the range 0--1, for a maximum of 2.0.
+Both the queries and the library products were represented as multiconformer ensembles generated with OMEGA [@hawkins2010], following Zhao 2025.
 Recovery is computed against the brute-force-scored top-N products at thresholds of 25--250, and every product in every library was brute-force scored to define the ground truth.
 ROCS is the Klarich and Zhao default and provides a same-condition comparison with the prior art.
 
@@ -314,7 +315,7 @@ The 2% point is the canonical operating budget; §3.1 reports the 1--5% sweep th
 -->
 
 The statistical design is ROCS-only and simplified relative to the combined design.
-Because every library here is a 109-query repeated-measures design, a single parametric path suffices: a within-library repeated-measures ANOVA omnibus followed by Tukey HSD for FWER-controlled pairwise contrasts.
+Because every library here is a 109-query repeated-measures design, a single parametric path suffices: a within-library repeated-measures ANOVA omnibus followed by Tukey HSD [@tukey1949] for FWER-controlled pairwise contrasts.
 No non-parametric across-library tests are used --- they belonged to the combined multi-regime design and are unnecessary on this homogeneous ROCS panel --- and likewise the planned-Welch and Bonferroni-4 complement and the dual significance-annotation convention, which are needed only for single-query libraries with heterogeneous variance, are introduced in the companion structure-based paper rather than here.
 
 Within each library, recovery is analysed by repeated-measures ANOVA and Tukey HSD on (query × replicate) blocks.
@@ -327,7 +328,7 @@ Queries are the repeated-measures factor --- the same 109 queries are screened b
 Twenty replicates were chosen so the per-cell standard error (≈ σ/√2180) resolves the ~1--2 pp practical-significance threshold the manuscript reports against.
 
 Effect sizes are reported on the recovery scale and validated against Zhao 2025.
-Because all measurements share the % recovery scale, the raw mean difference with a 95% confidence interval is the primary effect-size statement (Cohen's d is retained in the parquet outputs for audit).
+Because all measurements share the % recovery scale, the raw mean difference with a 95% confidence interval is the primary effect-size statement (Cohen's d [@cohen1992] is retained in the parquet outputs for audit).
 We cross-validate on rxn206 (directly comparable to Zhao): the effect sizes are identical under Zhao's paired-t test and the Ash framework, and the TACTICS framework adds FWER control and effect-size reporting while remaining strictly more conservative.
 
 # Results

@@ -29,9 +29,9 @@ TACTICS-manuscript/
    Clean diffs, stable line numbers for collaborator comments.
    Quarto/pandoc join consecutive lines within a paragraph; preserve a blank line between paragraphs.
 
-2. **Heptabase card IDs in HTML comments** anchor each subsection to its source card.
-   Format: `<!-- Source card: [TYPE] Title (CARD_ID) -->`.
-   When drafting a paragraph, fetch the linked card with `Heptabase:get_object` for the current evidence and framing.
+2. **Heptabase source-card comments live in `_outline.qmd`, not in the final draft.**
+   In the outline, anchor each subsection to its source card with `<!-- Source card: [TYPE] Title (CARD_ID) -->`, and fetch the linked card with `Heptabase:get_object` for current evidence and framing while building or maintaining the outline.
+   The final draft (`manuscript.qmd`) carries **no** source-card anchors or card IDs — strip them when translating the outline into prose.
 
 3. **Citation keys**: `[@firstauthorYEAR]` (e.g., `[@klarich2024]`, `[@zhao2025]`).
    Add new entries to `references.bib`.

@@ -4,7 +4,7 @@ author:
   - name: Aakankschit Nandkeolyar
     email: anandkeo@uci.edu
     affiliation: University of California, Irvine
-  - name: Remco van den Broek
+  - name: Remco L. van den Broek
     affiliation: Leiden University
   - name: Donald J. M. van Pinxteren
     affiliation: Groningen University

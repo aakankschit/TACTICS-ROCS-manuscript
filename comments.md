@@ -157,3 +157,129 @@ Record the current line number and a short anchor quote so the note still makes 
 - Comment: The introduction becomes too implementation-heavy here. Details such as the package framing and software-component description feel more like Methods or availability material than introduction-level framing.
 - Proposed revision: Trim the software-packaging detail here and keep the introduction focused on the conceptual contribution; move implementation-heavy phrasing elsewhere if needed.
 - Status: `open`
+
+### Comment 17
+
+- Line: `113`
+- Anchor text: `The four selection strategies develop in lineage order...`
+- Type: `structure`
+- Comment: A high-level overview of how the TACTICS algorithms work in general is missing here. Before diving into the section breakdown, it would help to state the overall scheme of warmup followed by iterative sampling/selection so readers understand where each subsection fits.
+- Proposed revision: Add a short orienting paragraph that sketches the full workflow at a high level, for example warmup first, then repeated posterior sampling, reagent selection, compound scoring, and posterior updating.
+- Status: `open`
+
+### Comment 18
+
+- Line: `115-135`
+- Anchor text: `### Thompson Sampling: the shared bandit core`
+- Type: `clarity`
+- Comment: This section would benefit from a more readable plain-language introduction before the equations so a non-math reader can understand the core idea without parsing the notation first.
+- Proposed revision: Add a short lead-in that explains, in words, that the method treats each reagent as having an unknown average quality that is updated as compounds are tested, and that the equations formalize this update.
+- Status: `open`
+
+### Comment 19
+
+- Line: `160-173`
+- Anchor text: `### GMIC: per-component criticality...`
+- Type: `clarity`
+- Comment: GMIC is one of the densest equation sections and especially needs an intuitive opening sentence before the formula.
+- Proposed revision: Add a brief plain-language introduction such as that GMIC asks which component is still unresolved versus already learned, and that the equation quantifies that distinction.
+- Status: `open`
+
+### Comment 20
+
+- Line: `175-194`
+- Anchor text: `### TACTICS RWS`
+- Type: `clarity`
+- Comment: This section would be easier to scan with a short conceptual introduction before the mechanism details and equations.
+- Proposed revision: Add a reader-friendly opening sentence explaining that TACTICS RWS makes two decisions adaptively: which component to explore and how strongly to explore it.
+- Status: `open`
+
+### Comment 21
+
+- Line: `196-220`
+- Anchor text: `### TACTICS TT-TS`
+- Type: `clarity`
+- Comment: TT-TS would benefit from a plain-language overview before the equations so readers can follow the idea without first decoding the notation.
+- Proposed revision: Add a short introductory sentence explaining that TT-TS explores when two plausible posterior draws disagree, using disagreement as a proxy for uncertainty.
+- Status: `open`
+
+### Comment 22
+
+- Line: `279-297`
+- Anchor text: `## 2.3 Statistical analysis`
+- Type: `clarity`
+- Comment: The statistics section could also use a short readable introduction before naming the specific tests so non-specialist readers can understand the analysis plan at a high level.
+- Proposed revision: Add a brief lead-in stating that the analysis compares methods within each library while controlling family-wise error across pairwise comparisons, and then introduce the repeated-measures ANOVA and Tukey HSD details.
+- Status: `open`
+
+### Comment 23
+
+- Line: `226`
+- Anchor text: `...the subject of the companion paper.`
+- Type: `question`
+- Comment: The reference to the companion paper needs a clear publication strategy and citation approach. This likely works best if the two papers are submitted at the same time, so the cross-reference is straightforward and does not point to an unavailable manuscript.
+- Proposed revision: Decide how the companion paper will be referenced here, likely in coordination with simultaneous submission.
+- Status: `open`
+
+### Comment 24
+
+- Line: `311`
+- Anchor text: `![ROCS budget-sensitivity panels...`
+- Type: `figure`
+- Comment: This figure needs more information to stand on its own. It is not clear what the error bars represent, "library fraction" appears here before the text has established that terminology (the text refers to budget instead), and the y-axes are not aligned between the 2-component and 3-component panels.
+- Proposed revision: Expand the caption or figure annotation to define the error bars, align the terminology with the main text (`budget` versus `library fraction`), and consider aligning the y-axes across the two panels for easier visual comparison.
+- Status: `open`
+
+### Comment 25
+
+- Line: `304`
+- Anchor text: `Across budgets of 1--5%, TACTICS beats Legacy...`
+- Type: `structure`
+- Comment: This statement should point the reader to the relevant figure.
+- Proposed revision: Add an explicit reference to Figure 1 / `@fig-budget` in this sentence or the immediately following one.
+- Status: `open`
+
+### Comment 26
+
+- Line: `315-316`
+- Anchor text: `Best-TACTICS beats best-Legacy on 19 of 20...` / `The per-library Δ ranges...`
+- Type: `clarity`
+- Comment: It is not clear which figure or SI item supports these specific claims.
+- Proposed revision: Add an explicit pointer to the relevant main-text figure and/or SI table where the 19-of-20 result and the per-library Δ range can be verified.
+- Status: `open`
+
+### Comment 27
+
+- Line: `339-358`
+- Anchor text: `## 3.3 TACTICS's lead over Legacy RWS...`
+- Type: `structure`
+- Comment: The added value of this section is not yet clear. It reads as if it repeats the same result as Section 3.2, but restated relative to the Legacy Greedy baseline. As written, Section 3.3 risks feeling like a replica rather than a distinct analysis.
+- Proposed revision: Clarify the unique purpose of Section 3.3 at the start of the section, or tighten/merge it if the normalized-to-greedy view does not add a clearly different interpretive result from Section 3.2.
+- Status: `open`
+
+### Comment 28
+
+- Line: `356-358`
+- Anchor text: `![Stacked recovery-gain bars...` / `![Increase in recovery over Legacy Greedy...`
+- Type: `figure`
+- Comment: Figure 7 may be redundant. Its information appears to overlap strongly with Figure 6, where the arrows already communicate the same pattern.
+- Proposed revision: Consider making Figure 7 a panel within Figure 6, or remove it entirely if it does not add information beyond what Figure 6 already shows.
+- Status: `open`
+
+### Comment 29
+
+- Line: `356-360`
+- Anchor text: `Figure 6 / Figure 7 context into the next figures`
+- Type: `figure`
+- Comment: Figures 8 and 9 would likely work better if merged with Figures 6 and 7 so TT-TS, TACTICS RWS, and Legacy RWS are shown together in one consolidated figure sequence. This would make comparison across the three methods easier and reduce the sense that the Results are repeating the same message across multiple separate figures.
+- Proposed revision: Reorganize these figures into combined multi-panel figures that place TT-TS, TACTICS RWS, and Legacy RWS side by side, or otherwise consolidate the figure set to improve cross-method comparison and reduce repetition.
+- Status: `open`
+
+### Comment 30
+
+- Line: `360-400`
+- Anchor text: `## 3.5 ...`
+- Type: `clarity`
+- Comment: Section 3.5 needs clearer language about what exactly is being observed in the figures/results and why those observations show that the method is working as intended. Right now the interpretation feels under-explained relative to the mechanistic claim.
+- Proposed revision: Strengthen the section's interpretive sentences so they explicitly state the observed pattern, then connect that pattern to the intended mechanism and explain why it supports the claim.
+- Status: `open`

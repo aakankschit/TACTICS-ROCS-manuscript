@@ -4,11 +4,11 @@ author:
   - name: Aakankschit Nandkeolyar
     email: anandkeo@uci.edu
     affiliation: University of California, Irvine
-  - name: Remco van den Broek
+  - name: Remco L. van den Broek
     affiliation: Leiden University
   - name: Donald J. M. van Pinxteren
     affiliation: Groningen University
-  - name: Gerard J. P. van Western
+  - name: Gerard J. P. van Westen
     affiliation: Leiden University
   - name: Willem Jespers
     email: w.jespers@rug.nl
@@ -467,6 +467,7 @@ The manuscript source in Quarto and the figure-generation scripts are contained 
 
 Computation was performed on the UCI High-Performance Computing Cluster (HPC3).
 ROCS and other OpenEye software were used under an academic license from OpenEye Scientific (Cadence Molecular Sciences).
+Research reported in this publication was supported by Oncode Accelerator, a Dutch National Growth Fund project under grant number NGFOP2201. (R.L.v.d.B., G.J.P.v.W)
 TODO(ref) — add funding/grant acknowledgement.
 
 # References

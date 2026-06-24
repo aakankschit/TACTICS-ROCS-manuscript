@@ -396,20 +396,28 @@ The layer-2 diagnostic plots the per-component intensity knob as a multiplier ce
 
 # Discussion
 
-## 4.1 TACTICS as efficient learning
+## 4.1 TACTICS improves budget efficiency by reallocating exploration
 
-TACTICS implements information-driven exploration reallocation, whereas Legacy RWS implements a signal-blind round-robin.
-TACTICS RWS (GMIC plus the temperature scale) and TT-TS (posterior disagreement) detect which components have been learned and reallocate exploration toward components that remain uncertain, while Legacy RWS spends 1/N of every cycle heating each component regardless of accumulated information.
-This is the architectural source of the budget-efficiency result (§3.1) and the wider-top-N divergence (§3.3): the method that stops re-exploring resolved components recovers more per evaluation.
+The budget-sensitivity results show that the main benefit of TACTICS is not only higher final recovery, but better use of each evaluated product.
+At low evaluated library fractions, the search has only sparse information about reagent quality, so exploration decisions have a disproportionate effect on recovery.
+TACTICS improves this setting by reallocating exploration according to what the search has already learned, whereas Legacy RWS follows a fixed round-robin exploration schedule [@zhao2025].
+In TACTICS RWS, this reallocation is implemented through GMIC-directed component routing and adaptive temperature scaling; in TACTICS TT-TS, it is implemented through posterior disagreement between plausible reagent-value draws.
+Both mechanisms address the same question: where exploration should be applied, and how strongly, as evidence accumulates.
 
-Adaptive exploration converts directly into recovery per evaluation, the resource that matters when each evaluation is a synthesis or an assay.
-Because TACTICS reallocates exploration toward components whose signal is still unresolved, it recovers more top compounds at a smaller evaluation budget (§3.1), with its lead over Legacy RWS largest at the tightest 1% budget.
-This is the operative constraint for ultra-large make-on-demand libraries, whose 10⁹–10¹³ enumerable products dwarf any synthesizable subset [@warr2022; @grygorenko2020]; reaching the same recovery in fewer evaluations directly lowers the downstream synthesis-and-assay cost [@ash2025; @graff2021].
+The degradation at low evaluated library fractions in @fig-budget is therefore an important part of the result rather than only a performance limitation.
+When only a small fraction of the library is evaluated, the warmup and early posterior updates cover only a sparse subset of reagent space.
+At these budgets, high-value reagents may remain unobserved, and early posterior estimates can have disproportionate influence on subsequent selection.
+TACTICS mitigates, but does not remove, this low-budget degradation by redirecting exploration according to the observed search state.
+The 2% evaluated library fraction is therefore used for subsequent method comparisons because it is the lowest tested operating point that avoids the stronger degradation observed at 1%, while still representing a stringent budget-limited screen.
 
-The two-layer adaptive mechanism helps most on two-component libraries and remains beneficial on three-component ones.
-TACTICS's advantage over Legacy RWS is largest on the two-component panel --- where Legacy RWS's blind round-robin even falls below plain greedy at wide top-N (§3.3) --- and narrows but stays positive on three-component libraries; the GMIC-directed routing and the adaptive temperature and σ scaling carry this together, even though GMIC's own signal is mildly blunted on the larger two-component reagent sets (§4.4).
-The reason is a clustering effect: the most query-similar products concentrate on a few high-scoring building blocks that greedy and Legacy RWS over-exploit, whereas the less-similar members of a wider top-N window are assembled from other building blocks --- shape-similar hits that ROCS reaches by scaffold hopping rather than shared substructure [@rush2005].
-TACTICS's reallocated exploration recovers these other-cluster hits, which is why its advantage grows as the top-N hits disperse across more building blocks (§3.4) and its recovery decays less steeply as the window widens (§4.2); this is the precursor to the Legacy RWS failure mode in §4.2, where a blind round-robin cannot move past the over-exploited cluster to the less-similar hits beyond it.
+This distinction matters because the immediate bottleneck in combinatorial virtual screening is the number of products that can be evaluated by the scoring pipeline [@warr2022; @hoffmann2019; @sadybekov2023].
+Recovery is defined here with respect to ROCS scoring rather than direct experimental activity, but reducing the number of scored products needed to recover the same top-N set still lowers the computational prioritization burden and concentrates downstream synthesis or assay follow-up on a smaller candidate set [@rush2005; @warr2022].
+Because the later comparisons are made at 2% under equalized evaluation budgets, family-wise error control, and effect-size reporting, the observed TACTICS advantage is best interpreted as a benchmark-level improvement at a stringent operating point rather than an isolated per-library outcome [@ash2025].
+
+The same mechanism also explains why the advantage is strongest on the two-component panel and remains positive on the three-component panel.
+In two-component libraries, fixed round-robin exploration can repeatedly revisit a component whose high-scoring reagents have already been identified, while the other component may still contain unresolved signal.
+TACTICS can instead reallocate exploration toward the component where additional sampling remains useful.
+In three-component libraries, the larger number of components makes exploratory allocation useful for all methods, which narrows the relative difference, but TACTICS still benefits from replacing a fixed schedule with search-state-dependent routing and intensity control.
 
 ## 4.2 Resolving Zhao 2025's wide-top-N pathology
 

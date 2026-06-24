@@ -72,21 +72,25 @@ Zhao et al. addressed this by replacing greedy selection with Boltzmann-weighted
 Across 109 ROCS queries on twenty 1-million-compound libraries, RWS performed comparably to Thompson Sampling on two-component libraries but outperformed it in a statistically significant way on 9 of 10 three-component libraries [@zhao2025]. 
 This establishes roulette-wheel selection as a stronger exploratory baseline, but leaves open whether exploration should be allocated adaptively according to what the search has already learned.
 
-## 1.3 The gap: existing strategies do not adapt exploration to what the search has learned
+## 1.3 Open challenges in Thompson Sampling for combinatorial screening
 
-The algorithmic gap is that ligand-based screening needs an adaptive explore/exploit balance that neither prior method provides.
-Ligand-based scoring (ROCS) ranks products by their shape and pharmacophore similarity to a reference molecule, so the top-scoring products cluster around the substructures most similar to that reference.
-Greedy Thompson Sampling (Klarich) is exploitation-dominated --- it concentrates selection on the most-similar reagents and tends to stay within that local cluster, rarely sampling the reagents that build still-strong products in neighbouring regions of chemical space.
-Zhao's roulette-wheel selection adds exploration through thermal cycling, but its fixed round-robin schedule over-corrects --- it keeps heating components whose signal is already resolved, over-exploring and spending budget where it no longer helps.
-Neither adapts the explore/exploit balance to what has been learned during the search; the gap is an adaptive selection strategy that exploits the best-similar reagents while exploring just enough to escape the local cluster --- the role the adaptive methods developed here fill.
+Current Thompson Sampling variants still treat exploration as a fixed design choice rather than a quantity to adapt during the search. 
+In the ROCS similarity setting considered here, products are scored by shape and pharmacophore similarity to a query molecule, so the highest-scoring products tend to cluster around reference-like substructures. 
+Greedy Thompson Sampling exploits strongly: it repeatedly selects reagents with high posterior samples and can therefore concentrate evaluations in a narrow high-similarity region. 
+Roulette-wheel selection broadens the search by adding stochastic selection and thermal cycling, but its round-robin exploration schedule is fixed rather than learned from the observed scores. 
+As a result, it can continue to heat components whose signal is already largely resolved. 
+The unresolved problem is therefore not whether exploration is useful, but where and how strongly exploration should be applied as evidence accumulates.
 
-The evaluation gap is that a method must be judged across the full similarity gradient, not at a single narrow window.
-Useful screening recovers not only the handful of most-similar products but the broader set of still-relevant analogues; widening the recovery window (top-N) progressively admits compounds that are less similar to the reference yet still chemically relevant.
-How well a method finds --- and differentiates --- compounds from very-similar down to minimally-similar is therefore the property of interest, and it is precisely what escaping the local cluster enables.
-Prior work reports recovery mainly at a single narrow top-N; this work resolves recovery across the top-N range (§3.2, §3.4).
+Performance also depends on the operating point at which recovery is measured. 
+Recovery at one library-screen percentage, such as a fixed 1--2% evaluation budget, shows performance under a single scoring budget but does not reveal whether a method remains efficient when the budget becomes tighter or more permissive. 
+Similarly, recovery at one narrow top-N window can overemphasize the nearest high-similarity cluster. 
+As top-N widens, the recovery task increasingly includes broader but still high-scoring chemical matter, moving from very similar products toward less similar but still relevant analogues. 
+Evaluating recovery across both library-screen percentages and top-N values therefore tests whether a method only exploits the closest local cluster at one budget, or continues to recover useful compounds across budget and similarity gradients.
 
-The statistical gap is that prior comparisons lack a cross-library, FWER-controlled framework.
-Klarich uses paired t-tests with Bonferroni correction within a single figure, and Zhao uses uncorrected paired t-tests per library; neither applies a benchmark-statistics framework such as that of Ash et al. [@ash2025], which controls family-wise error across many libraries and reports comparable effect sizes (how this work closes the gap is described in §1.4 and §2.3).
+Finally, cross-library comparisons require a unified statistical framework. 
+Klarich et al. and Zhao et al. established Thompson Sampling and roulette-wheel selection as strong baselines, but their statistical analyses were narrower in scope: Klarich et al. used paired tests with Bonferroni correction within a limited comparison setting, whereas Zhao et al. reported paired tests per library. 
+Following the method-comparison principles emphasized by Ash et al. for small-molecule machine-learning benchmarks [@ash2025], this work evaluates adaptive and legacy methods across the full 20-library ROCS benchmark using a consistent framework with family-wise error control and effect-size reporting. 
+This allows performance differences to be interpreted as cross-library effects rather than isolated per-library observations.
 
 ## 1.4 TACTICS: two adaptive selection strategies and a rigorous ROCS benchmark
 

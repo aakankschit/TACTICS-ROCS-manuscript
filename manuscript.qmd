@@ -414,54 +414,60 @@ This distinction matters because the immediate bottleneck in combinatorial virtu
 Recovery is defined here with respect to ROCS scoring rather than direct experimental activity, but reducing the number of scored products needed to recover the same top-N set still lowers the computational prioritization burden and concentrates downstream synthesis or assay follow-up on a smaller candidate set [@rush2005; @warr2022].
 Because the later comparisons are made at 2% under equalized evaluation budgets, family-wise error control, and effect-size reporting, the observed TACTICS advantage is best interpreted as a benchmark-level improvement at a stringent operating point rather than an isolated per-library outcome [@ash2025].
 
-The same mechanism also explains why the advantage is strongest on the two-component panel and remains positive on the three-component panel.
+The same mechanism also explains why the advantage is strongest on the two-component panel and remains positive on the three-component panel (@fig-budget; @fig-improve-greedy).
 In two-component libraries, fixed round-robin exploration can repeatedly revisit a component whose high-scoring reagents have already been identified, while the other component may still contain unresolved signal.
 TACTICS can instead reallocate exploration toward the component where additional sampling remains useful.
 In three-component libraries, the larger number of components makes exploratory allocation useful for all methods, which narrows the relative difference, but TACTICS still benefits from replacing a fixed schedule with search-state-dependent routing and intensity control.
 
-## 4.2 Resolving Zhao 2025's wide-top-N pathology
+## 4.2 Adaptive exploration explains the wide-top-N advantage
 
-ROCS recovery decays as top-N widens because deeper hits require second-cluster reagents.
-At top-25, hits cluster around the strongest-mean reagents, which any method can reach; at top-250 the first SAR series is exhausted and new hits live in reagents that were uninformative under the first cluster's posteriors and must be discovered through fresh exploration.
-TACTICS decays about 1.7× more slowly than Legacy RWS (TT-TS −3.63 pp versus Legacy RWS −6.49 pp from top-25 to top-250), and the TACTICS-over-Legacy-RWS advantage grows monotonically (+2.19, +3.53, and +5.05 pp at top-25, top-100, and top-250).
+The top-N analysis asks whether adaptive exploration remains useful when recovery is measured beyond the narrow set of highest-scoring products.
+As the recovery window widens, the target set is expected to become less confined to the strongest initial reagent combinations and more dependent on broader reagent coverage.
+At narrow windows such as top-25, many high-scoring products can be recovered by exploiting the strongest posterior-mean reagents.
+At wider windows such as top-100 and top-250, recovery increasingly depends on finding additional high-scoring combinations outside this first dominant region.
 
-Legacy RWS decays fastest, and this corrects the notion of "multi-component exploration."
-Legacy RWS's symmetric round-robin keeps heating components that are already resolved, wasting exploration at exactly the top-N regime where it should consolidate --- the mechanism behind its negative contribution on 2-component libraries (§3.3).
-TACTICS is able to redirect exploration to the correct reaction component instead of uncoordinated exploration.
-This results in adaptability to a given query and library.
+TACTICS maintains recovery more effectively across this widening window.
+The aggregate TT-TS lead over Legacy RWS increases from +2.19 pp at top-25 to +3.53 pp at top-100 and +5.05 pp at top-250 (@fig-recovery-topn).
+The gain-over-greedy decomposition clarifies where this widening advantage appears most strongly: on three-component libraries, Legacy RWS remains close to the TACTICS methods, whereas on two-component libraries Legacy RWS drops below Legacy Greedy at wider top-N while both TACTICS methods remain positive (@fig-improve-greedy).
+This pattern indicates that the main benefit of TACTICS is not only stronger exploitation of the highest-scoring reagents, but improved recovery of the broader set of products that becomes relevant as top-N expands.
 
-The diversity tradeoff is the centerpiece of this discussion.
-Connecting §3.4 and §3.3, the same information-driven reallocation that recovers more diverse hits is what keeps the advantage growing at wider top-N: TACTICS extends Zhao's Figure 5 argument by one mechanistic layer, in which information-driven reallocation handles within-library top-N expansion more steadily than a symmetric round-robin.
+The diversity analysis provides the link between this recovery pattern and the underlying selection behavior.
+Recovery declines as the top-100 hits span more unique reagents, but the decline is gentler for TACTICS than for Legacy RWS (@fig-div-vec).
+As a result, the TACTICS-minus-Legacy-RWS advantage is sustained rather than erased on more diverse libraries (@fig-div-slope).
+Zhao et al. showed that stochastic RWS can improve over purely greedy Thompson Sampling by broadening the search [@zhao2025].
+The present results refine that interpretation: stochastic exploration is useful, but fixed symmetric cycling is not sufficient when the relevant top-N products are unevenly distributed across reagents.
+Legacy RWS continues to allocate exploration by schedule, whereas TACTICS allocates exploration according to the observed state of the search.
+The relevant contrast is therefore not exploration versus exploitation alone, but fixed exploration versus search-state-dependent exploration.
 
 ## 4.3 The two TACTICS selection methods are interchangeable on similarity scoring
 
-The two TACTICS selection methods are practically equivalent on the ROCS panel, so headlining TT-TS needs no per-library method-selection caveat.
-Across the per-library top-N comparison (the SI per-library table; TODO(ref) — add SI table number), TACTICS RWS exceeds TT-TS on only 21 of 200 (library × top-N) cells, with a maximum gap of 0.79 pp, below practical significance; the only persistent difference is one library (betti, about 0.5 pp), with narrow-top-N flips on orru and poparov and all others below 0.1 pp (replicate noise).
+For ROCS similarity scoring, the two TACTICS variants lead to the same practical recommendation.
+At the canonical 2% evaluation budget, TACTICS TT-TS and TACTICS RWS rank first and second across the 20-library ROCS benchmark, with mean top-100 recoveries of 86.5 ± 3.3% and 85.9 ± 3.5%, respectively (§3.2).
+Both methods outperform the Legacy baselines across the panel, and their difference from each other is small relative to their shared advantage over Legacy RWS and Legacy Greedy.
+Thus, on this ROCS benchmark, method choice between TACTICS RWS and TT-TS is not a major practical determinant of recovery.
 
-When reagent means are informative, the μ-driven and σ-driven selection channels coincide, which sets up the companion paper.
-Both TACTICS methods share the GMIC-directed routing and differ mainly in the selection channel --- the μ-Boltzmann roulette of TACTICS RWS versus the σ-disagreement Top-Two sampling of TT-TS.
-On ligand-similarity scoring the reagent posterior means are informative, so the μ- and σ-channels select the same reagents and the methods agree.
-This names the exact condition under which they must diverge --- non-informative means --- which is the non-additive structure-based regime of the companion paper, where the σ-channel of TT-TS reaches mean-uninformative reagents that the μ-channel cannot.
+This equivalence is consistent with the structure of ligand-similarity scoring.
+Both TACTICS methods share the same GMIC-directed component routing and differ mainly in the exploration lever applied to the selected component: TACTICS RWS uses Boltzmann-weighted roulette selection with adaptive temperature scaling, whereas TACTICS TT-TS uses posterior disagreement after adaptive posterior-variance scaling (§2.1.7).
+On ROCS scoring, reagent posterior means remain informative because products are ranked by shape and pharmacophore similarity to the query molecule [@rush2005; @hawkins2007].
+Under these conditions, the mean-driven and uncertainty-driven selection channels tend to prioritize similar high-value regions of reagent space, even though they implement exploration differently.
+This explains why the two TACTICS variants are effectively interchangeable for ligand-similarity recovery.
 
-## 4.4 Limitations and future work
-
-The panel contains no imbalanced ROCS libraries.
-The warmup-and-selection coupling on highly imbalanced libraries (large reagent-count ratios) is demonstrated in the companion paper rather than here, and the ROCS panel is close to balanced.
-
-GMIC has a structural observation-density threshold, a conservative-signal limitation.
-GMIC is a signal-to-noise ratio (@eq-gmic) whose denominator is the average posterior variance over all reagents in a component, including the many that a budget-limited search never explores and that therefore keep their wide warmup-level variance.
-When a component holds more reagents than the budget can meaningfully observe (as a rule of thumb, a reagent count of roughly 5--10% or more of the total evaluation budget), those unexplored reagents dominate the average, inflate the noise term, and drive GMIC toward 0 even when the explored reagents carry real signal --- so GMIC reads as a conservative, blunted criticality estimate on large components or tight budgets (on this panel the three-component libraries, with ~100 reagents per component, are unaffected, while the two-component libraries, with ~1,000 reagents, about 5% of the 20,000-evaluation budget, sit near the threshold and are mildly blunted).
-This conservatism is safe --- GMIC self-corrects toward neutral rather than misfiring, part of why TACTICS RWS never underperforms Legacy RWS --- but it likely leaves recovery on the table, and an observation-weighted GMIC that down-weights under-observed reagents is the fix, scoped to a future method refinement (TACTICS v2).
-
-Several extensions follow from this work.
-The companion structure-based paper examines the σ-primitive's role on non-additive scoring; TACTICS v2 will add method refinements (observation-weighted GMIC and EMA-threshold recalibration); and further directions include reagent expansion through vendor mapping and generative chemistry, and multi-objective TACTICS.
+These conclusions are specific to the ROCS similarity benchmark studied here.
+They show that adaptive exploration improves recovery across budgets and top-N windows, but they do not establish that TACTICS RWS and TACTICS TT-TS will remain interchangeable for highly imbalanced libraries or strongly non-additive structure-based scoring functions.
 
 # Conclusion
 
-We introduced TACTICS, a Thompson-Sampling framework for ligand-based combinatorial screening with two algorithmic enhancements over the prior art: GMIC-weighted criticality rotation with an EMA-smoothed adaptive temperature scale, extending the recency-weighted sampling of Zhao 2025 [@zhao2025], and Top-Two Thompson Sampling with adaptive posterior-σ scaling, extending the Thompson Sampling of Klarich 2024 [@klarich2024] with a σ-based two-sample disagreement primitive that explores high-variance reagents.
-Across 20 ROCS similarity libraries, TACTICS recovered more top compounds than the prior art and did so increasingly at *lower* evaluation budgets; a chained decomposition shows that of the total gain over standard Thompson Sampling, the algorithmic additions in TACTICS contribute +3.53 pp at top-100, growing to +5.05 pp at top-250, and reveal a previously undocumented failure of Zhao's symmetric thermal cycling at wide top-N on 2-component libraries that TACTICS repairs.
-On similarity scoring the two TACTICS selection primitives are practically interchangeable; the condition under which they diverge, non-additive structure-based scoring, is the subject of a companion paper.
-Code and a reproducible ROCS benchmark are released openly with the manuscript.
+TACTICS shows that adaptive exploration improves budget-limited ligand-similarity screening of combinatorial libraries.
+By replacing fixed greedy or round-robin selection behaviour with search-state-dependent component routing and exploration-intensity control, TACTICS recovers more top ROCS-scoring compounds per evaluated product while retaining the practical deployment advantages of Thompson Sampling.
+Across the 20-library ROCS benchmark at the canonical 2% evaluation budget, best-TACTICS outperformed best-Legacy on 19 of 20 libraries at top-100, and both TACTICS variants ranked ahead of the Legacy baselines.
+The advantage was strongest when evaluations were most constrained and widened as the recovery window expanded, supporting the central interpretation that adaptive exploration is most valuable when high-scoring products are not confined to the first dominant similarity region.
+
+These gains were evaluated under equalized budgets and a unified cross-library statistical framework with family-wise error control and effect-size reporting, so the improvement is not an artifact of extra evaluations or isolated per-library comparisons.
+The results refine the earlier view of roulette-wheel exploration: stochastic exploration is useful, but fixed symmetric cycling is less robust than search-state-dependent exploration when broader top-N recovery requires wider reagent coverage.
+On ROCS similarity scoring, TACTICS RWS and TACTICS TT-TS were practically interchangeable, consistent with posterior means remaining informative for shape- and pharmacophore-based ranking.
+This equivalence should not be assumed for highly imbalanced libraries or strongly non-additive structure-based scoring functions without separate evaluation.
+
+Together with the accompanying code and reproducible ROCS benchmark, these results establish TACTICS as a practical adaptive Thompson Sampling framework for ligand-similarity prioritization.
 
 # Data and code availability
 

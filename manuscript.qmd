@@ -40,33 +40,37 @@ abstract: |
 
 ## 1.1 Hit identification on ultra-large combinatorial libraries
 
-Hit identification has shifted from in-house screening collections to outsourced campaigns on combinatorial space supplied by contract research organizations.
-Over the past decade, hit-finding in small-molecule discovery has increasingly devolved to contract research organizations --- Enamine, WuXi AppTec, Pharmaron, Evotec --- that supply both the chemical matter and the virtual-screening infrastructure that nominates which products to synthesize.
-This places combinatorial libraries, rather than curated screening decks, at the center of modern hit identification [@schuhmacher2016; @mullard2017; @sadybekov2023].
+Hit identification in small-molecule drug discovery has moved beyond screening fixed in-house collections toward exploring much larger spaces of synthesizable molecules [@sadybekov2023].
+Combinatorial libraries are central to this shift because they replace static screening decks with reaction-defined product spaces: compact sets of building blocks and validated chemistry can generate many related compounds, each linked to a plausible synthetic route [@grygorenko2020].
+Developments in automated chemistry, together with the availability of purchasable building blocks and make-on-demand molecules, make these libraries not only enumerable in silico but also actionable through ordering, synthesis, and experimental follow-up. [@coley2019; @tom2024; @warr2022].
+Modern hit identification therefore increasingly depends on navigating combinatorial chemical spaces that are far larger than can be evaluated exhaustively.
 
-These libraries reach 10⁹–10¹³ products and exceed any tractable scoring budget by orders of magnitude.
-The dominant offerings --- Enamine REAL (~50 × 10⁹ make-on-demand products from ~140 reactions × 140,000 building blocks), WuXi GalaXi (~10¹⁰), eMolecules eXplore (~10¹⁰), and DNA-encoded libraries (10⁹–10¹³) --- are constructed combinatorially from reagent sets spanning balanced panels to highly imbalanced production libraries.
-Because the pharma–CRO transaction is structured around scoring access rather than physical inventory, the binding resource is the number of products a virtual-screening pipeline can score [@grygorenko2020; @goodnow2017; @hoffmann2019; @warr2022].
+The scale of modern combinatorial chemistry is often described at the level of aggregate collections: Enamine REAL, WuXi GalaXi, eMolecules eXplore, and DNA-encoded libraries each contain billions to trillions of possible or make-on-demand products [@sadybekov2023; @goodnow2017; @neumann2023].
+These headline numbers, however, usually combine many reaction-defined libraries rather than representing a single uniform product space [@hoffmann2019].
+For algorithmic selection, the relevant unit is therefore a specific reaction scheme and its available reagents; even at this level, a two- or three-component library can span from thousands to many millions of possible products, and in large cases hundreds of millions, depending on reagent-set size and filtering [@grygorenko2020].
 
-Exhaustive scoring of these libraries is infeasible, which motivates algorithmic selection that recovers most of the top-K while scoring no more than 1--2% of the enumerated space.
-Brute-force similarity or structure-based scoring demonstrations on 10⁹–10¹⁰-product collections require 10⁵–10⁶ CPU hours and remain accessible to only a handful of groups.
-The practical alternative, and the algorithmic objective of this work, is to select a small fraction of products for evaluation while recovering the majority of the top-K best-scoring compounds --- equivalently, to recover more top compounds per evaluation spent.
+Because synthesis is typically preceded by virtual prioritization, the immediate bottleneck is the number of products a virtual-screening pipeline can score [@warr2022; @hoffmann2019; @sadybekov2023].
+This motivates algorithmic selection strategies that recover most of the top-N while scoring only a small fraction of the enumerated space.
+The practical objective is therefore prioritization: select a limited number of products for evaluation while recovering the majority of the highest-scoring compounds, so that computational effort and experimental follow-up are concentrated on the most promising synthesizable molecules.
 
 ## 1.2 Thompson Sampling for combinatorial library screening
 
-Thompson Sampling is well-matched to combinatorial library screening.
-It stands against the alternatives a reviewer will raise --- surrogate-model active learning [@graff2021], deep-learning structure-based surrogates [@gentile2020], and evolutionary or genetic search [@jensen2019] --- because the multi-armed bandit framing maps naturally onto the (reagent × component) structure, with one arm per reagent and the product score a noisy reward [@thompson1933; @russo2018].
-Unlike surrogate-model approaches, which must train a scoring-function- and target-specific regressor and retrain it whenever either changes, Thompson Sampling requires no surrogate training, is agnostic to whether scores come from similarity, structure-based scoring, or future machine-learning predictors, and parallelizes trivially at the batch level --- the right fit for production-scale screening where the scoring call is the expensive part.
-This work therefore extends the Thompson Sampling family rather than replacing it, retaining the deployment properties that make it practical.
+Thompson Sampling is well-matched for budget-limited combinatorial library screening. 
+In a reaction-defined library, products are generated by choosing one reagent from each reaction component, so the search problem can be framed naturally as a structured multi-armed bandit: each reagent is an arm, and each scored product provides a noisy reward for the reagents used to construct it [@thompson1933; @russo2018]. 
+Several alternative search classes are available, including surrogate-model active learning [@graff2021], deep-learning structure-based surrogates [@gentile2020], and evolutionary or genetic search [@jensen2019]. 
+Compared with these approaches, Thompson Sampling does not require training a target- and scoring-function-specific surrogate model, can use scores from similarity, structure-based, or machine-learning evaluators, and parallelizes naturally at the batch level. 
+These properties make it a practical method family to extend for combinatorial screening under limited evaluation budgets.
 
-Thompson Sampling recovers more than 60% of the top 100 molecules in combinatorial virtual screening [@klarich2024].
-Klarich et al. 2024 introduced Thompson Sampling for this setting, where argmax-over-posterior-samples selection performs well for ligand-similarity scoring [@klarich2024].
-For ROCS scoring it reaches 54--90% top-100 recovery at a 0.1--1% budget across libraries of 94 million to 335 million products.
-Thompson Sampling with shape-based scoring has since been carried into prospective discovery, recovering SARS-CoV-2 macrodomain inhibitors through fragment linking and active learning [@correy2025].
+Klarich et al. introduced greedy Thompson Sampling for combinatorial virtual screening, using argmax selection to choose reagents from each component [@klarich2024]. 
+They showed that Thompson Sampling can recover a substantial fraction of the top 100 compounds across multiple scoring modalities and library structures: 90/100 in a 94-million-product, three-component 2D similarity example; 54--69/100 in a 234-million-product, two-component ROCS example; and more than half of the top 100 in a 335-million-product, two-component docking example [@klarich2024]. 
+Thompson Sampling has also been used prospectively in a shape-based fragment-linking workflow: Correy et al. paired FrankenROCS with Thompson Sampling to search the 22-billion-molecule Enamine REAL database for SARS-CoV-2 macrodomain binders, followed by experimental testing and analog optimization that produced low-micromolar inhibitors [@correy2025]. 
+These studies establish Thompson Sampling as a strong baseline for low-budget search in combinatorial chemical space.
 
-Roulette-wheel selection extends greedy Thompson Sampling and recovers nearly 80% of the top-100 molecules.
-Greedy selection cannot explore chemical space efficiently and misses much of the diversity among the top-scoring compounds.
-Zhao et al. 2025 addressed this by replacing the greedy argmax with a Boltzmann-weighted roulette and adding round-robin thermal cycling that alternates which component is heated each cycle, and showed that roulette-wheel selection outperforms greedy Thompson Sampling on 9 of 10 three-component ROCS libraries [@zhao2025].
+Roulette-wheel selection was introduced to reduce the narrow-selection tendency of greedy Thompson Sampling. 
+Because greedy argmax selection repeatedly favors the currently highest-scoring reagents, it can concentrate evaluations in a narrow region of chemical space and miss diverse high-scoring products outside that region. 
+Zhao et al. addressed this by replacing greedy selection with Boltzmann-weighted roulette-wheel selection and thermal cycling, balancing greedy search with diversity-driven exploration [@zhao2025]. 
+Across 109 ROCS queries on twenty 1-million-compound libraries, RWS performed comparably to Thompson Sampling on two-component libraries but outperformed it in a statistically significant way on 9 of 10 three-component libraries [@zhao2025]. 
+This establishes roulette-wheel selection as a stronger exploratory baseline, but leaves open whether exploration should be allocated adaptively according to what the search has already learned.
 
 ## 1.3 The gap: existing strategies do not adapt exploration to what the search has learned
 

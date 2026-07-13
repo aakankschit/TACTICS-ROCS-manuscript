@@ -1,9 +1,7 @@
 % ------------------------------------------------------------------
-% RSC (Digital Discovery) draft layout — injected into the preamble.
-% Two-column, Times, small font, tight spacing, RSC-style captions.
-% This reproduces the *look* of the RSC article template; for the
-% authoritative submission layout use RSC's official Overleaf template
-% (see _extensions/rsc/README.md).
+% RSC (Digital Discovery) two-column article look.
+% Reproduces the layout of RSC's official article template; for the
+% authoritative submission use RSC's Overleaf template (see README).
 % ------------------------------------------------------------------
 
 \usepackage{mathptmx}                 % Times text + math (the RSC face)
@@ -17,4 +15,17 @@
             font=small,labelfont=bf,labelsep=space]{caption}
 \renewcommand{\figurename}{Fig.}
 
+\setlength{\columnsep}{6mm}
 \setlength{\parindent}{1em}
+
+% allow full-width table*/figure* floats (from the Lua filter) at top or bottom
+\usepackage{stfloats}
+
+% light RSC-style running head/foot (journal name + page); no logos
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\textsf{Digital Discovery}}
+\fancyfoot[C]{\footnotesize\textsf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}

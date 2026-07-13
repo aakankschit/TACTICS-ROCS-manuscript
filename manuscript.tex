@@ -5,11 +5,12 @@
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 %
 \documentclass[
-  10pt,
-  twoside]{extarticle}
+  9pt,
+  twoside,
+  twocolumn]{extarticle}
 \usepackage{xcolor}
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{5}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -140,11 +141,9 @@
 
 
 % ------------------------------------------------------------------
-% RSC (Digital Discovery) draft layout — injected into the preamble.
-% Two-column, Times, small font, tight spacing, RSC-style captions.
-% This reproduces the *look* of the RSC article template; for the
-% authoritative submission layout use RSC's official Overleaf template
-% (see _extensions/rsc/README.md).
+% RSC (Digital Discovery) two-column article look.
+% Reproduces the layout of RSC's official article template; for the
+% authoritative submission use RSC's Overleaf template (see README).
 % ------------------------------------------------------------------
 
 \usepackage{mathptmx}                 % Times text + math (the RSC face)
@@ -158,7 +157,20 @@
             font=small,labelfont=bf,labelsep=space]{caption}
 \renewcommand{\figurename}{Fig.}
 
+\setlength{\columnsep}{6mm}
 \setlength{\parindent}{1em}
+
+% allow full-width table*/figure* floats (from the Lua filter) at top or bottom
+\usepackage{stfloats}
+
+% light RSC-style running head/foot (journal name + page); no logos
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\textsf{Digital Discovery}}
+\fancyfoot[C]{\footnotesize\textsf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -222,26 +234,29 @@ Evaluations in Ligand-Based Combinatorial Screening}
 \author{Aakankschit Nandkeolyar \and Remco L. van den Broek \and Donald
 J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
 Jespers \and David L. Mobley}
-\date{2026-07-12}
+\date{2026-07-13}
 \begin{document}
-% RSC-styled title block (single-column draft): title, authors, affiliations,
-% then the abstract in a ruled box. Overrides Quarto's default before-body.
-\begin{center}
-{\LARGE\textbf{Adaptive Thompson Sampling Recovers More Top Compounds
-with Fewer Evaluations in Ligand-Based Combinatorial
-Screening}}\par\vspace{0.5cm}
+% RSC full-width title block spanning both columns, then the body flows
+% two-column. Overrides Quarto's default before-body partial.
+\twocolumn[
+\begin{@twocolumnfalse}
+\vspace{0.2cm}
 
-{\large\textbf{Aakankschit Nandkeolyar, Remco L. van den Broek, Donald
-J. M. van Pinxteren, Gerard J. P. van Westen, Willem
+\noindent{\LARGE\textbf{Adaptive Thompson Sampling Recovers More Top
+Compounds with Fewer Evaluations in Ligand-Based Combinatorial
+Screening}}\par\vspace{0.55cm}
+
+\noindent{\large\textbf{Aakankschit Nandkeolyar, Remco L. van den
+Broek, Donald J. M. van Pinxteren, Gerard J. P. van Westen, Willem
 Jespers\textsuperscript{*}, David L.
-Mobley\textsuperscript{*}}}\par\vspace{0.3cm}
+Mobley\textsuperscript{*}}}\par\vspace{0.35cm}
 
-{\textit{\small University of California, Irvine; Leiden
-University; Groningen University}}
-\end{center}
-\vspace{0.3cm}
+\noindent{\textit{\small University of California, Irvine; Leiden
+University; Groningen University}}\par\vspace{0.35cm}
 
-\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.15cm}
+\noindent{\textit{\small\textbf{Received Xth XXXXXXXXXX 20XX, Accepted Xth XXXXXXXXXX 20XX}}}\par
+\noindent{\small\textbf{DOI: 10.1039/xxxxxxxxxx}}\par\vspace{0.4cm}
+
 \noindent{\normalsize Hit identification increasingly runs on
 contract-research combinatorial libraries of 10⁹--10¹³ products, far
 more than any pipeline can score exhaustively, so the practical goal is
@@ -266,9 +281,12 @@ TACTICS spends its budget at the reagent level --- targeting the
 enriched reagents that carry the top compounds and pairing them with
 high-value partners --- and the two selection strategies are practically
 interchangeable on similarity scoring, which sets up their divergence on
-structure-based scoring in a companion paper.}\par\vspace{0.15cm}
+structure-based scoring in a companion paper.}\par\vspace{0.4cm}
+
 \noindent\rule{\textwidth}{0.4pt}\par\vspace{0.5cm}
 
+\end{@twocolumnfalse}
+]
 
 \section{Introduction}\label{introduction}
 
@@ -796,53 +814,32 @@ the warmup/search split varying by warmup strategy. The 2\% point is the
 canonical operating budget; §3.1 reports the 1--5\% sweep that motivates
 it.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2658}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1392}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1772}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1772}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2405}}@{}}
-\caption{Evaluation budget at the canonical 2\% operating point. All
-twenty libraries are 1-million-product, so
-\protect\texttt{budget\ =\ max(2\%\ ×\ 10⁶,\ warmup\ +\ 10⁴)\ =\ 20,000},
+\begin{table*}
+
+\caption{\label{tbl-budget}Evaluation budget at the canonical 2\%
+operating point. All twenty libraries are 1-million-product, so
+\texttt{budget\ =\ max(2\%\ ×\ 10⁶,\ warmup\ +\ 10⁴)\ =\ 20,000},
 identical across all four methods. The warmup/search split shown is for
 the Enhanced warmup used by the Legacy-RWS and TACTICS methods; Legacy
 Standard-Greedy's Standard warmup is larger (≈10,000 on 2-component,
 ≈1,500 on 3-component) with correspondingly fewer search evaluations,
-but the same 20,000 total.}\label{tbl-budget}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Library class
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Products
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Warmup evals
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Search evals
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Total budget (2\%)
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Library class
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Products
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Warmup evals
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Search evals
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Total budget (2\%)
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+but the same 20,000 total.}
+
+\centering{
+
+\centering\small
+\begin{tabular}{lllll}
+\toprule
+Library class & Products & Warmup evals & Search evals & Total budget (2\%) \\
+\midrule
 2-component (n=10) & 1,000,000 & 5,000 & 15,000 & 20,000 \\
 3-component (n=10) & 1,000,000 & 500 & 19,500 & 20,000 \\
-\end{longtable}
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table*}%
 
 \subsection{2.3 Statistical analysis}\label{statistical-analysis}
 
@@ -914,7 +911,7 @@ at 2\% --- so 2\% is adopted as the canonical reporting budget, with the
 sweep establishing that the conclusions are not an artifact of the
 operating point.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -971,7 +968,7 @@ best-Legacy Δ and Tukey HSD stars) is given in SI Table S1, and the
 per-library Δ-versus-top-N figure (SI Fig. S1) shows the trend across
 the recovery window.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -993,44 +990,32 @@ the mean score identifies good reagents, which legacy method is the one
 to beat, and which adaptive mechanism carries TACTICS's win
 (Table~\ref{tbl-arity-compass}).
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3305}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3644}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3051}}@{}}
-\caption{The library-arity compass. The two library classes differ in
-reagent count and in how sharply the mean score identifies enriched
-reagents; this sets which legacy method is strongest and which adaptive
-mechanism supplies TACTICS's advantage. Every arity-dependent result
-below (§3.3, §3.4, §3.5, §4.4) refers back to this
-map.}\label{tbl-arity-compass}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Two-component libraries
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Three-component libraries
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Two-component libraries
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Three-component libraries
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Reagents per component & \textasciitilde1000 --- exploration expensive &
-\textasciitilde100 --- exploration cheap \\
+\begin{table*}
+
+\caption{\label{tbl-arity-compass}The library-arity compass. The two
+library classes differ in reagent count and in how sharply the mean
+score identifies enriched reagents; this sets which legacy method is
+strongest and which adaptive mechanism supplies TACTICS's advantage.
+Every arity-dependent result below (§3.3, §3.4, §3.5, §4.4) refers back
+to this map.}
+
+\centering{
+
+\centering\small
+\begin{tabular}{lll}
+\toprule
+ & Two-component libraries & Three-component libraries \\
+\midrule
+Reagents per component & \textasciitilde1000 --- exploration expensive & \textasciitilde100 --- exploration cheap \\
 Mean score identifies good reagents? & Yes, sharply & No, soft signal \\
-Stronger legacy baseline & Legacy Greedy (RWS decays at wide top-N) &
-Legacy RWS (Greedy mis-targets) \\
-How TACTICS wins & adaptive pairing (§3.5) & adaptive targeting
-(§3.5) \\
-\end{longtable}
+Stronger legacy baseline & Legacy Greedy (RWS decays at wide top-N) & Legacy RWS (Greedy mis-targets) \\
+How TACTICS wins & adaptive pairing (§3.5) & adaptive targeting (§3.5) \\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table*}%
 
 The increase in recovery is each method's gain over the standard-TS
 (Legacy Greedy) baseline, which we compare across methods rather than
@@ -1068,7 +1053,7 @@ margin over Legacy RWS therefore widens from +5.35\% at top-100 to
 opens when Legacy RWS falls below zero. This wide-top-N divergence is
 invisible in the pooled mean-recovery plot.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1125,7 +1110,7 @@ Legacy RWS in both the routing (GMIC-weighted versus round-robin) and
 the heating (EMA-smoothed temperature scale versus duplicate-feedback
 α-ratchet), so this comparison cannot isolate a single mechanism.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1142,7 +1127,7 @@ regimes.}
 
 \end{figure}%
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1159,7 +1144,7 @@ Legacy RWS on three-component libraries (slope +0.089, R² 0.94, mean
 
 \end{figure}%
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1175,7 +1160,7 @@ regimes.}
 
 \end{figure}%
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1219,7 +1204,7 @@ Mean-based exploitation (Legacy Greedy) therefore lands its budget
 correctly on two-component libraries but mis-allocates on
 three-component ones, which is the origin of the arity split.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1284,7 +1269,7 @@ search-phase evaluations, where the budget is allocated, so their
 absolute recovery rates run about 1\% below the all-phase benchmark of
 §3.2.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1304,7 +1289,7 @@ here.}
 
 \end{figure}%
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1327,7 +1312,7 @@ low-mean corners (+5.5\% each), the very pairs it then recovers
 
 \end{figure}%
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1348,7 +1333,7 @@ throughout.}
 
 \end{figure}%
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1407,7 +1392,7 @@ value-carrying enriched reagents is therefore the dominant mechanism,
 and the whole three-component advantage is adaptive targeting, not
 pairing.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -1426,7 +1411,7 @@ lower and non-productive tiers.}
 
 \end{figure}%
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 

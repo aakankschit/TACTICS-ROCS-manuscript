@@ -5,11 +5,12 @@
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 %
 \documentclass[
-  10pt,
-  twoside]{extarticle}
+  9pt,
+  twoside,
+  twocolumn]{extarticle}
 \usepackage{xcolor}
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{5}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -140,11 +141,9 @@
 
 
 % ------------------------------------------------------------------
-% RSC (Digital Discovery) draft layout — injected into the preamble.
-% Two-column, Times, small font, tight spacing, RSC-style captions.
-% This reproduces the *look* of the RSC article template; for the
-% authoritative submission layout use RSC's official Overleaf template
-% (see _extensions/rsc/README.md).
+% RSC (Digital Discovery) two-column article look.
+% Reproduces the layout of RSC's official article template; for the
+% authoritative submission use RSC's Overleaf template (see README).
 % ------------------------------------------------------------------
 
 \usepackage{mathptmx}                 % Times text + math (the RSC face)
@@ -158,7 +157,20 @@
             font=small,labelfont=bf,labelsep=space]{caption}
 \renewcommand{\figurename}{Fig.}
 
+\setlength{\columnsep}{6mm}
 \setlength{\parindent}{1em}
+
+% allow full-width table*/figure* floats (from the Lua filter) at top or bottom
+\usepackage{stfloats}
+
+% light RSC-style running head/foot (journal name + page); no logos
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\textsf{Digital Discovery}}
+\fancyfoot[C]{\footnotesize\textsf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -222,23 +234,31 @@ J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
 Jespers \and David L. Mobley}
 \date{2026-07-13}
 \begin{document}
-% RSC-styled title block (single-column draft): title, authors, affiliations,
-% then the abstract in a ruled box. Overrides Quarto's default before-body.
-\begin{center}
-{\LARGE\textbf{Supporting Information --- Adaptive Thompson Sampling
-Recovers More Top Compounds with Fewer Evaluations in Ligand-Based
-Combinatorial Screening}}\par\vspace{0.5cm}
+% RSC full-width title block spanning both columns, then the body flows
+% two-column. Overrides Quarto's default before-body partial.
+\twocolumn[
+\begin{@twocolumnfalse}
+\vspace{0.2cm}
 
-{\large\textbf{Aakankschit Nandkeolyar, Remco L. van den Broek, Donald
-J. M. van Pinxteren, Gerard J. P. van Westen, Willem Jespers, David L.
-Mobley}}\par\vspace{0.3cm}
+\noindent{\LARGE\textbf{Supporting Information --- Adaptive Thompson
+Sampling Recovers More Top Compounds with Fewer Evaluations in
+Ligand-Based Combinatorial Screening}}\par\vspace{0.55cm}
 
-{\textit{\small University of California, Irvine; Leiden
-University; Groningen University}}
-\end{center}
-\vspace{0.3cm}
+\noindent{\large\textbf{Aakankschit Nandkeolyar, Remco L. van den
+Broek, Donald J. M. van Pinxteren, Gerard J. P. van Westen, Willem
+Jespers, David L. Mobley}}\par\vspace{0.35cm}
+
+\noindent{\textit{\small University of California, Irvine; Leiden
+University; Groningen University}}\par\vspace{0.35cm}
+
+\noindent{\textit{\small\textbf{Received Xth XXXXXXXXXX 20XX, Accepted Xth XXXXXXXXXX 20XX}}}\par
+\noindent{\small\textbf{DOI: 10.1039/xxxxxxxxxx}}\par\vspace{0.4cm}
 
 
+\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.5cm}
+
+\end{@twocolumnfalse}
+]
 
 This document collects supporting figures and tables for the main text.
 Figure and table numbers here carry an ``S'' prefix (Figure S1, Table
@@ -253,7 +273,7 @@ recovery between TACTICS TT-TS and each legacy method across the full
 top-N range, resolving the same trend the main text summarizes at single
 windows.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -298,7 +318,7 @@ TACTICS-versus-Legacy-RWS lead is +5.5\% at 1\% against +3.5\% at 2\%
 (Figure S~\ref{fig-si-budget-top100}), a smaller gap than the top-250
 sweep but the same monotonic trend.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 
 \centering{
 
@@ -323,67 +343,26 @@ column is the best-TACTICS method minus the best-Legacy method for each
 library, with within-library Tukey HSD significance on that pair; the
 top-100 Δ column repeats the comparison at the narrower window.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.3000}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}@{}}
-\caption{Per-library mean recovery (\%) at the canonical 2\% budget
-(top-250 window; mean over 109 queries × 20 replicates). \textbf{Δ
-top-250} is the best-TACTICS method minus the best-Legacy method for
-that library; stars mark within-library Tukey HSD on that pair (***
-\emph{p} \textless{} 0.001, ** \emph{p} \textless{} 0.01, * \emph{p}
-\textless{} 0.05, ns = not significant). \textbf{Δ top-100} is the same
-best-TACTICS minus best-Legacy difference at the top-100 window.
-Best-TACTICS beats best-Legacy on all 20 libraries at top-250 (18 of 20
-significant; dobener and orru not significant) and on 19 of 20 at
-top-100 (orru −0.1\%).}\label{tbl-perlib-recovery}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Library
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-comp.
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Legacy Greedy
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Legacy RWS
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-TACTICS RWS
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-TACTICS TT-TS
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Δ top-250
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Δ top-100
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Library
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-comp.
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Legacy Greedy
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Legacy RWS
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-TACTICS RWS
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-TACTICS TT-TS
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Δ top-250
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Δ top-100
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\begin{table*}
+
+\caption{\label{tbl-perlib-recovery}Per-library mean recovery (\%) at
+the canonical 2\% budget (top-250 window; mean over 109 queries × 20
+replicates). \textbf{Δ top-250} is the best-TACTICS method minus the
+best-Legacy method for that library; stars mark within-library Tukey HSD
+on that pair (*** \emph{p} \textless{} 0.001, ** \emph{p} \textless{}
+0.01, * \emph{p} \textless{} 0.05, ns = not significant). \textbf{Δ
+top-100} is the same best-TACTICS minus best-Legacy difference at the
+top-100 window. Best-TACTICS beats best-Legacy on all 20 libraries at
+top-250 (18 of 20 significant; dobener and orru not significant) and on
+19 of 20 at top-100 (orru −0.1\%).}
+
+\centering{
+
+\centering\small
+\begin{tabular}{lcrrrrcc}
+\toprule
+Library & comp. & Legacy Greedy & Legacy RWS & TACTICS RWS & TACTICS TT-TS & Δ top-250 & Δ top-100 \\
+\midrule
 rxn101 & 2 & 76.9 & 74.2 & 82.1 & 83.0 & +6.1*** & +6.7*** \\
 rxn102a & 2 & 81.0 & 80.1 & 85.6 & 86.3 & +5.3*** & +4.3*** \\
 rxn108b & 2 & 72.6 & 71.0 & 79.8 & 80.3 & +7.7*** & +7.2*** \\
@@ -397,8 +376,7 @@ rxn208 & 2 & 81.8 & 81.4 & 86.4 & 87.0 & +5.2*** & +3.9*** \\
 amide-suzuki & 3 & 77.5 & 81.8 & 82.9 & 84.6 & +2.8*** & +2.2** \\
 betti & 3 & 83.7 & 84.9 & 88.7 & 88.4 & +3.8*** & +2.7*** \\
 dobener & 3 & 86.4 & 87.5 & 87.7 & 88.2 & +0.7 ns & +0.1 ns \\
-groebke-blackburn-bienayme & 3 & 88.0 & 90.0 & 91.3 & 91.8 & +1.9** &
-+1.5* \\
+groebke-blackburn-bienayme & 3 & 88.0 & 90.0 & 91.3 & 91.8 & +1.9** & +1.5* \\
 mannich & 3 & 70.5 & 73.4 & 77.5 & 78.5 & +5.1*** & +4.0*** \\
 niementowski & 3 & 82.4 & 82.9 & 85.0 & 85.5 & +2.6*** & +1.9** \\
 orru & 3 & 83.5 & 84.4 & 84.9 & 85.3 & +1.0 ns & −0.1 ns \\
@@ -408,7 +386,12 @@ poparov & 3 & 70.4 & 77.9 & 81.3 & 81.8 & +3.9*** & +2.7*** \\
 \textbf{mean (2-comp)} & --- & 77.7 & 75.4 & 82.0 & 82.8 & --- & --- \\
 \textbf{mean (3-comp)} & --- & 80.2 & 82.7 & 84.7 & 85.5 & --- & --- \\
 \textbf{mean (all 20)} & --- & 78.9 & 79.1 & 83.4 & 84.1 & --- & --- \\
-\end{longtable}
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table*}%
 
 \section{References}\label{references}
 

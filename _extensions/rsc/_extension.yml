@@ -1,26 +1,28 @@
 title: RSC (Digital Discovery)
 author: TACTICS authors
-version: 0.1.0
+version: 0.2.0
 quarto-required: ">=1.4.0"
 contributes:
   formats:
     pdf:
-      # RSC-styled single-column draft: Times font, RSC section/caption style,
-      # numeric superscript refs. Single column so the full manuscript (wide
-      # tables, multi-panel figures, display math) compiles cleanly; the
-      # two-column camera-ready is produced in RSC's official Overleaf template
-      # at submission (see README).
+      # Authentic RSC article look: two-column, small Times font, RSC section/
+      # caption styling, numeric superscript refs. Wide tables are promoted to
+      # full-width (table*) by the bundled Lua filter; wide display equations may
+      # still overflow a narrow column and need manual full-width treatment.
       documentclass: extarticle
-      classoption: ["10pt", "twoside"]
-      # Citations = RSC numeric superscript. `csl` must be set at the PROJECT level
-      # (in _quarto.yml: `csl: royal-society-of-chemistry.csl`) — Quarto does not apply
-      # a `csl` contributed by an extension format. The CSL ships in this extension
-      # folder; copy it to the project root and set the _quarto.yml line. See README.
+      classoption: ["9pt", "twoside", "twocolumn"]
+      # Citations = RSC numeric superscript via citeproc + the RSC CSL (set at the
+      # project level in _quarto.yml). No bibtex/bst needed.
       keep-tex: true
-      number-sections: true
+      # The manuscript headings already carry manual numbers (1.4, 2.1, …) that
+      # match the prose "§" cross-references, so leave Quarto's auto-numbering off
+      # to avoid "2.1 2.1" doubling.
+      number-sections: false
       colorlinks: true
-      fig-pos: "htbp"
+      fig-pos: "tbp"
       include-in-header:
         - partials/rsc-preamble.tex
       template-partials:
         - partials/before-body.tex
+      filters:
+        - rsc-widefloats.lua

@@ -1,20 +1,27 @@
-% RSC-styled title block (single-column draft): title, authors, affiliations,
-% then the abstract in a ruled box. Overrides Quarto's default before-body.
-\begin{center}
-{\LARGE\textbf{$title$}}\par\vspace{0.5cm}
+% RSC full-width title block spanning both columns, then the body flows
+% two-column. Overrides Quarto's default before-body partial.
+\twocolumn[
+\begin{@twocolumnfalse}
+\vspace{0.2cm}
+
+\noindent{\LARGE\textbf{$title$}}\par\vspace{0.55cm}
 
 $if(by-author)$
-{\large\textbf{$for(by-author)$$by-author.name.literal$$if(by-author.attributes.corresponding)$\textsuperscript{*}$endif$$sep$, $endfor$}}\par\vspace{0.3cm}
+\noindent{\large\textbf{$for(by-author)$$by-author.name.literal$$if(by-author.attributes.corresponding)$\textsuperscript{*}$endif$$sep$, $endfor$}}\par\vspace{0.35cm}
 $endif$
 
 $if(by-affiliation)$
-{\textit{\small $for(by-affiliation)$$by-affiliation.name$$sep$; $endfor$}}
+\noindent{\textit{\small $for(by-affiliation)$$by-affiliation.name$$sep$; $endfor$}}\par\vspace{0.35cm}
 $endif$
-\end{center}
-\vspace{0.3cm}
+
+\noindent{\textit{\small\textbf{Received Xth XXXXXXXXXX 20XX, Accepted Xth XXXXXXXXXX 20XX}}}\par
+\noindent{\small\textbf{DOI: 10.1039/xxxxxxxxxx}}\par\vspace{0.4cm}
 
 $if(abstract)$
-\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.15cm}
-\noindent{\normalsize $abstract$}\par\vspace{0.15cm}
-\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.5cm}
+\noindent{\normalsize $abstract$}\par\vspace{0.4cm}
 $endif$
+
+\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.5cm}
+
+\end{@twocolumnfalse}
+]

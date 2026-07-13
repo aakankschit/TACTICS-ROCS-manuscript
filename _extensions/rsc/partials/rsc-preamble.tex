@@ -1,0 +1,20 @@
+% ------------------------------------------------------------------
+% RSC (Digital Discovery) draft layout — injected into the preamble.
+% Two-column, Times, small font, tight spacing, RSC-style captions.
+% This reproduces the *look* of the RSC article template; for the
+% authoritative submission layout use RSC's official Overleaf template
+% (see _extensions/rsc/README.md).
+% ------------------------------------------------------------------
+
+\usepackage{mathptmx}                 % Times text + math (the RSC face)
+
+\usepackage{titlesec}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat*{\subsubsection}{\normalsize\itshape}
+
+\usepackage[format=plain,justification=raggedright,singlelinecheck=false,%
+            font=small,labelfont=bf,labelsep=space]{caption}
+\renewcommand{\figurename}{Fig.}
+
+\setlength{\parindent}{1em}

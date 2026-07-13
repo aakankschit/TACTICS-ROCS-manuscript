@@ -1,0 +1,20 @@
+% RSC-styled title block (single-column draft): title, authors, affiliations,
+% then the abstract in a ruled box. Overrides Quarto's default before-body.
+\begin{center}
+{\LARGE\textbf{$title$}}\par\vspace{0.5cm}
+
+$if(by-author)$
+{\large\textbf{$for(by-author)$$by-author.name.literal$$if(by-author.attributes.corresponding)$\textsuperscript{*}$endif$$sep$, $endfor$}}\par\vspace{0.3cm}
+$endif$
+
+$if(by-affiliation)$
+{\textit{\small $for(by-affiliation)$$by-affiliation.name$$sep$; $endfor$}}
+$endif$
+\end{center}
+\vspace{0.3cm}
+
+$if(abstract)$
+\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.15cm}
+\noindent{\normalsize $abstract$}\par\vspace{0.15cm}
+\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.5cm}
+$endif$

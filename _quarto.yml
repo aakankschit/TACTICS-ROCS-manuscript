@@ -3,7 +3,7 @@ project:
   output-dir: _output
 
 bibliography: references.bib
-# csl: rsc-digital-discovery.csl  # download from https://github.com/citation-style-language/styles then uncomment
+csl: royal-society-of-chemistry.csl  # RSC numeric-superscript citations (applies to all formats, incl. the rsc-pdf extension)
 
 format:
   html:

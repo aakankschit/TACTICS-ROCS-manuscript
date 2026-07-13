@@ -5,6 +5,11 @@ _site/
 .quarto/
 _outline_files/   # byproduct dir; _outline.html is self-contained (embed-resources)
 *.tex
+# ...but keep the rendered manuscript/SI LaTeX (Overleaf compiles these) and the
+# RSC extension's LaTeX partials (part of the extension source).
+!manuscript.tex
+!SI.tex
+!_extensions/**/*.tex
 *.log
 *.aux
 *.bbl

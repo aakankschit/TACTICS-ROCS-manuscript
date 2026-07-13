@@ -1,0 +1,1860 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+  twoside]{extarticle}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% ------------------------------------------------------------------
+% RSC (Digital Discovery) draft layout — injected into the preamble.
+% Two-column, Times, small font, tight spacing, RSC-style captions.
+% This reproduces the *look* of the RSC article template; for the
+% authoritative submission layout use RSC's official Overleaf template
+% (see _extensions/rsc/README.md).
+% ------------------------------------------------------------------
+
+\usepackage{mathptmx}                 % Times text + math (the RSC face)
+
+\usepackage{titlesec}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat*{\subsubsection}{\normalsize\itshape}
+
+\usepackage[format=plain,justification=raggedright,singlelinecheck=false,%
+            font=small,labelfont=bf,labelsep=space]{caption}
+\renewcommand{\figurename}{Fig.}
+
+\setlength{\parindent}{1em}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Combinatorial Screening},
+  pdfauthor={Aakankschit Nandkeolyar; Remco L. van den Broek; Donald J. M. van Pinxteren; Gerard J. P. van Westen; Willem Jespers; David L. Mobley},
+  pdfkeywords={Thompson Sampling, combinatorial library, virtual
+screening, ligand-based screening, drug discovery, Bayesian
+optimization},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Adaptive Thompson Sampling Recovers More Top Compounds with Fewer
+Evaluations in Ligand-Based Combinatorial Screening}
+\author{Aakankschit Nandkeolyar \and Remco L. van den Broek \and Donald
+J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
+Jespers \and David L. Mobley}
+\date{2026-07-12}
+\begin{document}
+% RSC-styled title block (single-column draft): title, authors, affiliations,
+% then the abstract in a ruled box. Overrides Quarto's default before-body.
+\begin{center}
+{\LARGE\textbf{Adaptive Thompson Sampling Recovers More Top Compounds
+with Fewer Evaluations in Ligand-Based Combinatorial
+Screening}}\par\vspace{0.5cm}
+
+{\large\textbf{Aakankschit Nandkeolyar, Remco L. van den Broek, Donald
+J. M. van Pinxteren, Gerard J. P. van Westen, Willem
+Jespers\textsuperscript{*}, David L.
+Mobley\textsuperscript{*}}}\par\vspace{0.3cm}
+
+{\textit{\small University of California, Irvine; Leiden
+University; Groningen University}}
+\end{center}
+\vspace{0.3cm}
+
+\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.15cm}
+\noindent{\normalsize Hit identification increasingly runs on
+contract-research combinatorial libraries of 10⁹--10¹³ products, far
+more than any pipeline can score exhaustively, so the practical goal is
+to recover most of the top-scoring compounds while evaluating only a
+small fraction of the library. Thompson Sampling addresses this by
+searching in reagent space: greedy selection exploits the most-similar
+reagents, and roulette-wheel selection adds exploration through
+round-robin thermal cycling, but neither adapts its explore/exploit
+balance to what the search has already learned. We introduce TACTICS, an
+open Python package with two adaptive selection strategies built on a
+shared per-component criticality signal: an adaptive roulette-wheel
+method (TACTICS RWS) that steers and scales heating toward components
+with unresolved signal, and a Top-Two Thompson Sampling method (TT-TS)
+that explores reagents in proportion to their posterior uncertainty.
+Across a reproducible 20-library ROCS benchmark at a 2\% evaluation
+budget, TACTICS recovers more top compounds than the prior art: the best
+TACTICS method beats the best prior method on all 20 libraries at the
+top-250 recovery window, and its lead widens as the budget tightens
+(+7.0\% at 1\% versus +5.1\% at 2\%) and grows across the recovery
+window and across building-block diversity. The advantage traces to how
+TACTICS spends its budget at the reagent level --- targeting the
+enriched reagents that carry the top compounds and pairing them with
+high-value partners --- and the two selection strategies are practically
+interchangeable on similarity scoring, which sets up their divergence on
+structure-based scoring in a companion paper.}\par\vspace{0.15cm}
+\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.5cm}
+
+
+\section{Introduction}\label{introduction}
+
+\subsection{1.1 Hit identification on ultra-large combinatorial
+libraries}\label{hit-identification-on-ultra-large-combinatorial-libraries}
+
+Hit identification has shifted from in-house screening collections to
+outsourced campaigns on combinatorial space supplied by contract
+research organizations. Over the past decade, hit-finding in
+small-molecule discovery has increasingly devolved to contract research
+organizations --- Enamine, WuXi AppTec, Pharmaron, Evotec --- that
+supply both the chemical matter and the virtual-screening infrastructure
+that nominates which products to synthesize. This places combinatorial
+libraries, rather than curated screening decks, at the center of modern
+hit identification\textsuperscript{1--3}.
+
+These libraries reach 10⁹--10¹³ products and exceed any tractable
+scoring budget by orders of magnitude. The dominant offerings ---
+Enamine REAL (\textasciitilde50 × 10⁹ make-on-demand products from
+\textasciitilde140 reactions × 140,000 building blocks), WuXi GalaXi
+(\textasciitilde10¹⁰), eMolecules eXplore (\textasciitilde10¹⁰), and
+DNA-encoded libraries (10⁹--10¹³) --- are constructed combinatorially
+from reagent sets spanning balanced panels to highly imbalanced
+production libraries. Because the pharma--CRO transaction is structured
+around scoring access rather than physical inventory, the binding
+resource is the number of products a virtual-screening pipeline can
+score\textsuperscript{4--7}.
+
+Exhaustive scoring of these libraries is infeasible, which motivates
+algorithmic selection that recovers most of the top-K while scoring no
+more than 1--2\% of the enumerated space. Brute-force similarity or
+structure-based scoring demonstrations on 10⁹--10¹⁰-product collections
+require 10⁵--10⁶ CPU hours and remain accessible to only a handful of
+groups. The practical alternative, and the algorithmic objective of this
+work, is to select a small fraction of products for evaluation while
+recovering the majority of the top-K best-scoring compounds ---
+equivalently, to recover more top compounds per evaluation spent.
+
+\subsection{1.2 Thompson Sampling for combinatorial library
+screening}\label{thompson-sampling-for-combinatorial-library-screening}
+
+Thompson Sampling is well-matched to combinatorial library screening. It
+stands against the alternatives a reviewer will raise ---
+surrogate-model active learning\textsuperscript{8}, deep-learning
+structure-based surrogates\textsuperscript{9}, and evolutionary or
+genetic search\textsuperscript{10} --- because the multi-armed bandit
+framing maps naturally onto the (reagent × component) structure, with
+one arm per reagent and the product score a noisy
+reward\textsuperscript{11,12}. Unlike surrogate-model approaches, which
+must train a scoring-function- and target-specific regressor and retrain
+it whenever either changes, Thompson Sampling requires no surrogate
+training, is agnostic to whether scores come from similarity,
+structure-based scoring, or future machine-learning predictors, and
+parallelizes trivially at the batch level --- the right fit for
+production-scale screening where the scoring call is the expensive part.
+This work therefore extends the Thompson Sampling family rather than
+replacing it, retaining the deployment properties that make it
+practical.
+
+Thompson Sampling recovers a majority of the top-100 molecules in
+combinatorial virtual screening\textsuperscript{13}. Klarich et al.~2024
+introduced Thompson Sampling for this setting, where
+argmax-over-posterior-samples selection performs well for
+ligand-similarity scoring\textsuperscript{13}. For ROCS scoring it
+reaches 54--90\% top-100 recovery at a 0.1--1\% budget across libraries
+of 94 million to 335 million products. Thompson Sampling with
+shape-based scoring has since been carried into prospective discovery,
+recovering SARS-CoV-2 macrodomain inhibitors through fragment linking
+and active learning\textsuperscript{14}.
+
+Roulette-wheel selection extends greedy Thompson Sampling and recovers
+nearly 80\% of the top-100 molecules. Greedy selection cannot explore
+chemical space efficiently and misses much of the diversity among the
+top-scoring compounds. Zhao et al.~2025 addressed this by replacing the
+greedy argmax with a Boltzmann-weighted roulette and adding round-robin
+thermal cycling that alternates which component is heated each cycle,
+and showed that roulette-wheel selection outperforms greedy Thompson
+Sampling on 9 of 10 three-component ROCS libraries\textsuperscript{15}.
+
+\subsection{1.3 The gap: existing strategies do not adapt exploration to
+what the search has
+learned}\label{the-gap-existing-strategies-do-not-adapt-exploration-to-what-the-search-has-learned}
+
+The algorithmic gap is that ligand-based screening needs an adaptive
+explore/exploit balance that neither prior method provides. Ligand-based
+scoring (ROCS) ranks products by their shape and pharmacophore
+similarity to a reference molecule, so the top-scoring products cluster
+around the substructures most similar to that reference. Greedy Thompson
+Sampling (Klarich) is exploitation-dominated --- it concentrates
+selection on the most-similar reagents and tends to stay within that
+local cluster, rarely sampling the reagents that build still-strong
+products in neighbouring regions of chemical space. Zhao's
+roulette-wheel selection adds exploration through thermal cycling, but
+its fixed round-robin schedule over-corrects --- it keeps heating
+components whose signal is already resolved, over-exploring and spending
+budget where it no longer helps. Neither adapts the explore/exploit
+balance to what has been learned during the search; the gap is an
+adaptive selection strategy that exploits the best-similar reagents
+while exploring just enough to escape the local cluster --- the role the
+adaptive methods developed here fill.
+
+The evaluation gap is that a method must be judged across the full
+similarity gradient, not at a single narrow window. Useful screening
+recovers not only the handful of most-similar products but the broader
+set of still-relevant analogues; widening the recovery window (top-N)
+progressively admits compounds that are less similar to the reference
+yet still chemically relevant. How well a method finds --- and
+differentiates --- compounds from very-similar down to minimally-similar
+is therefore the property of interest, and it is precisely what escaping
+the local cluster enables. Prior work reports recovery mainly at a
+single narrow top-N; this work resolves recovery across the top-N range
+(§3.2, §3.3, §3.4).
+
+The statistical gap is that prior comparisons lack a cross-library,
+FWER-controlled framework. Klarich uses paired t-tests with Bonferroni
+correction within a single figure, and Zhao uses uncorrected paired
+t-tests per library; neither applies a benchmark-statistics framework
+such as that of Ash et al.\textsuperscript{16}, which controls
+family-wise error across many libraries and reports comparable effect
+sizes (how this work closes the gap is described in §1.4 and §2.3).
+
+\subsection{1.4 TACTICS: two adaptive selection strategies and a
+rigorous ROCS
+benchmark}\label{tactics-two-adaptive-selection-strategies-and-a-rigorous-rocs-benchmark}
+
+This work introduces the TACTICS package. We present TACTICS ---
+Thompson Sampling-Assisted Chemical Targeting and Iterative Compound
+Selection --- released as an open, pip-installable Python package with
+pluggable selection, warmup, and evaluator components, together with the
+reproducible ROCS benchmark used below. Its contributions, each
+answering a gap above, are the following.
+
+Two new adaptive selection methods balance exploitation and exploration,
+answering the algorithmic gap. TACTICS RWS makes Zhao's roulette-wheel
+selection adaptive: weighted rotation steers heating to the component
+that still carries unresolved signal instead of a blind round-robin, and
+an EMA-smoothed temperature scale tunes how hard that component is
+explored, exploiting the best-similar reagents while exploring just
+enough to leave the local cluster. TT-TS is a second adaptive method,
+but uncertainty-driven: it draws two posterior samples per component and
+explores a reagent when the two disagree, allocating exploration in
+proportion to the reagent's uncertainty. Together they replace the prior
+art's fixed behaviour --- greedy exploitation and roulette-wheel
+selection's blind over-exploration --- with a learned explore/exploit
+balance.
+
+A benchmark tests whether the adaptive methods outperform the legacy
+methods across the similarity gradient, answering the evaluation gap. It
+comprises 20 ROCS similarity libraries --- 10 two-component and 10
+three-component, with 109 query molecules each --- and resolves recovery
+across the top-N range so the comparison spans very-similar through
+minimally-similar compounds; it is released as a reproducible open
+benchmark.
+
+Rigorous statistical validation establishes that the comparison is both
+real and fair, answering the statistical gap. Following Ash et
+al.\textsuperscript{16}, every method is run at an equalised evaluation
+budget, and the adaptive-versus-legacy differences are tested with
+repeated-measures ANOVA and Tukey HSD together with raw-mean-difference
+effect sizes across all 20 libraries (§2.3), confirming that the gains
+are statistically supported and that no method benefits from extra
+evaluations.
+
+One idea underlies all of this: TACTICS spends its fixed evaluation
+budget where the search has learned there is still signal to gain. GMIC
+criticality steers sampling to the reaction component whose reagents are
+not yet distinguished (§2.1), which concentrates budget on the enriched
+reagents there --- adaptive targeting --- and, through joint Thompson
+sampling, builds them with high-value partners --- adaptive pairing ---
+so at equal budget more of the top compounds are recovered (§3.5).
+
+The remainder of the paper is organized as follows. Section 2 specifies
+the TACTICS algorithm (warmup, adaptive roulette-wheel selection, and
+TT-TS), the 20-library ROCS benchmark, and the statistical framework;
+structure-based scoring is the subject of the companion paper. Section 3
+reports the lower-budget efficiency result (§3.1), recovery across the
+panel and the top-N range (§3.2), each method's gain over greedy and the
+widening lead over Legacy RWS at wide top-N (§3.3), diversity-robustness
+(§3.4), and the reagent-level mechanism of adaptive targeting and
+pairing (§3.5). Section 4 discusses TACTICS as efficient learning
+(§4.1), the resolution of Zhao's wide-top-N pathology and the diversity
+tradeoff (§4.2), the interchangeability of the two selection methods
+(§4.3), why the explore/exploit balance depends on library arity (§4.4),
+and limitations (§4.5).
+
+\section{Methods}\label{methods}
+
+\subsection{2.1 TACTICS algorithm}\label{tactics-algorithm}
+
+The four selection strategies develop in lineage order, and each
+strategy's equations are stated in its own subsection: the shared bandit
+core and warmup first, then the two legacy strategies (Legacy Greedy,
+Legacy RWS), then the GMIC criticality signal that both TACTICS
+strategies share, then the two TACTICS strategies (TACTICS RWS, TACTICS
+TT-TS).
+
+\subsubsection{Thompson Sampling: the shared bandit
+core}\label{thompson-sampling-the-shared-bandit-core}
+
+A library of \(C\) reaction components is the product set
+\(\mathcal{L}=\mathcal{R}_1\times\cdots\times\mathcal{R}_C\) with
+\(|\mathcal{L}|=\prod_{c=1}^{C} n_c\), where component \(c\) holds
+\(n_c\) reagents. A trial picks one reagent index \(i_c\) per component,
+enumerates the product \(\mathbf{r}=(r_{1,i_1},\dots,r_{C,i_C})\), and
+observes its similarity score as a random variable \(f(\mathbf{r})\).
+Following Klarich 2024 and Zhao 2025, compound quality is approximated
+by an additive per-reagent decomposition
+\begin{equation}\protect\phantomsection\label{eq-additive}{ \mathbb{E}[f(\mathbf{r})] \;\approx\; \sum_{c=1}^{C} \theta_{c,i_c}, }\end{equation}
+with \(\theta_{c,i}\) the latent quality of reagent \(r_{c,i}\); this
+lets each reagent carry an independent posterior, turning the
+\(\prod_c n_c\)-product search into a structured bandit over
+\(\sum_c n_c\) reagent-arms\textsuperscript{13,15}.
+
+Each reagent carries a known-variance Normal belief
+\(\theta_{c,i}\sim\mathcal{N}(\mu_{c,i},\,\sigma_{c,i}^2)\)\textsuperscript{17}.
+Under the Enhanced warmup used by both TACTICS strategies, every reagent
+is seeded with the same global warmup moments, and its own warmup
+observations are then folded in through the conjugate update of
+Equation~\ref{eq-update}, so per-reagent differentiation comes from the
+data rather than the prior:
+\begin{equation}\protect\phantomsection\label{eq-prior}{ \mu_{c,i}^{(0)} = m_{\mathrm{glob}}, \qquad \sigma_{0}^{2} = v_{\mathrm{glob}} \quad (\text{pooled over all warmup scores}). }\end{equation}
+
+When a trial evaluates product \(\mathbf{r}\) with score \(x\), every
+participating reagent updates its posterior by the uniform-weighted
+Normal--Normal conjugate rule with fixed observation variance
+\(\sigma_{0}^2\):
+\begin{equation}\protect\phantomsection\label{eq-update}{ \mu_{c,i}^{(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,x + \sigma_{0}^2\,\mu_{c,i}^{(t)}}{\sigma_{c,i}^{2(t)} + \sigma_{0}^2}, \qquad \sigma_{c,i}^{2(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,\sigma_{0}^2}{\sigma_{c,i}^{2(t)} + \sigma_{0}^2}. }\end{equation}
+In precision form (\(\tau=1/\sigma^2\)) this is
+\(\tau^{(t+1)}=\tau^{(t)}+\tau_0\), so
+\(\sigma_{c,i}^{2}\to\sigma_0^2/(N_{c,i}+1)\to 0\), and posteriors
+concentrate on true reagent quality as observations accumulate. TACTICS
+keeps these uniform-weighted updates rather than Legacy RWS's
+Boltzmann-weighted ``rich-get-richer'' moving average
+(\(\mu\leftarrow\mu+\frac{w_i}{\sum_j w_j}(x-\mu)\),
+\(w_i=e^{x_i/\sigma_0}\)), because the GMIC criticality below requires
+calibrated posterior variance.
+
+The per-iteration loop is shared, and the strategies differ in the
+selection step, the warmup, and the batch size. All strategies iterate:
+(i) draw posterior sample(s) per component; (ii) apply a selection step
+to pick reagents in each component; (iii) enumerate the resulting
+compound(s) and score them; and (iv) update their reagents via
+Equation~\ref{eq-update}. They differ in (ii) the selection step, the
+warmup that seeds Equation~\ref{eq-prior}, and --- at steps (iii)--(iv)
+--- the batch size: Legacy Greedy updates after each compound (batch 1),
+while the roulette- and disagreement-based strategies (Legacy RWS,
+TACTICS RWS, and TACTICS TT-TS) draw a batch of 100 from the selected
+component per cycle. Batch size is an efficiency choice --- the total
+evaluation budget is equalised across strategies and recovery is
+insensitive to it over the tested range --- so the selection step and
+warmup carry the differences between strategies.
+
+\subsubsection{Lean Enhanced warmup}\label{lean-enhanced-warmup}
+
+The warmup procedure was taken unchanged from Zhao
+2025\textsuperscript{15}. Each component's reagent list is shuffled,
+smaller components are repeated \(\lceil r_{\max}/n_c\rceil\) times to
+match the largest component, and the lists are transposed to produce
+\(r_{\max}\) parallel pairs per trial; the total number of warmup
+evaluations is the number of warmup cycles times \(r_{\max}\).
+
+The ``lean'' property creates a coupling between the warmup and the
+selection step. ``Lean'' means keeping the number of warmup cycles small
+(five by default) so that warmup consumes a small fraction of the budget
+and most evaluations land in the search phase. On balanced ROCS
+libraries (\textasciitilde100 reagents per component) lean warmup leaves
+every component with comparable, modest observation density, so the
+post-warmup posterior state is roughly symmetric across components ---
+the regime in which the selection strategies below do their work. The
+coupling becomes load-bearing on imbalanced libraries with large
+reagent-count ratios, where lean warmup leaves a sharp asymmetry in
+per-component posterior quality; that behavior is demonstrated in the
+companion structure-based paper, where imbalanced libraries occur.
+
+\subsubsection{Legacy selection
+strategies}\label{legacy-selection-strategies}
+
+Legacy Greedy takes the per-component posterior argmax (Klarich 2024).
+It draws one sample per reagent and takes the per-component
+argmax\textsuperscript{13},
+\begin{equation}\protect\phantomsection\label{eq-greedy}{ \theta_{c,i}\sim\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2), \qquad i_c^\star = \arg\max_{i}\,\theta_{c,i}. }\end{equation}
+This is exploitation by sampling: no temperature, no component
+awareness.
+
+Legacy RWS replaces the argmax with a Boltzmann roulette under thermal
+cycling (Zhao 2025). It standardises the sampled scores
+\(s_{c,i}=\mu_{c,i}+\sigma_{c,i}z_{c,i}\) (\(z\sim\mathcal{N}(0,1)\)) to
+\(\tilde s_{c,i}=(s_{c,i}-\bar s_c)/\hat\sigma_c\), then selects by a
+temperature-controlled Boltzmann law\textsuperscript{15},
+\begin{equation}\protect\phantomsection\label{eq-boltzmann}{ P(r_{c,i}) = \frac{\exp(\tilde s_{c,i}/T_c)}{\sum_{j}\exp(\tilde s_{c,j}/T_c)}. }\end{equation}
+Thermal cycling heats exactly one component per cycle --- \(T_c=\alpha\)
+if \(c=c_{\text{hot}}\) else \(\beta\), with \(\alpha=0.1>\beta=0.05\)
+--- and rotates it round-robin,
+\(c_{\text{hot}}\leftarrow(c_{\text{hot}}+1)\bmod C\); \(\alpha\) is
+ratcheted up reactively when the duplicate rate rises. Which component
+is heated and how hot are both signal-blind, the two gaps that TACTICS
+RWS closes.
+
+\subsubsection{GMIC: per-component criticality (shared by both TACTICS
+strategies)}\label{gmic-per-component-criticality-shared-by-both-tactics-strategies}
+
+Both TACTICS strategies route exploration with one per-component signal,
+Gaussian Mutual Information Criticality, defined over active reagents,
+\begin{equation}\protect\phantomsection\label{eq-gmic}{ \mathrm{GMIC}_c = \tfrac{1}{2}\ln\!\Big(1+\tfrac{\operatorname{Var}_i(\mu_{c,i})}{\operatorname{Mean}_i(\sigma_{c,i}^2)}\Big), }\end{equation}
+the log-ratio of between-reagent mean spread (signal) to mean
+within-reagent variance (noise)\textsuperscript{18}. A high GMIC means
+the reagents are distinguishable, so the component is ``solved'' and
+ready to exploit; a low GMIC means the reagents are indistinguishable,
+so the component is ``unsolved'' and warrants exploration. This is the
+information-theoretic answer to Zhao's signal-blind round-robin: it
+identifies which component still carries unresolved
+signal\textsuperscript{15}.
+
+GMIC-weighted rotation biases selection toward the unsolved component.
+We replace round-robin rotation with flexibility-weighted selection,
+choosing component \(c\) in proportion to its flexibility,
+\begin{equation}\protect\phantomsection\label{eq-flex}{ \mathrm{flex}_c=\tfrac{1}{1+\mathrm{GMIC}_c}, \qquad P(c_{\text{hot}}=c)=\tfrac{\mathrm{flex}_c}{\sum_{c'}\mathrm{flex}_{c'}}, }\end{equation}
+which concentrates selection on the unsolved component when GMIC is
+asymmetric and relaxes to uniform rotation when GMIC is equilibrated.
+The rule is information-driven when there is information and unbiased
+when there is not. Both TACTICS strategies make this identical selection
+(Equation~\ref{eq-flex}); they differ only in what they do to the
+selected component \(c_{\text{hot}}\), described below.
+
+\subsubsection{TACTICS RWS}\label{tactics-rws}
+
+Legacy RWS makes two signal-blind choices. First, the heated component
+is rotated round-robin, so which component is heated does not depend on
+which component carries SAR signal at that iteration. Second, the
+\(\alpha/\beta\) temperature is adapted by duplicate feedback, a one-way
+ratchet that grows \(\alpha\) when sampling efficiency drops, regardless
+of whether additional diversity is informative. TACTICS RWS replaces
+both with information-driven mechanisms: GMIC-weighted rotation
+(Equation~\ref{eq-flex}) governs which component is heated, and the
+temperature scale below governs how hard.
+
+An EMA-smoothed temperature scale modulates temperature directionally
+from the inter-component GMIC asymmetry. With relative criticality
+\(\bar g_c=\mathrm{GMIC}_c/\overline{\mathrm{GMIC}}\) smoothed by an
+exponential moving average (decay \(0.1\)), a directional multiplier
+amplifies heating on flexible components, amplifies cooling on critical
+ones, and is neutral otherwise,
+\begin{equation}\protect\phantomsection\label{eq-tempscale}{ m_c=\begin{cases} 1+(1-\bar g_c)(\tfrac{\alpha}{\beta}-1) & \text{heated},\ \bar g_c<1,\\ 1+\min(\bar g_c-1,\,1)(\tfrac{\beta}{\alpha}-1) & \text{cooled},\ \bar g_c>1,\\ 1 & \text{otherwise,} \end{cases} \qquad T_c=(\alpha\ \text{or}\ \beta)\,m_c, }\end{equation}
+bounded to \([\beta/\alpha,\ \alpha/\beta]=[0.5,\,2]\) and substituted
+for the bare temperature in Equation~\ref{eq-boltzmann}. This replaces
+Zhao's duplicate-feedback \(\alpha\)-ratchet with a signal-driven
+multiplier\textsuperscript{15}.
+
+A divergence gate holds the multiplier neutral until the per-component
+signal is trustworthy. We set \(m_c=1\) until a component's posteriors
+stabilise, measured by a mean Gaussian KL between successive snapshots
+below \(0.1\), so temperature is shaped only once the per-component
+signal is reliable.
+
+GMIC drives both TACTICS-RWS levers, and a structural floor keeps
+TACTICS RWS from underperforming Legacy RWS. GMIC sets GMIC-weighted
+rotation (which component is heated, Equation~\ref{eq-flex}) and the
+EMA-smoothed temperature scale (how hard it is heated or cooled,
+Equation~\ref{eq-tempscale}), each replacing a signal-blind choice in
+Legacy RWS, namely round-robin rotation and the duplicate-feedback
+\(\alpha\)-ratchet. When GMIC is near-uniform across components both
+levers go neutral, with rotation reverting to uniform and the multiplier
+reverting to 1, so neither directed mechanism can do harm and recovery
+falls back to the plain asymmetric-\(\alpha/\beta\) baseline. This floor
+is the structural reason TACTICS RWS is never significantly worse than
+Legacy RWS on any ROCS library.
+
+\subsubsection{TACTICS TT-TS}\label{tactics-tt-ts}
+
+Legacy Greedy exploitation under-samples high-variance reagents. Legacy
+Greedy commits every draw to the reagent its single posterior sample
+ranks first, so a reagent with a mediocre posterior mean but high
+posterior variance --- uncertain, and possibly a top reagent left
+under-observed by warmup --- is rarely revisited. TACTICS TT-TS instead
+spends part of the evaluation budget on exactly these high-variance
+reagents, recovering top compounds in fewer trials than greedy's
+exploit-every-draw, as a heuristic rather than a guarantee. The TS
+lineage thus develops in three stages: greedy TS\textsuperscript{13},
+then thermal-cycled RWS\textsuperscript{15}, then variance-expansion
+TT-TS in this work.
+
+The selection primitive is two-sample posterior disagreement. We draw
+two independent posterior samples per reagent and take each one's
+argmax,
+\begin{equation}\protect\phantomsection\label{eq-tt}{ \theta_{c,i}^{(1)},\,\theta_{c,i}^{(2)}\sim\mathcal{N}(\mu_{c,i},\,\tilde\sigma_{c,i}^2), \qquad i^{(k)}=\arg\max_i\theta_{c,i}^{(k)}, }\end{equation}
+then decide by two-sample agreement: if \(i^{(1)}=i^{(2)}\) the samples
+agree, the posterior is concentrated, and we exploit the leader; if they
+disagree the uncertainty is genuine, and we select the challenger
+\(i^{(2)}\) with challenger-probability \(\rho=0.5\). The mechanism
+operates on posterior shape, not posterior value: wide posteriors
+generate disagreement and get exploration, while narrow posteriors
+generate agreement and get exploitation. The two-sample disagreement
+rule is Russo's Top-Two TS\textsuperscript{19}; we use it as a heuristic
+uncertainty primitive for combinatorial recovery and claim no optimality
+for the per-component, top-\(N\) setting.
+
+TACTICS TT-TS explores by posterior-variance expansion rather than
+thermal heating. TACTICS TT-TS does not heat a Boltzmann temperature; it
+scales posterior width per component. The GMIC-selected component, the
+\(c_{\text{hot}}\) of Equation~\ref{eq-flex}, has its standard deviation
+expanded to generate more two-sample disagreement, and therefore more
+exploration, while the other components are contracted,
+\begin{equation}\protect\phantomsection\label{eq-ttscale}{ \tilde\sigma_{c,i}=s_c\,\sigma_{c,i}, \qquad s_c=\begin{cases} s_{\text{expand}}=1.5 & c=c_{\text{hot}},\\ s_{\text{contract}}=0.75 & \text{otherwise.} \end{cases} }\end{equation}
+This is the substantive departure from the RWS lineage: there is no
+exponentiation of scores and no temperature, only a rescaling of the
+posterior variance that feeds Equation~\ref{eq-tt}. GMIC-weighted
+rotation (Equation~\ref{eq-flex}) is shared with TACTICS RWS, so the
+variance expansion is directed at genuinely uncertain, low-GMIC
+components.
+
+The variance-expansion factor self-tunes from the disagreement rate. The
+expansion factor \(s_{\text{expand}}\) adapts per component from a
+two-sample disagreement EMA
+\(d_c\leftarrow a\,\mathbf{1}[i^{(1)}\neq i^{(2)}]+(1-a)\,d_c\) (with
+\(a=0.02\)): it grows when disagreement is scarce (\(d_c<0.3\)), relaxes
+toward \(1\) when disagreement saturates (\(d_c>0.8\)), and is clipped
+to \([1,5]\),
+\begin{equation}\protect\phantomsection\label{eq-ttadapt}{ s_{\text{expand}}^{\,\text{new}}=\begin{cases} 1+(s_{\text{expand}}-1)/0.95 & d_c<0.3,\\ 1+(s_{\text{expand}}-1)\cdot0.95 & d_c>0.8,\\ s_{\text{expand}} & \text{otherwise.} \end{cases} }\end{equation}
+Its role is most pronounced on imbalanced libraries, the subject of the
+companion paper, and it is a safe no-regression default on the balanced
+ROCS panel.
+
+\subsubsection{The two strategies share GMIC routing and differ only in
+the exploration
+lever}\label{the-two-strategies-share-gmic-routing-and-differ-only-in-the-exploration-lever}
+
+TACTICS RWS and TACTICS TT-TS make the identical per-component GMIC
+rotation decision (Equation~\ref{eq-flex}); they diverge only in how
+exploration is realised on the selected component. TACTICS RWS uses the
+μ-channel Boltzmann temperature (Equation~\ref{eq-tempscale} feeding
+Equation~\ref{eq-boltzmann}); TACTICS TT-TS uses the σ-channel
+two-sample posterior-variance expansion (Equation~\ref{eq-ttscale}
+feeding Equation~\ref{eq-tt}). On similarity scoring, where reagent
+means are informative, the two levers are practically interchangeable
+(§4.3); they diverge on non-additive scoring, the subject of the
+companion paper.
+
+\subsection{2.2 Benchmark design}\label{benchmark-design}
+
+\subsubsection{Libraries}\label{libraries}
+
+The benchmark is a 20-library ROCS panel. It varies two structural axes
+by design: the reaction component count (two-component versus
+three-component) and the within-library reagent and diversity structure.
+The panel comprises 10 two-component and 10 three-component ROCS
+similarity libraries, each scored against 109 query molecules. This
+composition matches the prior-art condition --- Zhao
+2025\textsuperscript{15} is ROCS-only --- and extends it with a uniform
+FWER-controlled analysis across all 20 libraries. The libraries and
+their exhaustive-ROCS ground truth were adopted unchanged from Zhao
+2025, and the full dataset-generation details (reaction definitions,
+reagent enumeration, conformer generation, and the 109 exhaustive ROCS
+searches per library) are given in Zhao et al.\textsuperscript{15}.
+Reaction products were enumerated from the reagent sets with the RDKit
+cheminformatics toolkit\textsuperscript{20}.
+
+The 10 two-component libraries draw their chemistry and queries from
+published sources. They are \texttt{rxn101}--\texttt{rxn208} from the
+eMolecules combinatorial cookbook (Zhao 2025 Table
+S1\textsuperscript{15}), with reagent counts as given in Zhao Table S1
+and 109 query molecules per library taken from the fragment-to-lead set
+of Woodhead et al.\textsuperscript{21}.
+
+The 10 three-component libraries are built from named multi-component
+reactions. They are amide-suzuki, betti, dobener,
+groebke-blackburn-bienayme, mannich, niementowski, orru, passerini,
+petasis, and poparov --- multi-component reactions drawn from the review
+of Graziano et al.\textsuperscript{22} --- with roughly 100 reagents per
+component and 109 queries per library.
+
+\subsubsection{Scoring function}\label{scoring-function}
+
+Products were scored by ROCS similarity (OpenEye) as a maximize
+objective. Each query was scored against every product by
+ROCS\textsuperscript{23,24} (OpenEye), following Zhao
+2025\textsuperscript{15}, and the score is the TanimotoCombo --- shape
+plus color/pharmacophore overlap, each in the range 0--1, for a maximum
+of 2.0. Both the queries and the library products were represented as
+multiconformer ensembles generated with OMEGA\textsuperscript{25},
+following Zhao 2025. Recovery is computed against the brute-force-scored
+top-N products at thresholds of 25--250, and every product in every
+library was brute-force scored to define the ground truth. ROCS is the
+Klarich and Zhao default and provides a same-condition comparison with
+the prior art.
+
+\subsubsection{Methods compared}\label{methods-compared}
+
+The benchmark compares a four-method panel covering the prior-art
+baselines and the TACTICS contributions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Legacy Standard-Greedy} (Klarich 2024) --- Standard random
+  warmup with greedy argmax selection, batch size 1.
+\item
+  \textbf{Legacy Enhanced-RWS} (Zhao 2025) --- Enhanced warmup with
+  Boltzmann roulette using round-robin rotation and adaptive α.
+\item
+  \textbf{TACTICS Enhanced-RWS (GMIC)} --- Enhanced warmup with
+  GMIC-weighted rotation and an EMA-smoothed temperature scale, β =
+  0.05.
+\item
+  \textbf{TACTICS Enhanced-TT-TS (GMIC)} --- Enhanced warmup with
+  two-sample disagreement, adaptive heated\_scale, and GMIC-weighted
+  rotation.
+\end{enumerate}
+
+Each warmup-and-selection pairing is the natural pairing for its method.
+Each pairing reflects a deliberate coupling, so the panel tests these
+coupled choices rather than every cell of a warmup × selection grid.
+
+\subsubsection{Evaluation budget}\label{evaluation-budget}
+
+All methods share the same per-library budget, set by a formula with a
+warmup floor. Per library, the total budget is
+\texttt{budget\ =\ max(2\%\ ×\ theoretical\_library\_size,\ warmup\_cost\ +\ 10,000)},
+where \texttt{theoretical\_library\_size} is the product of the reagent
+counts and the \texttt{+10,000} floor guarantees at least 10,000 search
+evaluations after warmup. All twenty ROCS libraries hold 1,000,000
+products, so the 2\% fraction binds and every library receives a
+20,000-evaluation budget, identical across all four methods, with only
+the warmup/search split varying by warmup strategy. The 2\% point is the
+canonical operating budget; §3.1 reports the 1--5\% sweep that motivates
+it.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2658}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1392}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1772}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1772}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2405}}@{}}
+\caption{Evaluation budget at the canonical 2\% operating point. All
+twenty libraries are 1-million-product, so
+\protect\texttt{budget\ =\ max(2\%\ ×\ 10⁶,\ warmup\ +\ 10⁴)\ =\ 20,000},
+identical across all four methods. The warmup/search split shown is for
+the Enhanced warmup used by the Legacy-RWS and TACTICS methods; Legacy
+Standard-Greedy's Standard warmup is larger (≈10,000 on 2-component,
+≈1,500 on 3-component) with correspondingly fewer search evaluations,
+but the same 20,000 total.}\label{tbl-budget}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Library class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Products
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Warmup evals
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Search evals
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Total budget (2\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Library class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Products
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Warmup evals
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Search evals
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Total budget (2\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2-component (n=10) & 1,000,000 & 5,000 & 15,000 & 20,000 \\
+3-component (n=10) & 1,000,000 & 500 & 19,500 & 20,000 \\
+\end{longtable}
+
+\subsection{2.3 Statistical analysis}\label{statistical-analysis}
+
+The statistical design is ROCS-only and simplified relative to the
+combined design. Because every library here is a 109-query
+repeated-measures design, a single parametric path suffices: a
+within-library repeated-measures ANOVA omnibus followed by Tukey
+HSD\textsuperscript{26} for FWER-controlled pairwise contrasts, computed
+with statsmodels\textsuperscript{27}. No non-parametric across-library
+tests are used --- they belonged to the combined multi-regime design and
+are unnecessary on this homogeneous ROCS panel --- and likewise the
+planned-Welch and Bonferroni-4 complement and the dual
+significance-annotation convention, which are needed only for
+single-query libraries with heterogeneous variance, are introduced in
+the companion structure-based paper rather than here.
+
+Within each library, recovery is analysed by repeated-measures ANOVA and
+Tukey HSD on (query × replicate) blocks. The unit of analysis is the
+(query × replicate) block at the library level (n = 2,180 per library;
+109 queries × 20 replicates). A repeated-measures ANOVA per library ×
+top-N yields an omnibus F, and a significant omnibus is followed by
+Tukey HSD across the 6 pairwise method comparisons, controlling the FWER
+at 0.05 within each library × top-N cell.
+
+The replication design behind the tests fixes the unit of analysis. Each
+(method × library) cell was run for R = 20 independent replicates
+(distinct RNG seeds drawn from a deterministic schedule recorded in the
+benchmark manifest) across all Q = 109 query molecules, giving Q × R =
+2,180 recovery observations per (method × library × top-N) cell. Queries
+are the repeated-measures factor --- the same 109 queries are screened
+by every method, so method contrasts are assessed within query and
+between-query variance is removed --- while the 20 replicates capture
+the stochastic variation of the search itself. Twenty replicates were
+chosen so the per-cell standard error (≈ σ/√2180) resolves the
+\textasciitilde1--2\% practical-significance threshold the manuscript
+reports against.
+
+Effect sizes are reported on the recovery scale and validated against
+Zhao 2025. Because all measurements share the \% recovery scale, the raw
+mean difference with a 95\% confidence interval is reported as the
+effect size. We cross-validate on rxn206 (directly comparable to Zhao):
+the effect sizes are identical under Zhao's paired-t test and the Ash
+framework, and the TACTICS framework adds FWER control and effect-size
+reporting while remaining strictly more conservative. Paired and
+one-sample t-tests, for the cross-validation against Zhao and the
+per-library difference checks, were computed with
+SciPy\textsuperscript{28}.
+
+\section{Results}\label{results}
+
+\subsection{3.1 Lower evaluation budgets widen the TACTICS
+advantage}\label{lower-evaluation-budgets-widen-the-tactics-advantage}
+
+The TACTICS advantage grows as the evaluation budget tightens, the
+headline efficiency result. Across budgets of 1--5\%, TACTICS beats
+Legacy at every budget, and the gap is largest at the most constrained
+budget: the TACTICS-versus-Legacy-RWS lead on ROCS is +7.0\% at 1\%
+against +5.1\% at 2\% (top-250 recovery). Aggregate top-250 recovery at
+1\% is 77.9\% for TACTICS TT-TS, 76.8\% for TACTICS RWS, and 70.9\% for
+Legacy RWS (the top-100 sweep is given in SI Fig. S2).
+Criticality-directed allocation therefore does proportionally more of
+the work when warmup leaves the per-component signal noisy --- the
+method recovers more top compounds per evaluation, and the saving is
+greatest exactly when evaluations are scarcest.
+
+The 2\% budget is the canonical operating point. Recovery on ROCS is
+high and stable across 1--5\% --- the libraries are not budget-starved
+at 2\% --- so 2\% is adopted as the canonical reporting budget, with the
+sweep establishing that the conclusions are not an artifact of the
+operating point.
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/Sensitivity_plots_ROCS.png}}
+
+}
+
+\caption{\label{fig-budget}ROCS budget-sensitivity panels at the top-250
+recovery window (recovery and TACTICS-versus-Legacy Δ against budget
+fraction, two-component / three-component): the TACTICS advantage grows
+as the evaluation budget tightens.}
+
+\end{figure}%
+
+\subsection{3.2 TACTICS methods significantly outperform Legacy methods
+across the top-N
+range}\label{tactics-methods-significantly-outperform-legacy-methods-across-the-top-n-range}
+
+Best-TACTICS beats best-Legacy on all 20 ROCS libraries at the top-250
+window; the weakest margin is dobener at +0.7\%. The per-library Δ
+ranges from +0.7\% (dobener) to +7.7\% (rxn108b), and at the narrower
+top-100 window this becomes 19 of 20, with orru tied at −0.1\% (SI Table
+S1). Here best-TACTICS and best-Legacy denote the per-library best
+method in each family, the most conservative framing.
+
+Both TACTICS selection methods, not just the per-library best, clear
+both Legacy baselines on every library. At top-250, TT-TS and TACTICS
+RWS each exceed both Legacy Enhanced-RWS and Legacy Standard-Greedy on
+all ten two-component libraries and all ten three-component libraries;
+the three three-component near-ties seen at top-100 (dobener, orru,
+petasis) all clear at the wider window.
+
+The TACTICS advantage widens with top-N. The aggregate TT-TS lead over
+Legacy Enhanced-RWS grows monotonically --- +2.2\% at top-25, +3.5\% at
+top-100, and +5.1\% at top-250 (Figure~\ref{fig-recovery-topn}) --- so
+the gains are not a narrow tail-finding artifact but extend across the
+recovery window (the mechanism is discussed in §4.2).
+
+The aggregate top-250 ranking across the 20 ROCS libraries places the
+two TACTICS methods first. The order is TACTICS TT-TS (winner), then
+TACTICS RWS, then Legacy Enhanced-RWS, then Legacy Standard-Greedy. Mean
+top-250 recovery across the 20 ROCS libraries at the 2\% budget is 84.1
+± 4.2\% for TACTICS TT-TS, 83.4 ± 4.4\% for TACTICS RWS, 79.1 ± 6.1\%
+for Legacy Enhanced-RWS, and 78.9 ± 5.4\% for Legacy Standard-Greedy
+(standard deviation across the 20 libraries; the top-100 means are in SI
+Table S1).
+
+The within-library statistical framework confirms these differences. At
+top-250, by Tukey HSD, TT-TS significantly outperforms Legacy Greedy on
+20 of 20 ROCS libraries and Legacy RWS on 18 of 20, and is never
+significantly worse than any Legacy method on any library. The complete
+per-library table (20 libraries × 4 methods, with the best-TACTICS minus
+best-Legacy Δ and Tukey HSD stars) is given in SI Table S1, and the
+per-library Δ-versus-top-N figure (SI Fig. S1) shows the trend across
+the recovery window.
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/topn_recovery.png}}
+
+}
+
+\caption{\label{fig-recovery-topn}aggregate recovery against top-N
+threshold, all four methods (20 ROCS libraries).}
+
+\end{figure}%
+
+\subsection{3.3 TACTICS's lead over Legacy RWS (Zhao 2025) grows with
+top-N while staying consistently above Legacy
+Greedy}\label{tacticss-lead-over-legacy-rws-zhao-2025-grows-with-top-n-while-staying-consistently-above-legacy-greedy}
+
+Library arity organizes every result from here on --- it sets whether
+the mean score identifies good reagents, which legacy method is the one
+to beat, and which adaptive mechanism carries TACTICS's win
+(Table~\ref{tbl-arity-compass}).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3305}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3644}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3051}}@{}}
+\caption{The library-arity compass. The two library classes differ in
+reagent count and in how sharply the mean score identifies enriched
+reagents; this sets which legacy method is strongest and which adaptive
+mechanism supplies TACTICS's advantage. Every arity-dependent result
+below (§3.3, §3.4, §3.5, §4.4) refers back to this
+map.}\label{tbl-arity-compass}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Two-component libraries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Three-component libraries
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Two-component libraries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Three-component libraries
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Reagents per component & \textasciitilde1000 --- exploration expensive &
+\textasciitilde100 --- exploration cheap \\
+Mean score identifies good reagents? & Yes, sharply & No, soft signal \\
+Stronger legacy baseline & Legacy Greedy (RWS decays at wide top-N) &
+Legacy RWS (Greedy mis-targets) \\
+How TACTICS wins & adaptive pairing (§3.5) & adaptive targeting
+(§3.5) \\
+\end{longtable}
+
+The increase in recovery is each method's gain over the standard-TS
+(Legacy Greedy) baseline, which we compare across methods rather than
+attribute between them. For method \(m\), library \(L\), and window
+top-\(N\), let \(R_m(L,N)\) be mean recovery over the \(Q=109\) queries
+and \(R=20\) replicates; the increase in recovery is the gain over
+Klarich-style standard TS (Legacy Greedy),
+\begin{equation}\protect\phantomsection\label{eq-increase}{ \Delta_m(L,N) = R_m(L,N) - R_{\text{Grdy}}(L,N). }\end{equation}
+We evaluate Equation~\ref{eq-increase} per library and method, average
+across the libraries of a component class, and place all three adaptive
+methods on this common greedy baseline. The TACTICS gain is large and
+stable on both classes --- TT-TS improves recovery by +5.1--5.5\% across
+top-25 to top-250, with TACTICS RWS tracking just below --- so the
+comparison turns on how Legacy RWS measures up, which differs by
+component count.
+
+On three-component libraries Legacy RWS reaches a near-similar gain to
+TACTICS, so the three methods are closely matched. Legacy RWS improves
+over greedy by +3.71\% at top-100 (easing from about +4.2\% at top-25 to
++2.55\% at top-250) --- within roughly 1.3--2.7\% of the TACTICS gain
+across the window --- so on three-component chemistry all three adaptive
+methods land in the same range and the TACTICS margin over Legacy RWS is
+modest. Figure~\ref{fig-improve-greedy} (three-component panel) shows
+this near-parity, with all three lines positive and close.
+
+On two-component libraries TACTICS substantially improves recovery as
+the top-N window widens, while Legacy RWS's gain decreases and turns
+negative. Legacy RWS's gain over greedy falls from +1.6\% at top-25
+through −0.26\% at top-100 to −2.28\% at top-250 --- its symmetric
+thermal cycling becomes actively worse than plain greedy at wide windows
+--- whereas the TACTICS methods hold an about +5\% gain across the whole
+range (Figure~\ref{fig-improve-greedy}, two-component panel). TACTICS's
+margin over Legacy RWS therefore widens from +5.35\% at top-100 to
++7.40\% at top-250, as the gap between the TACTICS and Legacy RWS lines
+opens when Legacy RWS falls below zero. This wide-top-N divergence is
+invisible in the pooled mean-recovery plot.
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/rocs_improvement_over_greedy.png}}
+
+}
+
+\caption{\label{fig-improve-greedy}Increase in recovery over Legacy
+Greedy (\%) against top-N (two-component \textbar{} three-component),
+for Legacy RWS, TACTICS TT-TS, and TACTICS RWS on a common greedy
+baseline: on three-component libraries all three improve over greedy and
+the TACTICS methods sit above Legacy RWS, while on two-component
+libraries Legacy RWS drops below zero (worse than greedy at wider top-N)
+and the TACTICS methods hold near +5\%.}
+
+\end{figure}%
+
+\subsection{3.4 The TACTICS recovery improvement is robust to greater
+building-block diversity among the top-N
+hits}\label{the-tactics-recovery-improvement-is-robust-to-greater-building-block-diversity-among-the-top-n-hits}
+
+Greater building-block diversity does not erode the TACTICS advantage
+over the strongest legacy method in either regime; the lead is sustained
+on two-component libraries and grows with diversity on three-component
+libraries. Which legacy method is hardest to beat flips with arity
+(Table~\ref{tbl-arity-compass}), so each panel pits TACTICS against the
+stronger legacy baseline for that arity: Legacy Greedy on two-component
+libraries and Legacy RWS on three-component libraries
+(Figure~\ref{fig-div-vec}). Recovery declines with diversity for every
+method as the top-250 hits spread across more reagents, but more gently
+for TACTICS, so its Δ over the best legacy method stays positive across
+the entire diversity range (Figure~\ref{fig-div-slope}). On
+two-component libraries the lead over Legacy Greedy is sustained,
+essentially flat at +5.1\% (slope −0.006\% per unique top-250 reagent,
+R² = 0.00), neither eroding nor growing. On three-component libraries
+the lead over Legacy RWS grows cleanly and approximately linearly with
+diversity --- +0.089\% per reagent (R² = 0.94), averaging +2.7\% --- so
+the gains are largest on the harder, more-dispersed libraries, not
+confined to easy, low-diversity ones.
+
+TACTICS RWS shows the same diversity-driven pattern as TACTICS TT-TS.
+Repeating the analysis with TACTICS RWS against the same per-regime
+baselines gives the same picture --- a sustained +4.3\% lead over Legacy
+Greedy on two-component libraries (slope −0.018, R² = 0.02) and a lead
+over Legacy RWS that grows with diversity on three-component libraries
+(+0.081\% per reagent, R² = 0.71, averaging +2.0\%)
+(Figure~\ref{fig-div-vec-rws}, Figure~\ref{fig-div-slope-rws}) ---
+matching TT-TS in sign and magnitude. The diversity-driven behavior
+therefore holds for both TACTICS selection methods --- the μ-Boltzmann
+lever of TACTICS RWS and the σ-disagreement lever of TT-TS ---
+foreshadowing the §4.3 interchangeability discussion. We stop short of
+attributing it to GMIC routing specifically: TACTICS RWS differs from
+Legacy RWS in both the routing (GMIC-weighted versus round-robin) and
+the heating (EMA-smoothed temperature scale versus duplicate-feedback
+α-ratchet), so this comparison cannot isolate a single mechanism.
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/diversity/diversity_plot_TT-TS_best-legacy.png}}
+
+}
+
+\caption{\label{fig-div-vec}recovery against top-250 diversity, TACTICS
+TT-TS versus the stronger legacy method per regime (two-component versus
+Legacy Greedy \textbar{} three-component versus Legacy RWS): recovery
+declines with diversity for every method but more gently for TACTICS,
+which stays above the best legacy baseline across the range in both
+regimes.}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/diversity/delta_diversity_plot_TT-TS_best-legacy.png}}
+
+}
+
+\caption{\label{fig-div-slope}Δ-recovery (TACTICS TT-TS minus the best
+legacy per regime) against diversity: the lead does not erode --- flat
+and sustained over Legacy Greedy on two-component libraries (slope
+−0.006, R² 0.00, mean +5.1\%) and approximately linear growth over
+Legacy RWS on three-component libraries (slope +0.089, R² 0.94, mean
++2.7\%).}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/diversity/diversity_plot_T-RWS_best-legacy.png}}
+
+}
+
+\caption{\label{fig-div-vec-rws}recovery against top-250 diversity,
+TACTICS RWS versus the stronger legacy method per regime: recovery
+declines with diversity for every method but more gently for TACTICS
+RWS, which stays above the best legacy baseline across the range in both
+regimes.}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/diversity/delta_diversity_plot_T-RWS_best-legacy.png}}
+
+}
+
+\caption{\label{fig-div-slope-rws}Δ-recovery (TACTICS RWS minus the best
+legacy per regime) against diversity: the lead does not erode ---
+sustained over Legacy Greedy on two-component libraries (slope −0.018,
+R² 0.02, mean +4.3\%) and approximately linear growth over Legacy RWS on
+three-component libraries (slope +0.081, R² 0.71, mean +2.0\%), matching
+the TT-TS pattern.}
+
+\end{figure}%
+
+\subsection{3.5 TACTICS targets the enriched reagents and pairs them
+better}\label{tactics-targets-the-enriched-reagents-and-pairs-them-better}
+
+The recovery advantages of §3.1--§3.3 share one root cause: where and
+how a method spends its fixed evaluation budget across the reagent grid.
+TACTICS gains its edge through two complementary mechanisms of joint
+Thompson sampling --- adaptive targeting (which reagents to sample) and
+adaptive pairing (which partner to build each reagent with) --- and
+which mechanism carries the advantage is set by the library's
+mean-signal sharpness (Table~\ref{tbl-arity-compass}), so the
+two-component and three-component stories are told separately below.
+
+The controlling variable is how sharply the mean score tracks
+enrichment, and it weakens with arity. For each enrichment tier --- a
+reagent's number of products in the query top-250 ---
+Figure~\ref{fig-mech-arity} reports the mean-score percentile of the
+reagents carrying that tier's top compounds (panel a) and the share of
+the query top-250 those reagents carry (panel b), averaged over the 109
+queries and ten libraries of each arity. On two-component libraries the
+enriched reagents are razor-sharp in mean, whereas on three-component
+libraries the percentile curve sits about 15 points lower at every tier
+--- above average but far less separable by mean --- while the top-250
+value concentrates on the most-enriched reagents (57\% on the 16+ tier).
+Mean-based exploitation (Legacy Greedy) therefore lands its budget
+correctly on two-component libraries but mis-allocates on
+three-component ones, which is the origin of the arity split.
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/mech3_arity_structure.png}}
+
+}
+
+\caption{\label{fig-mech-arity}\textbf{How to read:} each bar is one
+reagent-enrichment tier, averaged over 109 queries × ten libraries per
+arity (±1 SD across libraries). (a) mean-score percentile of the
+reagents carrying that tier's top compounds; (b) the percentage of the
+query top-250 those reagents carry. \textbf{Takeaway:} on
+three-component libraries the mean score is a softer guide to enrichment
+(curve shifted about 15 points down) and the value is concentrated on
+the most-enriched reagents, whereas on two-component libraries the mean
+is sharp and the value diffuse.}
+
+\end{figure}%
+
+\subsubsection{Two-component libraries: adaptive pairing carries the
+edge over
+Greedy}\label{two-component-libraries-adaptive-pairing-carries-the-edge-over-greedy}
+
+TACTICS out-funds blind Legacy RWS at the enriched reagents but matches
+sharp-mean Legacy Greedy, so allocation cannot be its edge over Greedy.
+For each method, Figure~\ref{fig-mech-budget-2comp} plots the share of
+search-phase budget spent on each enrichment tier as TACTICS (TT-TS)
+minus each legacy method. Against Legacy RWS, whose round-robin never
+targets, TACTICS shifts roughly +4 to +5\% of budget onto the
+most-enriched (16+) reagents; against Legacy Greedy, whose sharp
+two-component mean already funds those reagents, the deltas are about
+zero at every tier. Whatever gives TACTICS its edge over Greedy here, it
+is not budget.
+
+At matched budget, TACTICS's edge over Greedy is adaptive pairing: it
+recovers the asymmetric high-mean × low-mean pairs that Greedy will not
+build. A top compound is a reagent pair, recovered only when that
+specific pair is evaluated, and a per-reagent budget is a marginal ---
+how often a reagent is sampled, not with which partner it is built ---
+so the matched enrichment-tier budget need not imply matched pairing.
+Resolving the evaluation budget jointly, over the mean-score percentiles
+of both reagents in each evaluated pair, makes the difference explicit
+(Figure~\ref{fig-mech-pairmatrix}): Legacy Greedy concentrates −16.2\%
+of its budget on the high-mean × high-mean symmetric corner, while
+TACTICS reallocates it onto the asymmetric high-mean × low-mean cells
+(+5.5\% in each off-diagonal corner), a −13.3\% shift off the symmetric
+diagonal overall. That redistribution is what the recovery rate
+reflects: binning each top-250 compound by its weaker-partner mean-score
+percentile (Figure~\ref{fig-mech-pairing}), the TACTICS-minus-Greedy
+recovery gap runs from +17.6\% on the most asymmetric pairs down to
++0.7\% on high×high pairs. Greedy, exploiting both components toward the
+top mean, builds the high×high pairs as well as TACTICS but skips the
+asymmetric ones, whereas TACTICS's joint Thompson sampling --- exploring
+one component while exploiting the other --- co-selects the low-mean
+partners and recovers them. Over the full top-250, TACTICS's recovery
+advantage is +5.1\% over Legacy Greedy and +7.4\% over Legacy RWS (TT-TS
+82.8\% versus Greedy 77.7\% and RWS 75.4\%, the all-phase benchmark
+recovery of §3.2 and §3.3), reproduced by both TACTICS methods. The
+pairing and per-tier figures (Figure~\ref{fig-mech-pairmatrix},
+Figure~\ref{fig-mech-pairing}, Figure~\ref{fig-mech-recovery}) decompose
+search-phase evaluations, where the budget is allocated, so their
+absolute recovery rates run about 1\% below the all-phase benchmark of
+§3.2.
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/mech_budget_delta_2comp.png}}
+
+}
+
+\caption{\label{fig-mech-budget-2comp}\textbf{How to read:} TACTICS
+(TT-TS) minus each legacy method's percentage of the evaluation budget
+spent on reagents of each enrichment tier (tier 0 = reagents carrying no
+top-250 product), ten two-component libraries (±1 SD across libraries).
+\textbf{Takeaway:} against blind Legacy RWS, TACTICS out-funds the
+enriched (16+) reagents by about +4 to +5\%; against Legacy Greedy,
+whose sharp two-component mean already funds them, the deltas are about
+zero at every tier, so allocation cannot separate TACTICS from Greedy
+here.}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/pairing_matrix_2comp_aggregate.png}}
+
+}
+
+\caption{\label{fig-mech-pairmatrix}\textbf{How to read:} the joint
+evaluation budget resolved over reagent pairs --- each cell holds the
+pairs whose two reagents fall in the given within-component mean-score
+percentile bins (component 1 vertical, component 2 horizontal); colour
+is TACTICS (TT-TS) minus Legacy Greedy's share of evaluation budget
+spent on that cell (\%), mean ± SD across ten two-component libraries.
+\textbf{Takeaway:} per-reagent budget is matched by enrichment tier
+(Figure~\ref{fig-mech-budget-2comp}), but the joint budget is not ---
+Legacy Greedy piles onto the high×high symmetric corner (−16.2\%) while
+TACTICS reallocates the same budget onto the asymmetric high-mean ×
+low-mean corners (+5.5\% each), the very pairs it then recovers
+(Figure~\ref{fig-mech-pairing}).}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/pairing_by_asymmetry.png}}
+
+}
+
+\caption{\label{fig-mech-pairing}\textbf{How to read:} TACTICS (TT-TS)
+minus each legacy method's recovery rate for the query's top-250
+compounds, binned by the compound's weaker-partner mean-score percentile
+(the lower of the pair's two reagents), ten two-component libraries (±1
+SD across libraries). \textbf{Takeaway:} at matched budget the
+TACTICS-minus-Greedy gap collapses from +17.6\% on the most asymmetric
+(high-mean × low-mean) pairs to about zero on the high×high pairs Greedy
+already builds --- TACTICS's two-component edge over Greedy is
+recovering the asymmetric pairs; the versus-RWS gap stays positive
+throughout.}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/recovery_decomposition_gain.png}}
+
+}
+
+\caption{\label{fig-mech-recovery}Per-product recovery-rate gain of each
+TACTICS method over Legacy Greedy by enrichment tier (ten two-component
+libraries, ±1 SD across libraries): the gain rises with enrichment.
+Computed over search-phase evaluations (see the search-phase note
+above); absolute recovery therefore runs about 1\% below the all-phase
+benchmark of SI Table S1.}
+
+\end{figure}%
+
+\subsubsection{Three-component libraries: budget targeting is the whole
+story}\label{three-component-libraries-budget-targeting-is-the-whole-story}
+
+The top-250 value concentrates on a few highly-enriched reagents, and
+enrichment --- not mean score --- picks them out, which is why the
+legacy ranking flips. 57\% of each query's top-250 sits on the 16+ tier
+(Figure~\ref{fig-mech-arity}), yet on three-component libraries the mean
+score is a soft guide to enrichment, with the enriched reagents only
+about 15 percentile points above average. Mean-chasing Legacy Greedy
+therefore mis-targets and under-recovers even the value-heavy 16+ tier
+(86.5\% versus Legacy RWS's 89.8\%), while Legacy RWS's blind
+round-robin targets nothing but samples the enriched reagents in
+proportion to their product count, so it beats Greedy here --- the
+reverse of the two-component ordering (the interpretation is in §4.4).
+
+TACTICS finds the enriched reagents through GMIC criticality rather than
+mean and concentrates budget on them, out-funding both legacies at the
+16+ tier. Relative to Legacy RWS, TACTICS shifts +4.9\% of its
+evaluation budget onto the 16+ reagents, and +5.4\% relative to Greedy,
+pulling it off the lower and non-productive tiers
+(Figure~\ref{fig-mech-budget-3comp}). On three-component libraries,
+unlike two-component, this adaptive targeting rather than pairing is
+what separates TACTICS from both baselines.
+
+The +2.8\% recovery edge over the stronger Legacy RWS baseline is
+dominated by that 16+ targeting, a fact the per-tier rate view hides.
+Per enrichment tier the TACTICS-TT-TS recovery-rate gain over Legacy RWS
+is a roughly uniform +5.4 to +5.5\%, collapsing to +1.9\% at 16+
+(Figure~\ref{fig-recovery-gain-three}, panel a), which looks as though
+TACTICS helps the low-enrichment reagents most. That collapse is a
+ceiling: the heavily-sampled 16+ reagents are already about 90\%
+recovered by Legacy RWS, so little headroom remains. Weighting each
+tier's gain by its share of the top-250
+(Figure~\ref{fig-recovery-gain-three}, panel b), the 16+ tier
+contributes +1.4\% --- just over half (about 51\%) of the +2.8\%
+advantage (TT-TS 85.6\% versus Legacy RWS 82.8\%; the margin over Legacy
+Greedy is +5.5\%) --- while the large low-tier rate gains contribute
+little in absolute recovery. TACTICS's budget targeting of the
+value-carrying enriched reagents is therefore the dominant mechanism,
+and the whole three-component advantage is adaptive targeting, not
+pairing.
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/mech_budget_delta_3comp.png}}
+
+}
+
+\caption{\label{fig-mech-budget-3comp}\textbf{How to read:} TACTICS
+(TT-TS) minus each legacy method's percentage of the evaluation budget
+spent on reagents of each enrichment tier, ten three-component libraries
+(±1 SD across libraries). \textbf{Takeaway:} the soft mean signal leaves
+both legacies under-funding the value-carrying 16+ reagents; TACTICS
+out-funds Legacy RWS by +4.9\% and Legacy Greedy by +5.4\% at the 16+
+tier (which carries 57\% of the top-250 value), pulling budget off the
+lower and non-productive tiers.}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/recovery_decomposition_gain_three.png}}
+
+}
+
+\caption{\label{fig-recovery-gain-three}\textbf{How to read:} TACTICS
+minus Legacy RWS (the stronger three-component legacy) per
+reagent-enrichment tier, ten three-component libraries (±1 SD).
+\textbf{(a)} per-tier recovery-rate gain; \textbf{(b)} each tier's
+contribution to the +2.8\% compound-recovery advantage (the tier's rate
+gain weighted by its share of the top-250; the bars sum to the total).
+\textbf{Takeaway:} the rate gain (a) is a roughly uniform +5.4 to
++5.5\%, collapsing to +1.9\% at the near-saturated 16+ tier, which makes
+the low tiers look more helped. But value-weighted (b), the 16+ tier
+contributes +1.4\%, just over half the advantage, because it carries
+57\% of the top-250.}
+
+\end{figure}%
+
+\section{Discussion}\label{discussion}
+
+\subsection{4.1 TACTICS as efficient
+learning}\label{tactics-as-efficient-learning}
+
+TACTICS implements information-driven exploration reallocation, whereas
+Legacy RWS implements a signal-blind round-robin. TACTICS RWS (GMIC plus
+the temperature scale) and TT-TS (posterior disagreement) detect which
+components have been learned and reallocate exploration toward the
+components that remain uncertain, while Legacy RWS spends 1/N of every
+cycle heating each component regardless of accumulated information. This
+is the architectural source of the budget-efficiency result (§3.1) and
+the wide-top-N divergence (§3.3): the method that stops re-exploring
+resolved components recovers more per evaluation.
+
+Adaptive exploration converts directly into recovery per evaluation, the
+resource that matters when each evaluation is a synthesis or an assay.
+Because TACTICS reallocates exploration toward components whose signal
+is still unresolved, it recovers more top compounds at a smaller
+evaluation budget (§3.1), and its lead over Legacy RWS is largest at the
+tightest 1\% budget (+7.0\% versus +5.1\% at 2\%), so the saving is
+greatest exactly when evaluations are scarcest. This is the operative
+constraint for ultra-large make-on-demand libraries, whose 10⁹--10¹³
+enumerable products dwarf any synthesizable subset\textsuperscript{4,7};
+reaching the same recovery in fewer evaluations directly lowers the
+downstream synthesis-and-assay cost\textsuperscript{8,16}.
+
+At the top-250 window the advantage is largest on the two-component
+libraries and reaches every three-component library, beating the
+strongest legacy baseline in each regime. On two-component libraries the
+lead over Legacy RWS widens with the window, from +5.4\% at top-100 to
++7.4\% at top-250 (§3.3), because Legacy RWS's blind round-robin drops
+below plain greedy at wide top-N; TACTICS also beats the stronger Legacy
+Greedy baseline by recovering the asymmetric reagent pairs Greedy skips
+(§3.5). On three-component libraries TACTICS beats Legacy RWS, the
+stronger baseline there, on all ten libraries by +2.8\% at top-250, and
+the lead grows with building-block diversity (§3.4). Both selection
+methods carry this together through the shared GMIC-directed routing
+with adaptive temperature and σ scaling, even though GMIC's own signal
+is mildly blunted on the larger two-component reagent sets (§4.5). The
+intuition is a clustering effect: the most query-similar products
+concentrate on a few high-scoring building blocks that greedy
+over-exploits and Legacy RWS's blind round-robin cannot escape, while
+the less-similar members of a wider top-N window are built from other
+building blocks --- shape-similar hits ROCS reaches by scaffold hopping
+rather than shared substructure\textsuperscript{23} --- and TACTICS's
+reallocated exploration and joint pairing recover these other-cluster
+hits, which is why its advantage grows as the top-N hits disperse (§3.4)
+and its recovery decays less steeply (§4.2).
+
+\subsection{4.2 Resolving Zhao 2025's wide-top-N
+pathology}\label{resolving-zhao-2025s-wide-top-n-pathology}
+
+ROCS recovery decays as top-N widens because deeper hits require
+second-cluster reagents. At top-25, hits cluster around the
+strongest-mean reagents, which any method can reach; at top-250 the
+first SAR series is exhausted and new hits live in reagents that were
+uninformative under the first cluster's posteriors and must be
+discovered through fresh exploration. TACTICS decays about 1.8× more
+slowly than Legacy RWS (TT-TS −3.63\% versus Legacy RWS −6.49\% from
+top-25 to top-250), and the TACTICS-over-Legacy-RWS advantage grows
+monotonically (+2.19\%, +3.53\%, and +5.05\% at top-25, top-100, and
+top-250).
+
+Legacy RWS decays fastest, which corrects the notion of
+``multi-component exploration.'' Legacy RWS's symmetric round-robin
+keeps heating components that are already resolved, wasting exploration
+at exactly the top-N regime where it should consolidate --- the
+mechanism behind its negative contribution on two-component libraries
+(§3.3). TACTICS instead redirects exploration to the correct reaction
+component rather than exploring in an uncoordinated way, which is what
+makes it adaptable to a given query and library.
+
+The diversity tradeoff is the centerpiece of this discussion. Connecting
+§3.4 and §3.3, the same information-driven reallocation that recovers
+more diverse hits keeps the advantage growing at wider top-N: TACTICS
+extends Zhao's Figure 5 argument by one mechanistic layer, in which
+information-driven reallocation handles within-library top-N expansion
+more steadily than a symmetric round-robin.
+
+\subsection{4.3 The two TACTICS selection methods are interchangeable on
+similarity
+scoring}\label{the-two-tactics-selection-methods-are-interchangeable-on-similarity-scoring}
+
+The two TACTICS selection methods are practically equivalent on the ROCS
+panel, so headlining TT-TS needs no per-library method-selection caveat.
+Across the per-library top-N comparison (SI Table S1), TACTICS RWS
+exceeds TT-TS on only 21 of 200 (library × top-N) cells, with a maximum
+gap of 0.79\%, below practical significance; the only persistent
+difference is one library (betti, about 0.5\%), with narrow-top-N flips
+on orru and poparov and all others below 0.1\% (replicate noise).
+
+When reagent means are informative, the μ-driven and σ-driven selection
+channels coincide, which sets up the companion paper. Both TACTICS
+methods share the GMIC-directed routing and differ mainly in the
+selection channel --- the μ-Boltzmann roulette of TACTICS RWS versus the
+σ-disagreement Top-Two sampling of TT-TS. On ligand-similarity scoring
+the reagent posterior means are informative, so the μ- and σ-channels
+select the same reagents and the methods agree. This names the exact
+condition under which they must diverge --- non-informative means ---
+which is the non-additive structure-based regime of the companion paper,
+where the σ-channel of TT-TS reaches mean-uninformative reagents that
+the μ-channel cannot.
+
+\subsection{4.4 Why the explore/exploit balance depends on library
+arity}\label{why-the-exploreexploit-balance-depends-on-library-arity}
+
+The arity-dependent ranking of the two legacy strategies, and TACTICS's
+lead over both, follow from the structural facts summarised in
+Table~\ref{tbl-arity-compass}: on three-component libraries exploration
+is cheap, the payoff is concentrated, and the mean signal is soft.
+Holding library size near one million products, a three-component
+library has roughly ten times fewer reagents per component than a
+two-component one (\textasciitilde97 versus \textasciitilde986; 100³
+versus 1000²), so round-robin exploration covers every reagent cheaply.
+Legacy RWS therefore finds the enriched reagents and beats Legacy Greedy
+at every top-N (by +2.6 to +4.3\%), whose mean-driven exploitation
+misfires because on three-component libraries the enriched reagents are
+less sharply separated by mean and the value is concentrated on a
+handful of them, so each exploitation error is costly. On two-component
+libraries the ordering reverses: with \textasciitilde1000 reagents per
+component, exploration is expensive and the enriched reagents are
+razor-sharp in mean, so Legacy Greedy's focus overtakes Legacy RWS at
+wide top-N --- the flip already visible in
+Figure~\ref{fig-improve-greedy}. TACTICS leads in both regimes because
+it adapts the balance rather than fixing it --- identifying the enriched
+reagents through GMIC criticality rather than mean, and on
+three-component libraries out-funding both legacies on the
+value-carrying 16+ reagents that supply over half of its recovery
+advantage (§3.5). This is the reagent-arity face of the wide-top-N
+pathology resolved in §4.2.
+
+On two-component libraries, where Greedy's budget already lands right,
+TACTICS's edge over Greedy is a pairing effect rather than a targeting
+one, so the two mechanisms are complementary. Because the two-component
+mean signal is sharp, Legacy Greedy funds the enriched reagents as well
+as TACTICS, so allocation cannot separate them; instead TACTICS's joint
+Thompson sampling recovers the asymmetric high-mean × low-mean pairs
+that Greedy's both-components exploitation skips (§3.5). Adaptive
+targeting thus carries the advantage where mean-based allocation fails
+--- against blind Legacy RWS on both arities, and against Legacy Greedy
+on three-component libraries --- while adaptive pairing carries it where
+allocation already succeeds, against Legacy Greedy on two-component
+libraries. Both are consequences of the same joint, uncertainty-aware
+selection.
+
+\subsection{4.5 Limitations and future
+work}\label{limitations-and-future-work}
+
+The panel contains no imbalanced ROCS libraries. The
+warmup-and-selection coupling on highly imbalanced libraries (large
+reagent-count ratios) is demonstrated in the companion paper rather than
+here, and the ROCS panel is close to balanced.
+
+GMIC has a structural observation-density threshold, a
+conservative-signal limitation. GMIC is a signal-to-noise ratio
+(Equation~\ref{eq-gmic}) whose denominator is the average posterior
+variance over all reagents in a component, including the many that a
+budget-limited search never explores and that therefore keep their wide
+warmup-level variance. When a component holds more reagents than the
+budget can meaningfully observe (as a rule of thumb, a reagent count of
+roughly 5--10\% or more of the total evaluation budget), those
+unexplored reagents dominate the average, inflate the noise term, and
+drive GMIC toward 0 even when the explored reagents carry real signal
+--- so GMIC reads as a conservative, blunted criticality estimate on
+large components or tight budgets (on this panel the three-component
+libraries, with \textasciitilde100 reagents per component, are
+unaffected, while the two-component libraries, with \textasciitilde1,000
+reagents, about 5\% of the 20,000-evaluation budget, sit near the
+threshold and are mildly blunted). This conservatism is safe --- GMIC
+self-corrects toward neutral rather than misfiring, part of why TACTICS
+RWS never underperforms Legacy RWS --- but it likely leaves recovery on
+the table, and an observation-weighted GMIC that down-weights
+under-observed reagents is the fix, scoped to a future method refinement
+(TACTICS v2).
+
+Several extensions follow from this work. The companion structure-based
+paper examines the σ-primitive's role on non-additive scoring; TACTICS
+v2 will add method refinements (observation-weighted GMIC and
+EMA-threshold recalibration); and further directions include reagent
+expansion through vendor mapping and generative chemistry, and
+multi-objective TACTICS.
+
+\section{Conclusion}\label{conclusion}
+
+We introduced TACTICS, a Thompson-Sampling framework for ligand-based
+combinatorial screening with two algorithmic enhancements over the prior
+art: GMIC-weighted criticality rotation with an EMA-smoothed adaptive
+temperature scale, extending the roulette-wheel sampling of Zhao
+2025\textsuperscript{15}, and Top-Two Thompson Sampling with adaptive
+posterior-σ scaling, extending the Thompson Sampling of Klarich
+2024\textsuperscript{13} with a σ-based two-sample disagreement
+primitive that explores high-variance reagents. Across 20 ROCS
+similarity libraries, TACTICS recovered more top compounds than the
+prior art and did so increasingly at lower evaluation budgets; comparing
+each method's gain over standard Thompson Sampling on a common greedy
+baseline, TACTICS's algorithmic additions beyond Zhao's RWS add +3.53\%
+at top-100 growing to +5.05\% at top-250 in recovery, and expose a
+previously undocumented failure of Zhao's symmetric thermal cycling at
+wide top-N on two-component libraries that TACTICS repairs. At the
+reagent level the advantage comes from two complementary behaviours ---
+targeting the enriched reagents that carry the top compounds, and
+pairing them with high-value partners --- whose balance is set by
+library structure. On similarity scoring the two TACTICS selection
+primitives are practically interchangeable; the condition under which
+they diverge, non-additive structure-based scoring, is the subject of a
+companion paper. Code and a reproducible ROCS benchmark are released
+openly with the manuscript.
+
+\section{Data and code availability}\label{data-and-code-availability}
+
+The TACTICS Python package and all benchmark and analysis code are
+released openly, with the GitHub repository becoming public at
+submission (https://github.com/aakankschit/TACTICS). TODO(ref) ---
+confirm public GitHub URL at submission. The ROCS benchmark outputs ---
+the \texttt{full\_benchmark\_ema\_cats} benchmark covering 20 libraries,
+all four methods, and 20 replicates --- are archived to Zenodo with a
+DOI at submission. TODO(ref) --- add Zenodo DOI at submission. The
+Supporting Information is provided as a separate document, and the
+manuscript source in Quarto and the figure-generation scripts are
+contained in this repository.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+Computation was performed on the UCI High-Performance Computing Cluster
+(HPC3). ROCS and other OpenEye software were used under an academic
+license from OpenEye Scientific (Cadence Molecular Sciences). Research
+reported in this publication was supported by Oncode Accelerator, a
+Dutch National Growth Fund project under grant number NGFOP2201
+(R.L.v.d.B., G.J.P.v.W.).
+
+\section{References}\label{references}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{0}{0}
+\bibitem[\citeproctext]{ref-schuhmacher2016}
+\CSLLeftMargin{1 }%
+\CSLRightInline{\href{https://doi.org/10.1186/s12967-016-0838-4}{A.
+Schuhmacher, O. Gassmann and M. Hinder, \emph{Journal of Translational
+Medicine}, 2016, \textbf{14}, 105}.}
+
+\bibitem[\citeproctext]{ref-mullard2017}
+\CSLLeftMargin{2 }%
+\CSLRightInline{\href{https://doi.org/10.1038/549445a}{A. Mullard,
+\emph{Nature}, 2017, \textbf{549}, 445--447}.}
+
+\bibitem[\citeproctext]{ref-sadybekov2023}
+\CSLLeftMargin{3 }%
+\CSLRightInline{\href{https://doi.org/10.1038/s41586-023-05905-z}{A. V.
+Sadybekov and V. Katritch, \emph{Nature}, 2023, \textbf{616},
+673--685}.}
+
+\bibitem[\citeproctext]{ref-grygorenko2020}
+\CSLLeftMargin{4 }%
+\CSLRightInline{\href{https://doi.org/10.1016/j.isci.2020.101681}{O. O.
+Grygorenko, D. S. Radchenko, I. Dziuba, A. Chuprina, K. E. Gubina and Y.
+S. Moroz, \emph{iScience}, 2020, \textbf{23}, 101681}.}
+
+\bibitem[\citeproctext]{ref-goodnow2017}
+\CSLLeftMargin{5 }%
+\CSLRightInline{\href{https://doi.org/10.1038/nrd.2016.213}{R. A.
+Goodnow, C. E. Dumelin and A. D. Keefe, \emph{Nature Reviews Drug
+Discovery}, 2017, \textbf{16}, 131--147}.}
+
+\bibitem[\citeproctext]{ref-hoffmann2019}
+\CSLLeftMargin{6 }%
+\CSLRightInline{\href{https://doi.org/10.1016/j.drudis.2019.02.013}{T.
+Hoffmann and M. Gastreich, \emph{Drug Discovery Today}, 2019,
+\textbf{24}, 1148--1156}.}
+
+\bibitem[\citeproctext]{ref-warr2022}
+\CSLLeftMargin{7 }%
+\CSLRightInline{\href{https://doi.org/10.1021/acs.jcim.2c00224}{W. A.
+Warr, M. C. Nicklaus, C. A. Nicolaou and M. Rarey, \emph{Journal of
+Chemical Information and Modeling}, 2022, \textbf{62}, 2021--2034}.}
+
+\bibitem[\citeproctext]{ref-graff2021}
+\CSLLeftMargin{8 }%
+\CSLRightInline{\href{https://doi.org/10.1039/D0SC06805E}{D. E. Graff,
+E. I. Shakhnovich and C. W. Coley, \emph{Chemical Science}, 2021,
+\textbf{12}, 7866--7881}.}
+
+\bibitem[\citeproctext]{ref-gentile2020}
+\CSLLeftMargin{9 }%
+\CSLRightInline{\href{https://doi.org/10.1021/acscentsci.0c00229}{{F.
+Gentile and others}, \emph{ACS Central Science}, 2020, \textbf{6},
+939--949}.}
+
+\bibitem[\citeproctext]{ref-jensen2019}
+\CSLLeftMargin{10 }%
+\CSLRightInline{\href{https://doi.org/10.1039/C8SC05372C}{J. H. Jensen,
+\emph{Chemical Science}, 2019, \textbf{10}, 3567--3572}.}
+
+\bibitem[\citeproctext]{ref-thompson1933}
+\CSLLeftMargin{11 }%
+\CSLRightInline{\href{https://doi.org/10.2307/2332286}{W. R. Thompson,
+\emph{Biometrika}, 1933, \textbf{25}, 285--294}.}
+
+\bibitem[\citeproctext]{ref-russo2018}
+\CSLLeftMargin{12 }%
+\CSLRightInline{\href{https://doi.org/10.1561/2200000070}{D. J. Russo,
+B. Van Roy, A. Kazerouni, I. Osband and Z. Wen, \emph{Foundations and
+Trends in Machine Learning}, 2018, \textbf{11}, 1--96}.}
+
+\bibitem[\citeproctext]{ref-klarich2024}
+\CSLLeftMargin{13 }%
+\CSLRightInline{\href{https://doi.org/10.1021/acs.jcim.3c01790}{K.
+Klarich, B. Goldman, T. Kramer, P. Riley and W. P. Walters,
+\emph{Journal of Chemical Information and Modeling}, 2024, \textbf{64},
+1158--1171}.}
+
+\bibitem[\citeproctext]{ref-correy2025}
+\CSLLeftMargin{14 }%
+\CSLRightInline{\href{https://doi.org/10.1126/sciadv.ads7187}{{G. J.
+Correy, M. M. Rachman, T. Togo, S. Gahbauer, Y. U. Doruk, M. G. V.
+Stevens and others}, \emph{Science Advances}, 2025, \textbf{11},
+eads7187}.}
+
+\bibitem[\citeproctext]{ref-zhao2025}
+\CSLLeftMargin{15 }%
+\CSLRightInline{\href{https://doi.org/10.1186/s13321-025-01105-1}{H.
+Zhao, E. Nittinger, M. A. Yu, S. Gathiaka, W. P. Walters and C. Tyrchan,
+\emph{Journal of Cheminformatics}, 2025, \textbf{17}, 154}.}
+
+\bibitem[\citeproctext]{ref-ash2025}
+\CSLLeftMargin{16 }%
+\CSLRightInline{\href{https://doi.org/10.1021/acs.jcim.5c01609}{J. R.
+Ash, C. Wognum, R. Rodríguez-Pérez, M. Aldeghi, A. C. Cheng, D.-A.
+Clevert, O. Engkvist, C. Fang, D. J. Price, J. M. Hughes-Oliver and W.
+P. Walters, \emph{Journal of Chemical Information and Modeling}, 2025,
+\textbf{65}, 9398--9411}.}
+
+\bibitem[\citeproctext]{ref-gelman2013}
+\CSLLeftMargin{17 }%
+\CSLRightInline{A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A.
+Vehtari and D. B. Rubin, \emph{Bayesian data analysis}, Chapman;
+Hall/CRC, Boca Raton, FL, 3rd edn., 2013.}
+
+\bibitem[\citeproctext]{ref-cover2006}
+\CSLLeftMargin{18 }%
+\CSLRightInline{T. M. Cover and J. A. Thomas, \emph{Elements of
+information theory}, Wiley-Interscience, Hoboken, NJ, 2nd edn., 2006.}
+
+\bibitem[\citeproctext]{ref-russo2020}
+\CSLLeftMargin{19 }%
+\CSLRightInline{\href{https://doi.org/10.1287/opre.2019.1911}{D. Russo,
+\emph{Operations Research}, 2020, \textbf{68}, 1625--1647}.}
+
+\bibitem[\citeproctext]{ref-rdkit}
+\CSLLeftMargin{20 }%
+\CSLRightInline{\href{https://doi.org/10.5281/zenodo.591637}{{G. Landrum
+and others}, }.}
+
+\bibitem[\citeproctext]{ref-woodhead2024}
+\CSLLeftMargin{21 }%
+\CSLRightInline{\href{https://doi.org/10.1021/acs.jmedchem.3c02070}{{A.
+J. Woodhead, D. A. Erlanson, I. J. P. de Esch, R. S. Holvey, W. Jahnke
+and P. Pathuri}, \emph{Journal of Medicinal Chemistry}, 2024,
+\textbf{67}, 2287--2304}.}
+
+\bibitem[\citeproctext]{ref-graziano2023}
+\CSLLeftMargin{22 }%
+\CSLRightInline{\href{https://doi.org/10.3390/ijms24076581}{G. Graziano,
+A. Stefanachi, M. Contino, R. Prieto-Díaz, A. Ligresti, P. Kumar, A.
+Scilimati, E. Sotelo and F. Leonetti, \emph{International Journal of
+Molecular Sciences}, 2023, \textbf{24}, 6581}.}
+
+\bibitem[\citeproctext]{ref-rush2005}
+\CSLLeftMargin{23 }%
+\CSLRightInline{\href{https://doi.org/10.1021/jm040163o}{T. S. Rush, J.
+A. Grant, L. Mosyak and A. Nicholls, \emph{Journal of Medicinal
+Chemistry}, 2005, \textbf{48}, 1489--1495}.}
+
+\bibitem[\citeproctext]{ref-hawkins2007}
+\CSLLeftMargin{24 }%
+\CSLRightInline{\href{https://doi.org/10.1021/jm0603365}{P. C. D.
+Hawkins, A. G. Skillman and A. Nicholls, \emph{Journal of Medicinal
+Chemistry}, 2007, \textbf{50}, 74--82}.}
+
+\bibitem[\citeproctext]{ref-hawkins2010}
+\CSLLeftMargin{25 }%
+\CSLRightInline{\href{https://doi.org/10.1021/ci100031x}{P. C. D.
+Hawkins, A. G. Skillman, G. L. Warren, B. A. Ellingson and M. T. Stahl,
+\emph{Journal of Chemical Information and Modeling}, 2010, \textbf{50},
+572--584}.}
+
+\bibitem[\citeproctext]{ref-tukey1949}
+\CSLLeftMargin{26 }%
+\CSLRightInline{\href{https://doi.org/10.2307/3001913}{J. W. Tukey,
+\emph{Biometrics}, 1949, \textbf{5}, 99--114}.}
+
+\bibitem[\citeproctext]{ref-seabold2010}
+\CSLLeftMargin{27 }%
+\CSLRightInline{\href{https://doi.org/10.25080/majora-92bf1922-011}{S.
+Seabold and J. Perktold, in \emph{Proceedings of the 9th python in
+science conference}, 2010, pp. 92--96}.}
+
+\bibitem[\citeproctext]{ref-virtanen2020}
+\CSLLeftMargin{28 }%
+\CSLRightInline{\href{https://doi.org/10.1038/s41592-019-0686-2}{{P.
+Virtanen, R. Gommers, T. E. Oliphant, M. Haberland, T. Reddy, D.
+Cournapeau and others}, \emph{Nature Methods}, 2020, \textbf{17},
+261--272}.}
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

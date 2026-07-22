@@ -722,6 +722,39 @@ def _(fig_to_pdf_bytes, mo, np, pl, plt, recovery_all):
     )
     _sh_topn = sorted(_sh["top_n"].unique().to_list())
 
+    # --- Error bars: run-to-run repeatability across the 20 replicates ---
+    # For each (library, method, top_n, replicate), average recovery over the 109
+    # queries; pair each method against Legacy Greedy within the same replicate to
+    # get a per-(library, replicate) improvement (pp); average over libraries to get
+    # one aggregate improvement per replicate. The spread across the 20 replicates
+    # (±1 SD) is the repeatability measure drawn as error bars; the means (lines)
+    # are unchanged. Keyed (n_comp, method-short, top_n) -> SD.
+    _sh_lib_rep = (
+        _sh.group_by(["library_id", "method", "top_n", "replicate"])
+        .agg(pl.col("recovery_frac").mean().alias("mf"))
+        .pivot(values="mf", index=["library_id", "top_n", "replicate"], on="method")
+        .with_columns([
+            pl.col("library_id").replace(_SH_NCOMP).cast(pl.Int64).alias("nc"),
+            ((pl.col(_SH_T) - pl.col(_SH_G)) * 100).alias("TT-TS"),
+            ((pl.col(_SH_TR) - pl.col(_SH_G)) * 100).alias("T-RWS"),
+            ((pl.col(_SH_R) - pl.col(_SH_G)) * 100).alias("L-RWS"),
+        ])
+    )
+    _sh_err = {}
+    for _ms in ("TT-TS", "T-RWS", "L-RWS"):
+        _rep_agg = (
+            _sh_lib_rep.group_by(["nc", "top_n", "replicate"])
+            .agg(pl.col(_ms).mean().alias("imp_rep"))    # mean over libraries
+        )
+        _sd = (
+            _rep_agg.group_by(["nc", "top_n"])
+            .agg(pl.col("imp_rep").std().alias("sd"))    # SD across the 20 replicates
+        )
+        for _row in _sd.iter_rows(named=True):
+            _sh_err[(int(_row["nc"]), _ms, int(_row["top_n"]))] = (
+                float(_row["sd"]) if _row["sd"] is not None else 0.0
+            )
+
     _sh_fig, _sh_axes = plt.subplots(
         1, 2, figsize=(16, 5), facecolor="white", sharey=True
     )
@@ -751,18 +784,25 @@ def _(fig_to_pdf_bytes, mo, np, pl, plt, recovery_all):
             _sh_trws.append(float(np.mean(_trl)) if _trl else np.nan)
 
         _sh_x = np.array(_sh_topn)
+        # ±1 SD across the 20 replicates (run-to-run repeatability) per top-N.
+        _sh_ttts_e = np.array([_sh_err.get((_sh_nc, "TT-TS", int(_t)), np.nan) for _t in _sh_topn])
+        _sh_trws_e = np.array([_sh_err.get((_sh_nc, "T-RWS", int(_t)), np.nan) for _t in _sh_topn])
+        _sh_zhao_e = np.array([_sh_err.get((_sh_nc, "L-RWS", int(_t)), np.nan) for _t in _sh_topn])
         _sh_ax.axhline(0, color="black", linewidth=1.2, zorder=2)
-        _sh_ax.plot(
-            _sh_x, _sh_ttts, marker="D", color=_SH_TTTS_COLOR, linewidth=2.2,
-            markersize=7, label="TACTICS TT-TS − greedy", zorder=4,
+        _sh_ax.errorbar(
+            _sh_x, _sh_ttts, yerr=_sh_ttts_e, marker="D", color=_SH_TTTS_COLOR,
+            linewidth=2.2, markersize=7, capsize=3, capthick=1.0, elinewidth=1.2,
+            label="TACTICS TT-TS − greedy", zorder=4,
         )
-        _sh_ax.plot(
-            _sh_x, _sh_trws, marker="o", color=_SH_TRWS_COLOR, linewidth=2.2,
-            markersize=7, label="TACTICS RWS − greedy", zorder=3,
+        _sh_ax.errorbar(
+            _sh_x, _sh_trws, yerr=_sh_trws_e, marker="o", color=_SH_TRWS_COLOR,
+            linewidth=2.2, markersize=7, capsize=3, capthick=1.0, elinewidth=1.2,
+            label="TACTICS RWS − greedy", zorder=3,
         )
-        _sh_ax.plot(
-            _sh_x, _sh_zhao, marker="^", color=_SH_ZHAO_COLOR, linewidth=2.2,
-            markersize=7, label="Legacy RWS − greedy", zorder=3,
+        _sh_ax.errorbar(
+            _sh_x, _sh_zhao, yerr=_sh_zhao_e, marker="^", color=_SH_ZHAO_COLOR,
+            linewidth=2.2, markersize=7, capsize=3, capthick=1.0, elinewidth=1.2,
+            label="Legacy RWS − greedy", zorder=3,
         )
         _sh_ax.set_ylim(-3.0, 7.0)
         _sh_ax.set_xticks(_sh_topn)
@@ -780,7 +820,7 @@ def _(fig_to_pdf_bytes, mo, np, pl, plt, recovery_all):
             _sp.set_color("black")
 
     _sh_axes[0].set_ylabel(
-        "Recovery pp improvement over greedy",
+        "Recovery improvement over greedy (%)",
         fontsize=14, color="black",
     )
     _sh_h, _sh_l = _sh_axes[0].get_legend_handles_labels()
@@ -808,7 +848,10 @@ def _(fig_to_pdf_bytes, mo, np, pl, plt, recovery_all):
             "lines sit modestly above Legacy RWS; on 2-component libraries the "
             "Legacy RWS line drops below 0 (worse than greedy at wider top-N) "
             "while the TACTICS lines hold near +5 pp, so TACTICS improves over "
-            "greedy where Legacy RWS regresses. Companion to the "
+            "greedy where Legacy RWS regresses. Error bars are ±1 SD of the "
+            "library-averaged improvement across the 20 replicates (run-to-run "
+            "repeatability); they are small (≈0.1–0.4 pp), so the method "
+            "separations are well outside replicate noise. Companion to the "
             "chained-decomposition stack above."
         ),
         mo.download(
@@ -859,7 +902,12 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
     }
     _SCORES_DIR = project_root / "data" / "scores"
 
-    _diversity_records = []
+    # Diversity is computed at BOTH windows in one pass: top-100 (the Zhao 2025
+    # lineage comparison) and top-250 (the paper-wide window used by §3.3, the §3.6
+    # mechanism figures, and the §3.4 main-text diversity figures — see the
+    # "Section 2b" cells below and the standalone code/diversity_topn.py generator).
+    _diversity_records = []       # top-100
+    _diversity_records_250 = []   # top-250
     for _lib_id, _n_comp in _ROCS_NCOMP.items():
         _path = _SCORES_DIR / f"{_lib_id}.parquet"
         if not _path.exists():
@@ -868,20 +916,22 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
         _query_cols = sorted(c for c in _df.columns if c.startswith("query_"))
         for _qcol in _query_cols:
             _sub = _df.select(["Name", _qcol]).filter(pl.col(_qcol).is_not_nan())
-            _top100 = _sub.sort(_qcol, descending=True).head(100)
-            _names = _top100["Name"].to_list()
-            _comp_sets = [set() for _ in range(_n_comp)]
-            for _nm in _names:
-                _parts = _nm.split("_")
-                if len(_parts) != _n_comp:
-                    continue
-                for _i, _r in enumerate(_parts):
-                    _comp_sets[_i].add(_r)
-            _diversity_records.append({
-                "library_id": _lib_id, "query_id": _qcol,
-                "n_components": _n_comp, "diversity": sum(len(_s) for _s in _comp_sets),
-            })
+            _ordered = _sub.sort(_qcol, descending=True)["Name"].to_list()
+            for _topn, _sink in ((100, _diversity_records), (250, _diversity_records_250)):
+                _comp_sets = [set() for _ in range(_n_comp)]
+                for _nm in _ordered[:_topn]:
+                    _parts = _nm.split("_")
+                    if len(_parts) != _n_comp:
+                        continue
+                    for _i, _r in enumerate(_parts):
+                        _comp_sets[_i].add(_r)
+                _sink.append({
+                    "library_id": _lib_id, "query_id": _qcol,
+                    "n_components": _n_comp,
+                    "diversity": sum(len(_s) for _s in _comp_sets),
+                })
     _diversity_df = pl.DataFrame(_diversity_records)
+    _diversity_df_250 = pl.DataFrame(_diversity_records_250)
     mo.stop(len(_diversity_df) == 0, mo.md("No ROCS diversity data could be computed."))
 
     _rec_per_query = (
@@ -900,6 +950,24 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
         ])
     )
 
+    # Companion dataset at the top-250 window (identical aggregation).
+    _rec_per_query_250 = (
+        recovery_all
+        .filter(pl.col("top_n") == 250)
+        .group_by(["library_id", "query_id", "method"])
+        .agg(pl.col("recovery_frac").mean().alias("rec_frac"))
+    )
+    _joined_250 = _rec_per_query_250.join(
+        _diversity_df_250, on=["library_id", "query_id"], how="inner"
+    )
+    zhao_data_250 = (
+        _joined_250.group_by(["library_id", "method", "n_components"])
+        .agg([
+            pl.col("rec_frac").mean().alias("mean_rec"),
+            pl.col("diversity").mean().alias("mean_diversity"),
+        ])
+    )
+
     mo.md(
         f"**Zhao Fig 5 data prepared.** "
         f"{zhao_data.filter(pl.col('n_components')==2).group_by('method').len()['len'].max()} "
@@ -912,7 +980,7 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
         challenger, baseline,
         challenger_color, baseline_color,
         challenger_label, baseline_label,
-        title,
+        title, data=zhao_data, topn=100,
     ):
         """Pairwise scatter + linear-fit, two panels (2-comp left, 3-comp right).
 
@@ -931,7 +999,7 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
         for _panel_idx, _nc in enumerate([2, 3]):
             _ax = _axes[_panel_idx]
             _ax.set_facecolor("white")
-            _panel = zhao_data.filter(pl.col("n_components") == _nc)
+            _panel = data.filter(pl.col("n_components") == _nc)
             _n_libs = _panel.filter(pl.col("method") == challenger).height
 
             _ch_libs = _panel.filter(pl.col("method") == challenger).sort("library_id")
@@ -966,10 +1034,10 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
                 )
                 _ax.plot(_x_fit, _y_fit, color=_color, linewidth=2.5, alpha=0.7, zorder=2)
             _ax.set_xlabel(
-                "Total unique reagents in top-100",
+                f"Total unique reagents in top-{topn}",
                 fontsize=13, color="black",
             )
-            _ax.set_ylabel("Mean Top-100 Recovery (%)", fontsize=13, color="black")
+            _ax.set_ylabel(f"Mean Top-{topn} Recovery (%)", fontsize=13, color="black")
             _ax.set_title(
                 f"{_nc}-Component ROCS Libraries (n={_n_libs})",
                 fontsize=14, fontweight="bold", color="black",
@@ -991,7 +1059,7 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
         challenger, baseline,
         challenger_color,
         challenger_label, baseline_label,
-        title,
+        title, data=zhao_data, topn=100,
     ):
         """Δ recovery vs diversity, two panels (2-comp left, 3-comp right).
 
@@ -1006,7 +1074,7 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
         for _panel_idx, _nc in enumerate([2, 3]):
             _ax = _axes[_panel_idx]
             _ax.set_facecolor("white")
-            _panel = zhao_data.filter(pl.col("n_components") == _nc)
+            _panel = data.filter(pl.col("n_components") == _nc)
             _ch = _panel.filter(pl.col("method") == challenger).sort("library_id")
             _bs = _panel.filter(pl.col("method") == baseline).sort("library_id")
             _paired = _ch.join(_bs, on=["library_id"], suffix="_bs")
@@ -1025,11 +1093,11 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
             )
             _ax.plot(_x_fit, _y_fit, color=challenger_color, linewidth=2.5, alpha=0.7, zorder=2)
             _ax.set_xlabel(
-                "Total unique reagents in top-100",
+                f"Total unique reagents in top-{topn}",
                 fontsize=13, color="black",
             )
             _ax.set_ylabel(
-                f"Δ Recovery (pp): {challenger_label} − {baseline_label}",
+                f"Δ Recovery (%): {challenger_label} − {baseline_label}",
                 fontsize=13, color="black",
             )
             _ax.set_title(
@@ -1048,7 +1116,7 @@ def _(mo, np, pl, plt, project_root, recovery_all, stats):
         _fig.tight_layout()
         return _fig
 
-    return zhao_delta_plot, zhao_pairwise_plot
+    return zhao_data_250, zhao_delta_plot, zhao_pairwise_plot
 
 
 @app.cell
@@ -1210,6 +1278,374 @@ def _(fig_to_pdf_bytes, mo, plt, zhao_delta_plot):
         plt.gcf(),
         mo.download(data=fig_to_pdf_bytes(_fig),
                     filename="zhao_fig5_delta_tt_ts_vs_legacy_greedy.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    # Section 2b — Diversity vs Recovery at top-250 (paper-wide window)
+
+    Same analysis as Section 2, but at the **top-250** recovery window — the window
+    used throughout the paper (§3.3 chained decomposition, the §3.6 mechanism
+    figures, and the per-library SI). The top-100 window in Section 2 is retained
+    only as the direct Zhao et al. 2025 Fig 5 comparison.
+
+    Two families of top-250 plots follow:
+
+    - **Best-legacy-per-regime (the §3.4 main-text figures, @fig-div-vec /
+      @fig-div-slope / @fig-div-vec-rws / @fig-div-slope-rws).** The strongest
+      legacy method flips with arity, so each panel uses the harder-to-beat
+      baseline for that arity — Legacy Greedy on two-component libraries (Legacy
+      RWS decays at wide top-N), Legacy RWS on three-component libraries.
+    - **Uniform-baseline (the §S2 SI figures).** TACTICS vs a single legacy method
+      across both arities, for each legacy method.
+
+    All reproduced headless by `code/diversity_topn.py`, which writes the committed
+    `figures/diversity/*.{pdf,png}` at 200 dpi.
+    """)
+    return
+
+
+@app.cell
+def _(np, pl, plt, stats, zhao_data_250):
+    """Best-legacy-per-regime plot helpers (2-component vs Greedy, 3-component vs RWS)."""
+    _BEST = {  # n_components -> (method, color, label)
+        2: ("Legacy Standard-Greedy", "#76B7B2", "Legacy Greedy (Klarich 2024 TS)"),
+        3: ("Legacy Enhanced-RWS", "#B07AA1", "Legacy RWS (Zhao 2025)"),
+    }
+
+    def zhao_mixed_pairwise(challenger, challenger_color, challenger_label, title):
+        _fig, _axes = plt.subplots(1, 2, figsize=(18, 8), facecolor="white", sharey=False)
+        for _pi, _nc in enumerate([2, 3]):
+            _baseline, _bsc, _bsl = _BEST[_nc]
+            _ax = _axes[_pi]
+            _ax.set_facecolor("white")
+            _panel = zhao_data_250.filter(pl.col("n_components") == _nc)
+            _nl = _panel.filter(pl.col("method") == challenger).height
+            _ch = _panel.filter(pl.col("method") == challenger).sort("library_id")
+            _bs = _panel.filter(pl.col("method") == _baseline).sort("library_id")
+            for _row in _ch.join(_bs, on=["library_id"], suffix="_bs").iter_rows(named=True):
+                _ax.annotate("", xy=(_row["mean_diversity"], _row["mean_rec"] * 100),
+                             xytext=(_row["mean_diversity"], _row["mean_rec_bs"] * 100),
+                             arrowprops=dict(arrowstyle="-|>", color="#333333", alpha=0.65,
+                                             lw=1.4, shrinkA=5, shrinkB=5, mutation_scale=20),
+                             zorder=2.5)
+            for _m, _c, _s in ((challenger, challenger_color, challenger_label), (_baseline, _bsc, _bsl)):
+                _md = _panel.filter(pl.col("method") == _m).sort("library_id")
+                if len(_md) < 2:
+                    continue
+                _x = _md["mean_diversity"].to_numpy()
+                _y = _md["mean_rec"].to_numpy() * 100
+                _sl, _ic, _r, _p, _se = stats.linregress(_x, _y)
+                _xf = np.linspace(_x.min(), _x.max(), 50)
+                _ax.scatter(_x, _y, color=_c, marker="o", s=110, alpha=0.85, edgecolor="black",
+                            linewidth=0.7, zorder=3,
+                            label=f"{_s} (n={len(_x)}, slope={_sl:+.3f}, R²={_r**2:.2f})")
+                _ax.plot(_xf, _sl * _xf + _ic, color=_c, linewidth=2.5, alpha=0.7, zorder=2)
+            _ax.set_xlabel("Total unique reagents in top-250", fontsize=13, color="black")
+            _ax.set_ylabel("Mean Top-250 Recovery (%)", fontsize=13, color="black")
+            _ax.set_title(f"{_nc}-Component ROCS Libraries (n={_nl}) — vs {_bsl.split(' (')[0]}",
+                          fontsize=13, fontweight="bold", color="black")
+            _ax.tick_params(colors="black", labelsize=12)
+            _ax.grid(alpha=0.3, color="grey", zorder=1)
+            for _sp in _ax.spines.values():
+                _sp.set_color("black")
+            _ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, fontsize=11,
+                       facecolor="white", edgecolor="black", labelcolor="black", framealpha=0.95)
+        _fig.suptitle(title, fontsize=14, fontweight="bold", color="black", y=1.02)
+        _fig.tight_layout(rect=[0, 0.08, 1, 0.96])
+        return _fig
+
+    def zhao_mixed_delta(challenger, challenger_color, challenger_label, title):
+        _fig, _axes = plt.subplots(1, 2, figsize=(18, 8), facecolor="white", sharey=False)
+        for _pi, _nc in enumerate([2, 3]):
+            _baseline, _bsc, _bsl = _BEST[_nc]
+            _ax = _axes[_pi]
+            _ax.set_facecolor("white")
+            _panel = zhao_data_250.filter(pl.col("n_components") == _nc)
+            _ch = _panel.filter(pl.col("method") == challenger).sort("library_id")
+            _bs = _panel.filter(pl.col("method") == _baseline).sort("library_id")
+            _paired = _ch.join(_bs, on=["library_id"], suffix="_bs")
+            if _paired.height < 2:
+                continue
+            _x = _paired["mean_diversity"].to_numpy()
+            _y = (_paired["mean_rec"].to_numpy() - _paired["mean_rec_bs"].to_numpy()) * 100
+            _sl, _ic, _r, _p, _se = stats.linregress(_x, _y)
+            _xf = np.linspace(_x.min(), _x.max(), 50)
+            _ax.axhline(0, color="black", linewidth=1, linestyle="--", alpha=0.5, zorder=1)
+            _ax.scatter(_x, _y, color=challenger_color, marker="D", s=110, alpha=0.85,
+                        edgecolor="black", linewidth=0.7, zorder=3,
+                        label=f"Δ vs {_bsl.split(' (')[0]} (n={len(_x)}, slope={_sl:+.3f}, R²={_r**2:.2f})")
+            _ax.plot(_xf, _sl * _xf + _ic, color=challenger_color, linewidth=2.5, alpha=0.7, zorder=2)
+            _ax.set_xlabel("Total unique reagents in top-250", fontsize=13, color="black")
+            _ax.set_ylabel(f"Δ Recovery (%): {challenger_label} − best legacy", fontsize=13, color="black")
+            _ax.set_title(f"{_nc}-Component ROCS Libraries (n={len(_x)}) — vs {_bsl.split(' (')[0]}",
+                          fontsize=13, fontweight="bold", color="black")
+            _ax.tick_params(colors="black", labelsize=12)
+            _ax.grid(alpha=0.3, color="grey", zorder=1)
+            for _sp in _ax.spines.values():
+                _sp.set_color("black")
+            _ax.legend(loc="best", fontsize=11, facecolor="white", edgecolor="black",
+                       labelcolor="black", framealpha=0.95)
+        _fig.suptitle(title, fontsize=14, fontweight="bold", color="black", y=1.02)
+        _fig.tight_layout()
+        return _fig
+
+    return zhao_mixed_delta, zhao_mixed_pairwise
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_mixed_pairwise):
+    """§3.4 MAIN — TACTICS TT-TS vs best legacy per regime (@fig-div-vec)."""
+    _fig = zhao_mixed_pairwise(
+        challenger="TACTICS Enhanced-TT-TS (GMIC)",
+        challenger_color="#E45756",
+        challenger_label="TACTICS TT-TS (GMIC)",
+        title="Top-250 Recovery vs Library Diversity — TACTICS TT-TS vs best legacy per regime",
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="diversity_plot_TT-TS_best-legacy.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_mixed_delta):
+    """§3.4 MAIN — Δ TACTICS TT-TS − best legacy per regime (@fig-div-slope)."""
+    _fig = zhao_mixed_delta(
+        challenger="TACTICS Enhanced-TT-TS (GMIC)",
+        challenger_color="#E45756",
+        challenger_label="TACTICS TT-TS (GMIC)",
+        title="Δ Top-250 Recovery vs Library Diversity — TACTICS TT-TS − best legacy per regime",
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="delta_diversity_plot_TT-TS_best-legacy.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_mixed_pairwise):
+    """§3.4 MAIN — TACTICS RWS vs best legacy per regime (@fig-div-vec-rws)."""
+    _fig = zhao_mixed_pairwise(
+        challenger="TACTICS Enhanced-RWS (GMIC)",
+        challenger_color="#4C78A8",
+        challenger_label="TACTICS RWS (GMIC)",
+        title="Top-250 Recovery vs Library Diversity — TACTICS RWS vs best legacy per regime",
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="diversity_plot_T-RWS_best-legacy.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_mixed_delta):
+    """§3.4 MAIN — Δ TACTICS RWS − best legacy per regime (@fig-div-slope-rws)."""
+    _fig = zhao_mixed_delta(
+        challenger="TACTICS Enhanced-RWS (GMIC)",
+        challenger_color="#4C78A8",
+        challenger_label="TACTICS RWS (GMIC)",
+        title="Δ Top-250 Recovery vs Library Diversity — TACTICS RWS − best legacy per regime",
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="delta_diversity_plot_T-RWS_best-legacy.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Uniform-baseline top-250 diversity plots (SI §S2)
+
+    TACTICS vs a single legacy method across both arities, for each legacy method.
+    """)
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_pairwise_plot):
+    """top-250 — TACTICS RWS vs Legacy RWS (Zhao 2025)."""
+    _fig = zhao_pairwise_plot(
+        challenger="TACTICS Enhanced-RWS (GMIC)",
+        baseline="Legacy Enhanced-RWS",
+        challenger_color="#4C78A8",
+        baseline_color="#B07AA1",
+        challenger_label="TACTICS RWS (GMIC)",
+        baseline_label="Legacy RWS (Zhao 2025)",
+        title="Top-250 Recovery vs Library Diversity — TACTICS RWS vs Legacy RWS (Zhao 2025)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_tactics_rws_vs_legacy_rws_top250.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_pairwise_plot):
+    """top-250 — TACTICS RWS vs Legacy Greedy (Klarich 2024 TS)."""
+    _fig = zhao_pairwise_plot(
+        challenger="TACTICS Enhanced-RWS (GMIC)",
+        baseline="Legacy Standard-Greedy",
+        challenger_color="#4C78A8",
+        baseline_color="#76B7B2",
+        challenger_label="TACTICS RWS (GMIC)",
+        baseline_label="Legacy Greedy (Klarich 2024 TS)",
+        title="Top-250 Recovery vs Library Diversity — TACTICS RWS vs Legacy Greedy (Klarich TS)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_tactics_rws_vs_legacy_greedy_top250.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_pairwise_plot):
+    """top-250 — TT-TS vs Legacy RWS (Zhao 2025)."""
+    _fig = zhao_pairwise_plot(
+        challenger="TACTICS Enhanced-TT-TS (GMIC)",
+        baseline="Legacy Enhanced-RWS",
+        challenger_color="#E45756",
+        baseline_color="#B07AA1",
+        challenger_label="TACTICS TT-TS (GMIC)",
+        baseline_label="Legacy RWS (Zhao 2025)",
+        title="Top-250 Recovery vs Library Diversity — TACTICS TT-TS vs Legacy RWS (Zhao 2025)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_tt_ts_vs_legacy_rws_top250.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_pairwise_plot):
+    """top-250 — TT-TS vs Legacy Greedy (Klarich 2024 TS)."""
+    _fig = zhao_pairwise_plot(
+        challenger="TACTICS Enhanced-TT-TS (GMIC)",
+        baseline="Legacy Standard-Greedy",
+        challenger_color="#E45756",
+        baseline_color="#76B7B2",
+        challenger_label="TACTICS TT-TS (GMIC)",
+        baseline_label="Legacy Greedy (Klarich 2024 TS)",
+        title="Top-250 Recovery vs Library Diversity — TACTICS TT-TS vs Legacy Greedy (Klarich TS)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_tt_ts_vs_legacy_greedy_top250.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_delta_plot):
+    """top-250 Δ — TACTICS RWS minus Legacy RWS (Zhao 2025) vs diversity."""
+    _fig = zhao_delta_plot(
+        challenger="TACTICS Enhanced-RWS (GMIC)",
+        baseline="Legacy Enhanced-RWS",
+        challenger_color="#4C78A8",
+        challenger_label="TACTICS RWS (GMIC)",
+        baseline_label="Legacy RWS (Zhao 2025)",
+        title="Δ Top-250 Recovery vs Library Diversity — TACTICS RWS − Legacy RWS (Zhao 2025)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_delta_tactics_rws_vs_legacy_rws_top250.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_delta_plot):
+    """top-250 Δ — TACTICS RWS minus Legacy Greedy (Klarich TS) vs diversity."""
+    _fig = zhao_delta_plot(
+        challenger="TACTICS Enhanced-RWS (GMIC)",
+        baseline="Legacy Standard-Greedy",
+        challenger_color="#4C78A8",
+        challenger_label="TACTICS RWS (GMIC)",
+        baseline_label="Legacy Greedy (Klarich 2024 TS)",
+        title="Δ Top-250 Recovery vs Library Diversity — TACTICS RWS − Legacy Greedy (Klarich TS)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_delta_tactics_rws_vs_legacy_greedy_top250.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_delta_plot):
+    """top-250 Δ — TT-TS minus Legacy RWS (Zhao 2025) vs diversity."""
+    _fig = zhao_delta_plot(
+        challenger="TACTICS Enhanced-TT-TS (GMIC)",
+        baseline="Legacy Enhanced-RWS",
+        challenger_color="#E45756",
+        challenger_label="TACTICS TT-TS (GMIC)",
+        baseline_label="Legacy RWS (Zhao 2025)",
+        title="Δ Top-250 Recovery vs Library Diversity — TACTICS TT-TS − Legacy RWS (Zhao 2025)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_delta_tt_ts_vs_legacy_rws_top250.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_data_250, zhao_delta_plot):
+    """top-250 Δ — TT-TS minus Legacy Greedy (Klarich TS) vs diversity."""
+    _fig = zhao_delta_plot(
+        challenger="TACTICS Enhanced-TT-TS (GMIC)",
+        baseline="Legacy Standard-Greedy",
+        challenger_color="#E45756",
+        challenger_label="TACTICS TT-TS (GMIC)",
+        baseline_label="Legacy Greedy (Klarich 2024 TS)",
+        title="Δ Top-250 Recovery vs Library Diversity — TACTICS TT-TS − Legacy Greedy (Klarich TS)",
+        data=zhao_data_250, topn=250,
+    )
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="zhao_fig5_delta_tt_ts_vs_legacy_greedy_top250.pdf",
                     mimetype="application/pdf", label="Download as PDF"),
     ])
     return
@@ -2004,6 +2440,26 @@ def _(fig_to_pdf_bytes, mo, pl, plt, sens_delta_agg, sens_per_method):
         "TT-TS": "D", "T-RWS": "o", "L-RWS": "^", "L-Grdy": "s",
     }
 
+    # Horizontal dodge so the per-method error bars in the line plots are
+    # offset along x instead of stacking at the same budget tick.
+    _n_methods = len(_METHOD_ORDER)
+    _dodge_span = 0.28
+    _DODGE = {
+        _m: (_i - (_n_methods - 1) / 2) * (_dodge_span / (_n_methods - 1))
+        for _i, _m in enumerate(_METHOD_ORDER)
+    }
+
+    # Common y-limits for the two Δ bar plots (2-comp | 3-comp) so the bars are
+    # read on the same scale. Span covers Δ ± 95% CI across both cells, with
+    # the 0 baseline included and headroom left for the value annotations.
+    _rocs_delta = sens_delta_agg.filter(pl.col("kind") == "ROCS")
+    _d_mean = _rocs_delta["mean_delta"].to_numpy()
+    _d_se = _rocs_delta["se_delta"].fill_null(0.0).to_numpy()
+    _d_hi = float((_d_mean + 1.96 * _d_se).max())
+    _d_lo = float(min((_d_mean - 1.96 * _d_se).min(), 0.0))
+    _d_span = _d_hi - _d_lo
+    _bar_ylim = (_d_lo - 0.10 * _d_span, _d_hi + 0.20 * _d_span)
+
     _fig, _axes = plt.subplots(2, 2, figsize=(14, 9), facecolor="white", sharex=True)
 
     for _col_idx, _nc in enumerate([2, 3]):
@@ -2019,7 +2475,7 @@ def _(fig_to_pdf_bytes, mo, pl, plt, sens_delta_agg, sens_per_method):
         for _m in _METHOD_ORDER:
             _md = _sub_method.filter(pl.col("m") == _m).sort("budget_pct")
             if _md.height == 0: continue
-            _x = _md["budget_pct"].to_numpy()
+            _x = _md["budget_pct"].to_numpy() + _DODGE[_m]
             _y = _md["mean_rec"].to_numpy() * 100
             _se = _md["se_rec"].to_numpy() * 100
             _ax_line.errorbar(
@@ -2046,8 +2502,9 @@ def _(fig_to_pdf_bytes, mo, pl, plt, sens_delta_agg, sens_per_method):
                      error_kw={"linewidth": 1.2, "color": "black"}, zorder=3)
         _ax_bar.axhline(0, color="black", linewidth=0.8, zorder=2)
         _ax_bar.set_xlabel("Library Fraction (%)", fontsize=12, color="black")
-        _ax_bar.set_ylabel("Δ Best-TACTICS − Best-Legacy (pp)", fontsize=12, color="black")
+        _ax_bar.set_ylabel("Δ Best-TACTICS − Best-Legacy (%)", fontsize=12, color="black")
         _ax_bar.set_xticks([1, 2, 3, 4, 5])
+        _ax_bar.set_ylim(_bar_ylim)
         _ax_bar.grid(axis="y", alpha=0.3, color="grey", zorder=1)
         _ax_bar.tick_params(colors="black", labelsize=11)
         for _sp in _ax_bar.spines.values(): _sp.set_color("black")

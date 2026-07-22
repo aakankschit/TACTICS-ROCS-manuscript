@@ -1,0 +1,39 @@
+% ==================================================================
+% Detailed single-column title block for the TACTICS preprint.
+% Overrides Quarto's default before-body (which flattens authors to a
+% bare name list). Renders, data-driven from the YAML front matter:
+%   - title (accent, sans)
+%   - authors, each with superscript affiliation number(s) and a "*"
+%     if corresponding
+%   - the numbered affiliation list
+%   - correspondence email(s)
+%   - date, a rule, then the abstract.
+% ==================================================================
+\begin{center}
+{\sffamily\bfseries\color{accent}\LARGE $title$\par}
+\vskip 0.85em
+$if(by-author)$
+{\large%
+$for(by-author)$$by-author.name.literal$\textsuperscript{$for(by-author.affiliations)$$by-author.affiliations.number$$sep$,$endfor$$if(by-author.attributes.corresponding)$,\,*$endif$}$sep$,\enspace $endfor$\par}
+$endif$
+\vskip 0.5em
+$if(by-affiliation)$
+{\small\itshape%
+$for(by-affiliation)$\textsuperscript{$by-affiliation.number$}$by-affiliation.name$$sep$;\enspace $endfor$\par}
+$endif$
+\vskip 0.35em
+{\small\textsuperscript{*}\,Correspondence:\ %
+$for(by-author)$$if(by-author.attributes.corresponding)$\href{mailto:$by-author.email$}{$by-author.email$}\quad $endif$$endfor$\par}
+\vskip 0.25em
+{\small\color{black!55}$date$\par}
+\end{center}
+\vskip 0.5em
+{\color{rulegray}\hrule height 0.8pt}
+\vskip 0.85em
+$if(abstract)$
+\noindent{\sffamily\bfseries\color{accent}Abstract}\par\vskip 0.25em
+\noindent{\small $abstract$\par}
+\vskip 0.6em
+{\color{rulegray}\hrule height 0.4pt}
+\vskip 0.9em
+$endif$

@@ -1,0 +1,86 @@
+% ==================================================================
+% ChemRxiv-style single-column preprint look for the TACTICS manuscript.
+% Times body + math (renders the equations cleanly), a Helvetica-like
+% sans for accent-coloured headings, a ruled accent title block, and
+% slightly looser line spacing. The target journal (RSC Digital
+% Discovery) requires no template at initial submission, so this is a
+% polished single-column preprint — not a rigid journal template.
+%
+% Rendered with LuaLaTeX (see _quarto.yml: pdf-engine: lualatex).
+% ==================================================================
+
+% --- Fonts: Times body+math; Helvetica-like sans for headings ------
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+
+% --- Render literal Unicode used in the prose ----------------------
+% mathptmx has no Unicode text glyphs for Greek / math symbols, so a
+% bare μ / σ / β / √ / ⁹ in TEXT mode (not inside $...$) is silently
+% dropped under LuaLaTeX. Map each to its proper LaTeX form so the PDF
+% prose matches the HTML. (Display equations use $...$ and are fine.)
+\usepackage{newunicodechar}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{−}{\ensuremath{-}}          % U+2212 minus
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+
+% --- typographic polish + slightly looser leading -----------------
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.08}
+
+% --- accent palette -----------------------------------------------
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1F4E79}      % deep blue
+\definecolor{accentsoft}{HTML}{2E6DA4}
+\definecolor{rulegray}{HTML}{C2C8CF}
+
+% --- section headings: sans, bold, accent; thin rule under sections
+% (number-sections is off — the manual "1.1"/"2.1" numbers live in the
+%  heading text — so titlesec typesets only the title body.)
+\usepackage{titlesec}
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{accent}}{}{0em}{}%
+  [{\vskip 2pt {\color{rulegray}\titlerule[0.7pt]}}]
+\titleformat{\subsection}
+  {\sffamily\normalsize\bfseries\color{accent}}{}{0em}{}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\itshape\color{accentsoft}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{0.45\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.1\baselineskip}{0.3\baselineskip}
+
+% (The title block — title, authors with superscript affiliation
+%  markers + corresponding *, affiliation list, correspondence emails,
+%  and the abstract — is rendered by the data-driven before-body
+%  partial tex/before-body.tex, wired in via template-partials.)
+
+% --- tables: booktabs (journal style), slightly airier rows ---------
+\renewcommand{\arraystretch}{1.15}
+
+% --- captions: "Figure 1." bold accent label, small, period -------
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=accent},labelsep=period}
+
+% --- running header: sans short title (left) + page (right) -------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{black!60}Adaptive Thompson Sampling for Combinatorial Screening}
+\fancyhead[R]{\footnotesize\sffamily\color{black!60}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}

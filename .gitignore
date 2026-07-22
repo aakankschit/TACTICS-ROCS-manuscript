@@ -10,6 +10,9 @@ _outline_files/   # byproduct dir; _outline.html is self-contained (embed-resour
 !manuscript.tex
 !SI.tex
 !_extensions/**/*.tex
+# ...and the single-column preprint format sources (referenced by _quarto.yml;
+# without these the pdf build fails on a fresh clone).
+!tex/*.tex
 *.log
 *.aux
 *.bbl
@@ -58,3 +61,11 @@ scratch/
 
 /.quarto/
 **/*.quarto_ipynb
+
+# latexdiff revision build dir
+_diff/
+
+# Marimo notebook cache + stray local artifacts (not part of the paper)
+code/__marimo__/
+__marimo__/
+_afftest.pdf

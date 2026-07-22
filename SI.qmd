@@ -1,18 +1,34 @@
 ---
-title: "Supporting Information --- Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Combinatorial Screening"
+title: "Supporting Information --- Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries"
 author:
   - name: Aakankschit Nandkeolyar
-    affiliation: University of California, Irvine
+    email: anandkeo@uci.edu
+    affiliations: [{ref: uci-pharm}]
   - name: Remco L. van den Broek
-    affiliation: Leiden University
+    affiliations: [{ref: leiden}]
   - name: Donald J. M. van Pinxteren
-    affiliation: Groningen University
+    affiliations: [{ref: rug}]
   - name: Gerard J. P. van Westen
-    affiliation: Leiden University
+    affiliations: [{ref: leiden}]
   - name: Willem Jespers
-    affiliation: Groningen University
+    email: w.jespers@rug.nl
+    affiliations: [{ref: rug}]
+    attributes:
+      corresponding: true
   - name: David L. Mobley
-    affiliation: University of California, Irvine
+    email: dmobley@uci.edu
+    affiliations: [{ref: uci-pharm}, {ref: uci-chem}]
+    attributes:
+      corresponding: true
+affiliations:
+  - id: uci-pharm
+    name: "Department of Pharmaceutical Sciences, University of California, Irvine"
+  - id: leiden
+    name: "Division of Medicinal Chemistry, Leiden Academic Centre for Drug Research, Leiden University"
+  - id: rug
+    name: "Department of Medicinal Chemistry, Photopharmacology and Imaging, Groningen Research Institute of Pharmacy, Groningen University"
+  - id: uci-chem
+    name: "Department of Chemistry, University of California, Irvine"
 date: today
 bibliography: references.bib
 crossref:
@@ -30,7 +46,7 @@ Figure and table numbers here carry an "S" prefix (Figure S1, Table S1) and are 
 The main text reports that the TACTICS advantage widens with top-N (§3.2).
 @fig-perlib shows the aggregate difference in recovery between TACTICS TT-TS and each legacy method across the full top-N range, resolving the same trend the main text summarizes at single windows.
 
-![Aggregate Δ recovery (TACTICS TT-TS minus Legacy Greedy, and minus Legacy RWS) against top-N threshold, two-component | three-component (20 ROCS libraries, mean ± SE across libraries; stars mark a one-sample t-test, \*\*\* *p* < 0.001, \*\* *p* < 0.01): the TACTICS advantage holds across the whole top-N range and grows with it against Legacy RWS.](figures/rocs_barplots_stats_recovery.png){#fig-perlib}
+![Aggregate Δ recovery (TACTICS TT-TS minus Legacy Greedy, and minus Legacy RWS) against the top-N threshold, for **(a)** two-component and **(b)** three-component libraries (20 ROCS libraries, mean ± SE across libraries; stars mark a one-sample t-test, \*\*\* *p* < 0.001, \*\* *p* < 0.01): the TACTICS advantage holds across the whole top-N range and grows with it against Legacy RWS.](figures/rocs_barplots_stats_recovery.png){#fig-perlib}
 
 # S2. Top-100 recovery (the Zhao/Klarich-comparable window)
 
@@ -41,7 +57,7 @@ The conclusions are unchanged --- recovery is only slightly higher in absolute t
 At the 2% budget, mean top-100 recovery across the 20 ROCS libraries is 86.5 ± 3.3% for TACTICS TT-TS, 85.9 ± 3.5% for TACTICS RWS, 82.9 ± 4.6% for Legacy Enhanced-RWS, and 81.2 ± 4.6% for Legacy Standard-Greedy (standard deviation across the 20 libraries).
 At the 1% budget the corresponding means are 81.0%, 80.1%, 75.5%, and 74.1%.
 
-At top-100, best-TACTICS beats best-Legacy on 19 of 20 libraries (orru tied at −0.1%, not significant), with the per-library Δ ranging from +0.2% (dobener) to +7.4% (rxn108b) --- against 20 of 20 at top-250.
+At top-100, best-TACTICS beats best-Legacy on 19 of 20 libraries (Orru tied at −0.1%, not significant), with the per-library Δ ranging from +0.2% (Doebner) to +7.4% (rxn108b) --- against 20 of 20 at top-250.
 By within-library Tukey HSD at top-100, TT-TS beats Legacy Greedy on 20 of 20 libraries and Legacy RWS on 14 of 20.
 
 The budget-tightening trend also holds at top-100: the TACTICS-versus-Legacy-RWS lead is +5.5% at 1% against +3.5% at 2% (@fig-si-budget-top100), a smaller gap than the top-250 sweep but the same monotonic trend.
@@ -80,7 +96,72 @@ The Δ column is the best-TACTICS method minus the best-Legacy method for each l
 | **mean (3-comp)** | --- | 80.2 | 82.7 | 84.7 | 85.5 | --- | --- |
 | **mean (all 20)** | --- | 78.9 | 79.1 | 83.4 | 84.1 | --- | --- |
 
-: Per-library mean recovery (%) at the canonical 2% budget (top-250 window; mean over 109 queries × 20 replicates). **Δ top-250** is the best-TACTICS method minus the best-Legacy method for that library; stars mark within-library Tukey HSD on that pair (\*\*\* *p* < 0.001, \*\* *p* < 0.01, \* *p* < 0.05, ns = not significant). **Δ top-100** is the same best-TACTICS minus best-Legacy difference at the top-100 window. Best-TACTICS beats best-Legacy on all 20 libraries at top-250 (18 of 20 significant; dobener and orru not significant) and on 19 of 20 at top-100 (orru −0.1%). {#tbl-perlib-recovery}
+: Per-library mean recovery (%) at the canonical 2% budget (top-250 window; mean over 109 queries × 20 replicates). **Δ top-250** is the best-TACTICS method minus the best-Legacy method for that library; stars mark within-library Tukey HSD on that pair (\*\*\* *p* < 0.001, \*\* *p* < 0.01, \* *p* < 0.05, ns = not significant). **Δ top-100** is the same best-TACTICS minus best-Legacy difference at the top-100 window. Best-TACTICS beats best-Legacy on all 20 libraries at top-250 (18 of 20 significant; Doebner and Orru not significant) and on 19 of 20 at top-100 (Orru −0.1%). Library names are the score-file identifiers used in the figures; `dobener` and `poparov` denote the Doebner and Povarov reactions. {#tbl-perlib-recovery}
+
+# S4. The ROCS benchmark libraries
+
+@tbl-libraries lists the reaction and reagent composition of every benchmark library.
+The panel comprises 10 two-component and 10 three-component ROCS similarity libraries, each enumerated with RDKit [@rdkit] to exactly 1,000,000 products ($1000^2$ and $100^3$); the identifiers are the score-file keys used in the figures throughout the main text and this document.
+
+| Library | Reaction (reactants) | Comp. | Reagents per comp. | Products |
+|:--|:--|:-:|:-:|--:|
+| `rxn101` | Amide coupling (amine + carboxylic acid) | 2 | 1000 | 1,000,000 |
+| `rxn102a` | Buchwald--Hartwig amination (aryl bromide + amine) | 2 | 1000 | 1,000,000 |
+| `rxn108b` | Sonogashira coupling (aryl/vinyl bromide + terminal alkyne) | 2 | 1000 | 1,000,000 |
+| `rxn111b` | Heck coupling (aryl/vinyl bromide + activated alkene) | 2 | 1000 | 1,000,000 |
+| `rxn114b` | Thiourea formation (two amines) | 2 | 1000 | 1,000,000 |
+| `rxn203` | Urea formation (two amines) | 2 | 1000 | 1,000,000 |
+| `rxn205` | Mitsunobu etherification (alcohol + phenol) | 2 | 1000 | 1,000,000 |
+| `rxn206` | Mitsunobu alkylation (alcohol + sulfonamide) | 2 | 1000 | 1,000,000 |
+| `rxn207` | Reductive amination (aldehyde or ketone + amine) | 2 | 1000 | 1,000,000 |
+| `rxn208` | Nucleophilic aromatic substitution (activated aryl halide + amine) | 2 | 1000 | 1,000,000 |
+| `amide-suzuki` | Amide coupling + Suzuki--Miyaura (aryl bromide + carboxylic acid + boronic acid) | 3 | 100 | 1,000,000 |
+| `betti` | Betti reaction (naphthol + aldehyde + amine) | 3 | 100 | 1,000,000 |
+| `dobener` | Doebner reaction (aniline + aldehyde + pyruvate ester) | 3 | 100 | 1,000,000 |
+| `groebke-blackburn-bienayme` | Groebke--Blackburn--Bienaymé reaction (2-aminoazine + aldehyde + isocyanide) | 3 | 100 | 1,000,000 |
+| `mannich` | Mannich reaction (amine + aldehyde + enolisable ketone) | 3 | 100 | 1,000,000 |
+| `niementowski` | Niementowski quinazolinone synthesis (anthranilic acid + amine + carboxylic acid) | 3 | 100 | 1,000,000 |
+| `orru` | Orru imidazoline synthesis (aldehyde + isocyanoacetate + amine) | 3 | 100 | 1,000,000 |
+| `passerini` | Passerini reaction (carboxylic acid + aldehyde or ketone + isocyanide) | 3 | 100 | 1,000,000 |
+| `petasis` | Petasis borono-Mannich reaction (amine + carbonyl + boronic acid) | 3 | 100 | 1,000,000 |
+| `poparov` | Povarov reaction (aniline + aldehyde + alkene) | 3 | 100 | 1,000,000 |
+
+: The 20-library ROCS benchmark panel. Each library is enumerated with RDKit [@rdkit] from the reaction SMARTS over its reagent sets, giving exactly 1,000,000 products per library of both types. Library identifiers are the score-file keys used in the figures and throughout this document; note that `dobener` and `poparov` are the identifiers for the Doebner and Povarov reactions. Reactants are the reagent classes consumed by each reaction. {#tbl-libraries tbl-colwidths="[16,46,8,15,15]"}
+
+# S5. Reagent-level mechanism: supporting figures
+
+The main text (§3.5) shows that TACTICS recovers more top compounds by targeting the enriched reagents and building them with strong partners.
+This section collects the supporting figures: the enrichment structure of the two library types, the two-component budget allocation, the per-product recovery rate by enrichment tier for both library types, the recovery gain by pair asymmetry, and the tier-by-tier recovery gain on three-component libraries.
+
+@fig-mech-arity reports how strongly a reagent's mean score reflects its enrichment.
+For each enrichment tier --- a reagent's number of products in the query top-250 --- reagents are ranked within their component by mean ROCS score and the rank is converted to a percentile; the tier's value is the enrichment-weighted average percentile, taken across all 109 queries and the ten libraries of each library type.
+On two-component libraries the enriched reagents rank high at every tier, so the mean score identifies them; on three-component libraries they rank lower, so the mean score is a weaker guide, while the top-250 value concentrates on the most-enriched reagents.
+
+![**Reagent enrichment and mean score by library type.** For each enrichment tier, (a) the mean-score percentile of the reagents carrying that tier's top compounds, and (b) the percentage of the query top-250 those reagents carry, averaged over 109 queries and ten libraries per type (mean ± SD across libraries). On two-component libraries the enriched reagents rank near the top of the mean-score ranking at every tier; on three-component libraries the curve in (a) sits about 15 percentile points lower, so the mean is a weaker guide, while the value in (b) concentrates on the most-enriched reagents (57% on the 16-or-more tier).](figures/mechanism/mech3_arity_structure.png){#fig-mech-arity}
+
+@fig-mech-budget-2comp and @fig-si-recovery-rate together show why budget allocation cannot explain the two-component advantage over Legacy Greedy.
+On two-component libraries the two methods spend their evaluation budget on the enrichment tiers almost identically (@fig-mech-budget-2comp), yet TACTICS recovers more of each tier's products (@fig-si-recovery-rate, panel a); the source of that extra recovery is the pairing shown in the main text and in @fig-mech-pairing.
+The three-component panel (@fig-si-recovery-rate, panel b) shows the same per-tier recovery rates for comparison: Legacy Greedy trails at the most-enriched tier, where its mean-based selection mis-targets the value-carrying reagents, while Legacy RWS stays competitive there.
+
+![**Evaluation budget by enrichment tier, two-component libraries.** Bars show the difference in the share of search-phase budget spent on each tier, TACTICS (TT-TS) − each legacy method (%), averaged over ten libraries (mean ± SD); tier 0 is reagents carrying no top-250 product. Against Legacy RWS, TACTICS gives the enriched (16-or-more) reagents about 4 to 5% more of its budget; against Legacy Greedy, whose mean score already funds those reagents, the difference is close to zero at every tier.](figures/mechanism/mech_budget_delta_2comp.png){#fig-mech-budget-2comp}
+
+![**Per-product recovery rate by enrichment tier, all four methods.** The fraction of each enrichment tier's top-250 products that each method recovers, averaged over the ten libraries of each type (mean ± SD): **(a)** two-component libraries, **(b)** three-component libraries. On two-component libraries (a), Legacy Greedy and TACTICS allocate their budget across tiers almost identically (@fig-mech-budget-2comp) yet TACTICS recovers more products at every tier and most in the mid-enrichment tiers --- the recovery difference that budget allocation cannot explain. On three-component libraries (b), Legacy Greedy trails at the most-enriched 16-or-more tier, where it mis-targets the value-carrying reagents, while Legacy RWS stays competitive there and TACTICS recovers the most. Rates are computed over search-phase evaluations.](figures/mechanism/recovery_decomposition_rate_2panel.png){#fig-si-recovery-rate}
+
+![**Recovery by pair asymmetry, two-component libraries.** Each top-250 compound is grouped by the mean-score percentile of the weaker of its two reagents; bars show the difference between each TACTICS method's recovery rate and a legacy method's, averaged over ten libraries (mean ± SD). The gain of TACTICS over Legacy Greedy runs from 17.6% on the most asymmetric high-mean × low-mean pairs down to about zero on the strong--strong pairs Greedy already builds, while the gain over Legacy RWS stays positive throughout. This is the recovery counterpart of the main-text pairing-budget figure.](figures/mechanism/pairing_by_asymmetry.png){#fig-mech-pairing}
+
+@fig-recovery-gain-three resolves where the three-component recovery gain comes from.
+The per-tier recovery-rate gain is roughly uniform and falls at the most-enriched tier because that tier is already near-saturated; but once each tier's gain is weighted by its share of the top-250, the most-enriched reagents supply most of the advantage.
+
+![**Where TACTICS's three-component recovery gain over Legacy RWS comes from.** For each enrichment tier (three-component libraries, mean ± SD across ten libraries): (a) the difference between each TACTICS method's per-product recovery rate and Legacy RWS's; (b) each tier's contribution to the 2.8% compound-recovery advantage of TACTICS TT-TS, the tier's rate gain weighted by its share of the top-250 (the bars sum to the total). The per-tier rate gain in (a) is roughly uniform and falls to 1.9% at the near-saturated 16-or-more tier, which makes the low tiers look most helped; but value-weighted in (b), the 16-or-more tier contributes 1.4%, just over half the advantage, because it carries 57% of the top-250.](figures/mechanism/recovery_decomposition_gain_three.png){#fig-recovery-gain-three}
+
+# S6. Per-library recovery curves
+
+For readers who want the individual-library data behind the aggregate curves of §3.2 and the per-library recovery of @tbl-perlib-recovery, @fig-perlib-2comp and @fig-perlib-3comp give each library's mean recovery against the top-N threshold for all four methods.
+Recovery is the mean over the library's 109 queries and 20 replicates; the top-250 endpoints reproduce the values in @tbl-perlib-recovery.
+
+![**Per-library recovery against the top-N threshold, two-component libraries.** For each of the ten two-component libraries, the mean recovery (%) over its 109 queries and 20 replicates against the top-N threshold, for all four methods. Both TACTICS methods (red, blue) sit above both legacy methods on every library, and Legacy RWS (purple) decays fastest as the window widens.](figures/perlib_recovery_2comp.png){#fig-perlib-2comp}
+
+![**Per-library recovery against the top-N threshold, three-component libraries.** For each of the ten three-component libraries, the mean recovery (%) over its 109 queries and 20 replicates against the top-N threshold, for all four methods. Legacy Greedy (teal) is typically the weakest, mis-targeting the enriched reagents (§4.3), while Legacy RWS (purple) stays competitive; both TACTICS methods lead.](figures/perlib_recovery_3comp.png){#fig-perlib-3comp}
 
 # References
 

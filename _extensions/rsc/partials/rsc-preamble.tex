@@ -6,6 +6,33 @@
 
 \usepackage{mathptmx}                 % Times text + math (the RSC face)
 
+% ------------------------------------------------------------------
+% Render literal Unicode used in prose. mathptmx has no Unicode text
+% glyphs for Greek/math symbols, so under LuaLaTeX a bare μ/σ/β/√/⁹ in
+% text mode is silently DROPPED. Map each to its proper LaTeX form so
+% the prose matches the HTML. (Equations use $...$ and are unaffected.)
+% ------------------------------------------------------------------
+\usepackage{newunicodechar}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{−}{\ensuremath{-}}      % U+2212 minus
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+
 \usepackage{titlesec}
 \titleformat*{\section}{\large\bfseries}
 \titleformat*{\subsection}{\normalsize\bfseries}

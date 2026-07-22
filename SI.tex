@@ -5,10 +5,9 @@
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 %
 \documentclass[
-  9pt,
-  twoside,
-  twocolumn]{extarticle}
+  11pt]{article}
 \usepackage{xcolor}
+\usepackage[margin=1.15in]{geometry}
 \usepackage{amsmath,amssymb}
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
@@ -140,37 +139,92 @@
  
 
 
-% ------------------------------------------------------------------
-% RSC (Digital Discovery) two-column article look.
-% Reproduces the layout of RSC's official article template; for the
-% authoritative submission use RSC's Overleaf template (see README).
-% ------------------------------------------------------------------
+% ==================================================================
+% ChemRxiv-style single-column preprint look for the TACTICS manuscript.
+% Times body + math (renders the equations cleanly), a Helvetica-like
+% sans for accent-coloured headings, a ruled accent title block, and
+% slightly looser line spacing. The target journal (RSC Digital
+% Discovery) requires no template at initial submission, so this is a
+% polished single-column preprint — not a rigid journal template.
+%
+% Rendered with LuaLaTeX (see _quarto.yml: pdf-engine: lualatex).
+% ==================================================================
 
-\usepackage{mathptmx}                 % Times text + math (the RSC face)
+% --- Fonts: Times body+math; Helvetica-like sans for headings ------
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
 
+% --- Render literal Unicode used in the prose ----------------------
+% mathptmx has no Unicode text glyphs for Greek / math symbols, so a
+% bare μ / σ / β / √ / ⁹ in TEXT mode (not inside $...$) is silently
+% dropped under LuaLaTeX. Map each to its proper LaTeX form so the PDF
+% prose matches the HTML. (Display equations use $...$ and are fine.)
+\usepackage{newunicodechar}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{−}{\ensuremath{-}}          % U+2212 minus
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+
+% --- typographic polish + slightly looser leading -----------------
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.08}
+
+% --- accent palette -----------------------------------------------
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1F4E79}      % deep blue
+\definecolor{accentsoft}{HTML}{2E6DA4}
+\definecolor{rulegray}{HTML}{C2C8CF}
+
+% --- section headings: sans, bold, accent; thin rule under sections
+% (number-sections is off — the manual "1.1"/"2.1" numbers live in the
+%  heading text — so titlesec typesets only the title body.)
 \usepackage{titlesec}
-\titleformat*{\section}{\large\bfseries}
-\titleformat*{\subsection}{\normalsize\bfseries}
-\titleformat*{\subsubsection}{\normalsize\itshape}
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{accent}}{}{0em}{}%
+  [{\vskip 2pt {\color{rulegray}\titlerule[0.7pt]}}]
+\titleformat{\subsection}
+  {\sffamily\normalsize\bfseries\color{accent}}{}{0em}{}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\itshape\color{accentsoft}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{0.45\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.1\baselineskip}{0.3\baselineskip}
 
-\usepackage[format=plain,justification=raggedright,singlelinecheck=false,%
-            font=small,labelfont=bf,labelsep=space]{caption}
-\renewcommand{\figurename}{Fig.}
+% (The title block — title, authors with superscript affiliation
+%  markers + corresponding *, affiliation list, correspondence emails,
+%  and the abstract — is rendered by the data-driven before-body
+%  partial tex/before-body.tex, wired in via template-partials.)
 
-\setlength{\columnsep}{6mm}
-\setlength{\parindent}{1em}
+% --- tables: booktabs (journal style), slightly airier rows ---------
+\renewcommand{\arraystretch}{1.15}
 
-% allow full-width table*/figure* floats (from the Lua filter) at top or bottom
-\usepackage{stfloats}
+% --- captions: "Figure 1." bold accent label, small, period -------
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=accent},labelsep=period}
 
-% light RSC-style running head/foot (journal name + page); no logos
+% --- running header: sans short title (left) + page (right) -------
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[C]{\footnotesize\textsf{Digital Discovery}}
-\fancyfoot[C]{\footnotesize\textsf{\thepage}}
+\fancyhead[L]{\footnotesize\sffamily\color{black!60}Adaptive Thompson Sampling for Combinatorial Screening}
+\fancyhead[R]{\footnotesize\sffamily\color{black!60}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -216,7 +270,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Supporting Information --- Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Combinatorial Screening},
+  pdftitle={Supporting Information --- Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries},
   pdfauthor={Aakankschit Nandkeolyar; Remco L. van den Broek; Donald J. M. van Pinxteren; Gerard J. P. van Westen; Willem Jespers; David L. Mobley},
   colorlinks=true,
   linkcolor={blue},
@@ -227,38 +281,55 @@
 
 
 \title{Supporting Information --- Adaptive Thompson Sampling Recovers
-More Top Compounds with Fewer Evaluations in Ligand-Based Combinatorial
-Screening}
+More Top Compounds with Fewer Evaluations in Ligand-Based Screening of
+Ultralarge Libraries}
 \author{Aakankschit Nandkeolyar \and Remco L. van den Broek \and Donald
 J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
 Jespers \and David L. Mobley}
-\date{2026-07-13}
+\date{2026-07-21}
 \begin{document}
-% RSC full-width title block spanning both columns, then the body flows
-% two-column. Overrides Quarto's default before-body partial.
-\twocolumn[
-\begin{@twocolumnfalse}
-\vspace{0.2cm}
+% ==================================================================
+% Detailed single-column title block for the TACTICS preprint.
+% Overrides Quarto's default before-body (which flattens authors to a
+% bare name list). Renders, data-driven from the YAML front matter:
+%   - title (accent, sans)
+%   - authors, each with superscript affiliation number(s) and a "*"
+%     if corresponding
+%   - the numbered affiliation list
+%   - correspondence email(s)
+%   - date, a rule, then the abstract.
+% ==================================================================
+\begin{center}
+{\sffamily\bfseries\color{accent}\LARGE Supporting Information ---
+Adaptive Thompson Sampling Recovers More Top Compounds with Fewer
+Evaluations in Ligand-Based Screening of Ultralarge Libraries\par}
+\vskip 0.85em
+{\large%
+Aakankschit Nandkeolyar\textsuperscript{1},\enspace Remco L. van den
+Broek\textsuperscript{2},\enspace Donald J. M. van
+Pinxteren\textsuperscript{3},\enspace Gerard J. P. van
+Westen\textsuperscript{2},\enspace Willem
+Jespers\textsuperscript{3,\,*},\enspace David L.
+Mobley\textsuperscript{1,4,\,*}\par}
+\vskip 0.5em
+{\small\itshape%
+\textsuperscript{1}Department of Pharmaceutical Sciences, University of
+California, Irvine;\enspace \textsuperscript{2}Division of Medicinal
+Chemistry, Leiden Academic Centre for Drug Research, Leiden
+University;\enspace \textsuperscript{3}Department of Medicinal
+Chemistry, Photopharmacology and Imaging, Groningen Research Institute
+of Pharmacy, Groningen University;\enspace \textsuperscript{4}Department
+of Chemistry, University of California, Irvine\par}
+\vskip 0.35em
+{\small\textsuperscript{*}\,Correspondence:\ %
+\href{mailto:w.jespers@rug.nl}{w.jespers@rug.nl}\quad \href{mailto:dmobley@uci.edu}{dmobley@uci.edu}\quad \par}
+\vskip 0.25em
+{\small\color{black!55}2026-07-21\par}
+\end{center}
+\vskip 0.5em
+{\color{rulegray}\hrule height 0.8pt}
+\vskip 0.85em
 
-\noindent{\LARGE\textbf{Supporting Information --- Adaptive Thompson
-Sampling Recovers More Top Compounds with Fewer Evaluations in
-Ligand-Based Combinatorial Screening}}\par\vspace{0.55cm}
-
-\noindent{\large\textbf{Aakankschit Nandkeolyar, Remco L. van den
-Broek, Donald J. M. van Pinxteren, Gerard J. P. van Westen, Willem
-Jespers, David L. Mobley}}\par\vspace{0.35cm}
-
-\noindent{\textit{\small University of California, Irvine; Leiden
-University; Groningen University}}\par\vspace{0.35cm}
-
-\noindent{\textit{\small\textbf{Received Xth XXXXXXXXXX 20XX, Accepted Xth XXXXXXXXXX 20XX}}}\par
-\noindent{\small\textbf{DOI: 10.1039/xxxxxxxxxx}}\par\vspace{0.4cm}
-
-
-\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.5cm}
-
-\end{@twocolumnfalse}
-]
 
 This document collects supporting figures and tables for the main text.
 Figure and table numbers here carry an ``S'' prefix (Figure S1, Table
@@ -273,7 +344,7 @@ recovery between TACTICS TT-TS and each legacy method across the full
 top-N range, resolving the same trend the main text summarizes at single
 windows.
 
-\begin{figure}[tbp]
+\begin{figure}[H]
 
 \centering{
 
@@ -282,12 +353,12 @@ windows.
 }
 
 \caption{\label{fig-perlib}Aggregate Δ recovery (TACTICS TT-TS minus
-Legacy Greedy, and minus Legacy RWS) against top-N threshold,
-two-component \textbar{} three-component (20 ROCS libraries, mean ± SE
-across libraries; stars mark a one-sample t-test, *** \emph{p}
-\textless{} 0.001, ** \emph{p} \textless{} 0.01): the TACTICS advantage
-holds across the whole top-N range and grows with it against Legacy
-RWS.}
+Legacy Greedy, and minus Legacy RWS) against the top-N threshold, for
+\textbf{(a)} two-component and \textbf{(b)} three-component libraries
+(20 ROCS libraries, mean ± SE across libraries; stars mark a one-sample
+t-test, *** \emph{p} \textless{} 0.001, ** \emph{p} \textless{} 0.01):
+the TACTICS advantage holds across the whole top-N range and grows with
+it against Legacy RWS.}
 
 \end{figure}%
 
@@ -307,9 +378,9 @@ At the 2\% budget, mean top-100 recovery across the 20 ROCS libraries is
 Standard-Greedy (standard deviation across the 20 libraries). At the 1\%
 budget the corresponding means are 81.0\%, 80.1\%, 75.5\%, and 74.1\%.
 
-At top-100, best-TACTICS beats best-Legacy on 19 of 20 libraries (orru
+At top-100, best-TACTICS beats best-Legacy on 19 of 20 libraries (Orru
 tied at −0.1\%, not significant), with the per-library Δ ranging from
-+0.2\% (dobener) to +7.4\% (rxn108b) --- against 20 of 20 at top-250. By
++0.2\% (Doebner) to +7.4\% (rxn108b) --- against 20 of 20 at top-250. By
 within-library Tukey HSD at top-100, TT-TS beats Legacy Greedy on 20 of
 20 libraries and Legacy RWS on 14 of 20.
 
@@ -318,7 +389,7 @@ TACTICS-versus-Legacy-RWS lead is +5.5\% at 1\% against +3.5\% at 2\%
 (Figure S~\ref{fig-si-budget-top100}), a smaller gap than the top-250
 sweep but the same monotonic trend.
 
-\begin{figure}[tbp]
+\begin{figure}[H]
 
 \centering{
 
@@ -343,26 +414,70 @@ column is the best-TACTICS method minus the best-Legacy method for each
 library, with within-library Tukey HSD significance on that pair; the
 top-100 Δ column repeats the comparison at the narrower window.
 
-\begin{table*}
-
-\caption{\label{tbl-perlib-recovery}Per-library mean recovery (\%) at
-the canonical 2\% budget (top-250 window; mean over 109 queries × 20
-replicates). \textbf{Δ top-250} is the best-TACTICS method minus the
-best-Legacy method for that library; stars mark within-library Tukey HSD
-on that pair (*** \emph{p} \textless{} 0.001, ** \emph{p} \textless{}
-0.01, * \emph{p} \textless{} 0.05, ns = not significant). \textbf{Δ
-top-100} is the same best-TACTICS minus best-Legacy difference at the
-top-100 window. Best-TACTICS beats best-Legacy on all 20 libraries at
-top-250 (18 of 20 significant; dobener and orru not significant) and on
-19 of 20 at top-100 (orru −0.1\%).}
-
-\centering{
-
-\centering\small
-\begin{tabular}{lcrrrrcc}
-\toprule
-Library & comp. & Legacy Greedy & Legacy RWS & TACTICS RWS & TACTICS TT-TS & Δ top-250 & Δ top-100 \\
-\midrule
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.3000}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}@{}}
+\caption{Per-library mean recovery (\%) at the canonical 2\% budget
+(top-250 window; mean over 109 queries × 20 replicates). \textbf{Δ
+top-250} is the best-TACTICS method minus the best-Legacy method for
+that library; stars mark within-library Tukey HSD on that pair (***
+\emph{p} \textless{} 0.001, ** \emph{p} \textless{} 0.01, * \emph{p}
+\textless{} 0.05, ns = not significant). \textbf{Δ top-100} is the same
+best-TACTICS minus best-Legacy difference at the top-100 window.
+Best-TACTICS beats best-Legacy on all 20 libraries at top-250 (18 of 20
+significant; Doebner and Orru not significant) and on 19 of 20 at
+top-100 (Orru −0.1\%). Library names are the score-file identifiers used
+in the figures; \protect\texttt{dobener} and \protect\texttt{poparov}
+denote the Doebner and Povarov
+reactions.}\label{tbl-perlib-recovery}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Library
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+comp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Legacy Greedy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Legacy RWS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+TACTICS RWS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+TACTICS TT-TS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Δ top-250
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Δ top-100
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Library
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+comp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Legacy Greedy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Legacy RWS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+TACTICS RWS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+TACTICS TT-TS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Δ top-250
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Δ top-100
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
 rxn101 & 2 & 76.9 & 74.2 & 82.1 & 83.0 & +6.1*** & +6.7*** \\
 rxn102a & 2 & 81.0 & 80.1 & 85.6 & 86.3 & +5.3*** & +4.3*** \\
 rxn108b & 2 & 72.6 & 71.0 & 79.8 & 80.3 & +7.7*** & +7.2*** \\
@@ -376,7 +491,8 @@ rxn208 & 2 & 81.8 & 81.4 & 86.4 & 87.0 & +5.2*** & +3.9*** \\
 amide-suzuki & 3 & 77.5 & 81.8 & 82.9 & 84.6 & +2.8*** & +2.2** \\
 betti & 3 & 83.7 & 84.9 & 88.7 & 88.4 & +3.8*** & +2.7*** \\
 dobener & 3 & 86.4 & 87.5 & 87.7 & 88.2 & +0.7 ns & +0.1 ns \\
-groebke-blackburn-bienayme & 3 & 88.0 & 90.0 & 91.3 & 91.8 & +1.9** & +1.5* \\
+groebke-blackburn-bienayme & 3 & 88.0 & 90.0 & 91.3 & 91.8 & +1.9** &
++1.5* \\
 mannich & 3 & 70.5 & 73.4 & 77.5 & 78.5 & +5.1*** & +4.0*** \\
 niementowski & 3 & 82.4 & 82.9 & 85.0 & 85.5 & +2.6*** & +1.9** \\
 orru & 3 & 83.5 & 84.4 & 84.9 & 85.3 & +1.0 ns & −0.1 ns \\
@@ -386,12 +502,300 @@ poparov & 3 & 70.4 & 77.9 & 81.3 & 81.8 & +3.9*** & +2.7*** \\
 \textbf{mean (2-comp)} & --- & 77.7 & 75.4 & 82.0 & 82.8 & --- & --- \\
 \textbf{mean (3-comp)} & --- & 80.2 & 82.7 & 84.7 & 85.5 & --- & --- \\
 \textbf{mean (all 20)} & --- & 78.9 & 79.1 & 83.4 & 84.1 & --- & --- \\
-\bottomrule
-\end{tabular}
+\end{longtable}
+
+\section{S4. The ROCS benchmark
+libraries}\label{s4.-the-rocs-benchmark-libraries}
+
+Table S~\ref{tbl-libraries} lists the reaction and reagent composition
+of every benchmark library. The panel comprises 10 two-component and 10
+three-component ROCS similarity libraries, each enumerated with
+RDKit\textsuperscript{3} to exactly 1,000,000 products (\(1000^2\) and
+\(100^3\)); the identifiers are the score-file keys used in the figures
+throughout the main text and this document.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4600}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0800}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1500}}@{}}
+\caption{The 20-library ROCS benchmark panel. Each library is enumerated
+with RDKit\textsuperscript{3} from the reaction SMARTS over its reagent
+sets, giving exactly 1,000,000 products per library of both types.
+Library identifiers are the score-file keys used in the figures and
+throughout this document; note that \protect\texttt{dobener} and
+\protect\texttt{poparov} are the identifiers for the Doebner and Povarov
+reactions. Reactants are the reagent classes consumed by each
+reaction.}\label{tbl-libraries}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Library
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reaction (reactants)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Comp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Reagents per comp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Products
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Library
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reaction (reactants)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Comp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Reagents per comp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Products
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{rxn101} & Amide coupling (amine + carboxylic acid) & 2 & 1000 &
+1,000,000 \\
+\texttt{rxn102a} & Buchwald--Hartwig amination (aryl bromide + amine) &
+2 & 1000 & 1,000,000 \\
+\texttt{rxn108b} & Sonogashira coupling (aryl/vinyl bromide + terminal
+alkyne) & 2 & 1000 & 1,000,000 \\
+\texttt{rxn111b} & Heck coupling (aryl/vinyl bromide + activated alkene)
+& 2 & 1000 & 1,000,000 \\
+\texttt{rxn114b} & Thiourea formation (two amines) & 2 & 1000 &
+1,000,000 \\
+\texttt{rxn203} & Urea formation (two amines) & 2 & 1000 & 1,000,000 \\
+\texttt{rxn205} & Mitsunobu etherification (alcohol + phenol) & 2 & 1000
+& 1,000,000 \\
+\texttt{rxn206} & Mitsunobu alkylation (alcohol + sulfonamide) & 2 &
+1000 & 1,000,000 \\
+\texttt{rxn207} & Reductive amination (aldehyde or ketone + amine) & 2 &
+1000 & 1,000,000 \\
+\texttt{rxn208} & Nucleophilic aromatic substitution (activated aryl
+halide + amine) & 2 & 1000 & 1,000,000 \\
+\texttt{amide-suzuki} & Amide coupling + Suzuki--Miyaura (aryl bromide +
+carboxylic acid + boronic acid) & 3 & 100 & 1,000,000 \\
+\texttt{betti} & Betti reaction (naphthol + aldehyde + amine) & 3 & 100
+& 1,000,000 \\
+\texttt{dobener} & Doebner reaction (aniline + aldehyde + pyruvate
+ester) & 3 & 100 & 1,000,000 \\
+\texttt{groebke-blackburn-bienayme} & Groebke--Blackburn--Bienaymé
+reaction (2-aminoazine + aldehyde + isocyanide) & 3 & 100 & 1,000,000 \\
+\texttt{mannich} & Mannich reaction (amine + aldehyde + enolisable
+ketone) & 3 & 100 & 1,000,000 \\
+\texttt{niementowski} & Niementowski quinazolinone synthesis
+(anthranilic acid + amine + carboxylic acid) & 3 & 100 & 1,000,000 \\
+\texttt{orru} & Orru imidazoline synthesis (aldehyde + isocyanoacetate +
+amine) & 3 & 100 & 1,000,000 \\
+\texttt{passerini} & Passerini reaction (carboxylic acid + aldehyde or
+ketone + isocyanide) & 3 & 100 & 1,000,000 \\
+\texttt{petasis} & Petasis borono-Mannich reaction (amine + carbonyl +
+boronic acid) & 3 & 100 & 1,000,000 \\
+\texttt{poparov} & Povarov reaction (aniline + aldehyde + alkene) & 3 &
+100 & 1,000,000 \\
+\end{longtable}
+
+\section{S5. Reagent-level mechanism: supporting
+figures}\label{s5.-reagent-level-mechanism-supporting-figures}
+
+The main text (§3.5) shows that TACTICS recovers more top compounds by
+targeting the enriched reagents and building them with strong partners.
+This section collects the supporting figures: the enrichment structure
+of the two library types, the two-component budget allocation, the
+per-product recovery rate by enrichment tier for both library types, the
+recovery gain by pair asymmetry, and the tier-by-tier recovery gain on
+three-component libraries.
+
+Figure S~\ref{fig-mech-arity} reports how strongly a reagent's mean
+score reflects its enrichment. For each enrichment tier --- a reagent's
+number of products in the query top-250 --- reagents are ranked within
+their component by mean ROCS score and the rank is converted to a
+percentile; the tier's value is the enrichment-weighted average
+percentile, taken across all 109 queries and the ten libraries of each
+library type. On two-component libraries the enriched reagents rank high
+at every tier, so the mean score identifies them; on three-component
+libraries they rank lower, so the mean score is a weaker guide, while
+the top-250 value concentrates on the most-enriched reagents.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/mech3_arity_structure.png}}
 
 }
 
-\end{table*}%
+\caption{\label{fig-mech-arity}\textbf{Reagent enrichment and mean score
+by library type.} For each enrichment tier, (a) the mean-score
+percentile of the reagents carrying that tier's top compounds, and (b)
+the percentage of the query top-250 those reagents carry, averaged over
+109 queries and ten libraries per type (mean ± SD across libraries). On
+two-component libraries the enriched reagents rank near the top of the
+mean-score ranking at every tier; on three-component libraries the curve
+in (a) sits about 15 percentile points lower, so the mean is a weaker
+guide, while the value in (b) concentrates on the most-enriched reagents
+(57\% on the 16-or-more tier).}
+
+\end{figure}%
+
+Figure S~\ref{fig-mech-budget-2comp} and Figure
+S~\ref{fig-si-recovery-rate} together show why budget allocation cannot
+explain the two-component advantage over Legacy Greedy. On two-component
+libraries the two methods spend their evaluation budget on the
+enrichment tiers almost identically (Figure
+S~\ref{fig-mech-budget-2comp}), yet TACTICS recovers more of each tier's
+products (Figure S~\ref{fig-si-recovery-rate}, panel a); the source of
+that extra recovery is the pairing shown in the main text and in Figure
+S~\ref{fig-mech-pairing}. The three-component panel (Figure
+S~\ref{fig-si-recovery-rate}, panel b) shows the same per-tier recovery
+rates for comparison: Legacy Greedy trails at the most-enriched tier,
+where its mean-based selection mis-targets the value-carrying reagents,
+while Legacy RWS stays competitive there.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/mech_budget_delta_2comp.png}}
+
+}
+
+\caption{\label{fig-mech-budget-2comp}\textbf{Evaluation budget by
+enrichment tier, two-component libraries.} Bars show the difference in
+the share of search-phase budget spent on each tier, TACTICS (TT-TS) −
+each legacy method (\%), averaged over ten libraries (mean ± SD); tier 0
+is reagents carrying no top-250 product. Against Legacy RWS, TACTICS
+gives the enriched (16-or-more) reagents about 4 to 5\% more of its
+budget; against Legacy Greedy, whose mean score already funds those
+reagents, the difference is close to zero at every tier.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/recovery_decomposition_rate_2panel.png}}
+
+}
+
+\caption{\label{fig-si-recovery-rate}\textbf{Per-product recovery rate
+by enrichment tier, all four methods.} The fraction of each enrichment
+tier's top-250 products that each method recovers, averaged over the ten
+libraries of each type (mean ± SD): \textbf{(a)} two-component
+libraries, \textbf{(b)} three-component libraries. On two-component
+libraries (a), Legacy Greedy and TACTICS allocate their budget across
+tiers almost identically (Figure S~\ref{fig-mech-budget-2comp}) yet
+TACTICS recovers more products at every tier and most in the
+mid-enrichment tiers --- the recovery difference that budget allocation
+cannot explain. On three-component libraries (b), Legacy Greedy trails
+at the most-enriched 16-or-more tier, where it mis-targets the
+value-carrying reagents, while Legacy RWS stays competitive there and
+TACTICS recovers the most. Rates are computed over search-phase
+evaluations.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/pairing_by_asymmetry.png}}
+
+}
+
+\caption{\label{fig-mech-pairing}\textbf{Recovery by pair asymmetry,
+two-component libraries.} Each top-250 compound is grouped by the
+mean-score percentile of the weaker of its two reagents; bars show the
+difference between each TACTICS method's recovery rate and a legacy
+method's, averaged over ten libraries (mean ± SD). The gain of TACTICS
+over Legacy Greedy runs from 17.6\% on the most asymmetric high-mean ×
+low-mean pairs down to about zero on the strong--strong pairs Greedy
+already builds, while the gain over Legacy RWS stays positive
+throughout. This is the recovery counterpart of the main-text
+pairing-budget figure.}
+
+\end{figure}%
+
+Figure S~\ref{fig-recovery-gain-three} resolves where the
+three-component recovery gain comes from. The per-tier recovery-rate
+gain is roughly uniform and falls at the most-enriched tier because that
+tier is already near-saturated; but once each tier's gain is weighted by
+its share of the top-250, the most-enriched reagents supply most of the
+advantage.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/recovery_decomposition_gain_three.png}}
+
+}
+
+\caption{\label{fig-recovery-gain-three}\textbf{Where TACTICS's
+three-component recovery gain over Legacy RWS comes from.} For each
+enrichment tier (three-component libraries, mean ± SD across ten
+libraries): (a) the difference between each TACTICS method's per-product
+recovery rate and Legacy RWS's; (b) each tier's contribution to the
+2.8\% compound-recovery advantage of TACTICS TT-TS, the tier's rate gain
+weighted by its share of the top-250 (the bars sum to the total). The
+per-tier rate gain in (a) is roughly uniform and falls to 1.9\% at the
+near-saturated 16-or-more tier, which makes the low tiers look most
+helped; but value-weighted in (b), the 16-or-more tier contributes
+1.4\%, just over half the advantage, because it carries 57\% of the
+top-250.}
+
+\end{figure}%
+
+\section{S6. Per-library recovery
+curves}\label{s6.-per-library-recovery-curves}
+
+For readers who want the individual-library data behind the aggregate
+curves of §3.2 and the per-library recovery of Table
+S~\ref{tbl-perlib-recovery}, Figure S~\ref{fig-perlib-2comp} and Figure
+S~\ref{fig-perlib-3comp} give each library's mean recovery against the
+top-N threshold for all four methods. Recovery is the mean over the
+library's 109 queries and 20 replicates; the top-250 endpoints reproduce
+the values in Table S~\ref{tbl-perlib-recovery}.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/perlib_recovery_2comp.png}}
+
+}
+
+\caption{\label{fig-perlib-2comp}\textbf{Per-library recovery against
+the top-N threshold, two-component libraries.} For each of the ten
+two-component libraries, the mean recovery (\%) over its 109 queries and
+20 replicates against the top-N threshold, for all four methods. Both
+TACTICS methods (red, blue) sit above both legacy methods on every
+library, and Legacy RWS (purple) decays fastest as the window widens.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/perlib_recovery_3comp.png}}
+
+}
+
+\caption{\label{fig-perlib-3comp}\textbf{Per-library recovery against
+the top-N threshold, three-component libraries.} For each of the ten
+three-component libraries, the mean recovery (\%) over its 109 queries
+and 20 replicates against the top-N threshold, for all four methods.
+Legacy Greedy (teal) is typically the weakest, mis-targeting the
+enriched reagents (§4.3), while Legacy RWS (purple) stays competitive;
+both TACTICS methods lead.}
+
+\end{figure}%
 
 \section{References}\label{references}
 
@@ -409,6 +813,11 @@ Zhao, E. Nittinger, M. A. Yu, S. Gathiaka, W. P. Walters and C. Tyrchan,
 Klarich, B. Goldman, T. Kramer, P. Riley and W. P. Walters,
 \emph{Journal of Chemical Information and Modeling}, 2024, \textbf{64},
 1158--1171}.}
+
+\bibitem[\citeproctext]{ref-rdkit}
+\CSLLeftMargin{3 }%
+\CSLRightInline{\href{https://doi.org/10.5281/zenodo.591637}{{G. Landrum
+and others}, }.}
 
 \end{CSLReferences}
 

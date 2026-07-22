@@ -61,6 +61,9 @@ your scheduler's wall-time limit can be split across multiple submissions using
 | `run_posthoc.py`           | Recovery + ANOVA/Tukey/Welch/Friedman pipeline                           |
 | `run_union_recovery.py`    | Half-budget union-recovery analysis (TT-TS ∪ TACTICS RWS at 1%)          |
 | `make_figures.py`          | Regenerates every numbered figure in `../manuscript.qmd`                 |
+| `manuscript_plots_ROCS.py` | marimo notebook — ROCS manuscript figures (recovery, Zhao Fig 5, Tukey)  |
+| `diagnostic_plots_ROCS.py` | marimo notebook — GMIC mechanism / layer diagnostics                     |
+| `manuscript_sar_plots_ROCS.py` | marimo notebook — reagent SAR posterior-separation scatters (Riley-style) |
 | `tests/`                   | Smoke tests (library resolution, statistical pipeline integrity)         |
 | `requirements.txt`         | Pip dependencies, pinning `chem-tactics==1.1.0`                          |
 | `environment.yml`          | Conda equivalent of `requirements.txt`                                   |

@@ -1,5 +1,7 @@
 # Quarto build artifacts
-_output/
+_output/*
+!_output/manuscript.pdf
+!_output/SI.pdf
 _freeze/
 _site/
 .quarto/
@@ -23,9 +25,9 @@ _outline_files/   # byproduct dir; _outline.html is self-contained (embed-resour
 *.fls
 *.fdb_latexmk
 
-# Rendered preview PDFs (regenerate from source)
-manuscript.pdf
-manuscript.html
+# Rendered preview PDFs (regenerate from source) -- root only; _output/*.pdf are tracked
+/manuscript.pdf
+/manuscript.html
 
 # Editor / IDE
 .vscode/

@@ -288,7 +288,7 @@ Evaluations in Ligand-Based Screening of Ultralarge Libraries}
 \author{Aakankschit Nandkeolyar \and Remco L. van den Broek \and Donald
 J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
 Jespers \and David L. Mobley}
-\date{2026-07-22}
+\date{2026-07-23}
 \begin{document}
 % ==================================================================
 % Detailed single-column title block for the TACTICS preprint.
@@ -326,7 +326,7 @@ of Chemistry, University of California, Irvine\par}
 {\small\textsuperscript{*}\,Correspondence:\ %
 \href{mailto:w.jespers@rug.nl}{w.jespers@rug.nl}\quad \href{mailto:dmobley@uci.edu}{dmobley@uci.edu}\quad \par}
 \vskip 0.25em
-{\small\color{black!55}2026-07-22\par}
+{\small\color{black!55}2026-07-23\par}
 \end{center}
 \vskip 0.5em
 {\color{rulegray}\hrule height 0.8pt}
@@ -1465,30 +1465,11 @@ is close to zero. Legacy Greedy therefore already funds the enriched
 reagents as heavily as TACTICS, yet TACTICS still recovers more top
 compounds than Legacy Greedy (§3.2). Resolved as a gain over Legacy
 Greedy by enrichment tier, TACTICS recovers about 5\% more of each
-tier's top products, and most in the mid-enrichment tiers
-(Figure~\ref{fig-mech-recovery}); the per-product recovery rate for all
-four methods is in SI Fig. S5 (panel a). Because the two methods spread
-their budget across the tiers almost identically, this extra recovery
-cannot come from how the budget is allocated.
-
-\begin{figure}[H]
-
-\centering{
-
-\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/recovery_decomposition_gain.png}}
-
-}
-
-\caption{\label{fig-mech-recovery}\textbf{Recovery-rate gain of each
-TACTICS method over Legacy Greedy by enrichment tier (two-component
-libraries).} Bars show the difference between each TACTICS method's
-per-product recovery rate and Legacy Greedy's, by reagent-enrichment
-tier, averaged over the ten libraries (mean ± SD); the gain is largest
-in the mid-enrichment tiers. Rates are computed over search-phase
-evaluations and therefore run about 1\% below the all-phase recovery of
-SI Table S1.}
-
-\end{figure}%
+tier's top products, and most in the mid-enrichment tiers (SI Fig. S7);
+the per-product recovery rate for all four methods is in SI Fig. S5
+(panel a). Because the two methods spread their budget across the tiers
+almost identically, this extra recovery cannot come from how the budget
+is allocated.
 
 The extra recovery comes instead from how TACTICS pairs the reagents it
 evaluates. A top compound is a pair of reagents, recovered only when
@@ -1497,46 +1478,24 @@ how often each reagent is sampled, not which partner it is built with,
 so two methods can spend the same budget per tier and still build
 different pairs. Counting the budget over reagent pairs makes the
 difference clear: grouping every evaluated pair by the mean-score
-percentiles of its two reagents (Figure~\ref{fig-mech-pairmatrix}),
-Legacy Greedy concentrates its budget on the pairs where both reagents
-have high mean scores --- 16.2\% more of its budget on that
-strong--strong corner than TACTICS gives it --- while TACTICS spreads
-the same budget onto the asymmetric pairs that combine one high-mean and
-one low-mean reagent, 5.5\% more in each off-diagonal corner. Those
-asymmetric pairs are exactly the ones Greedy leaves out. Grouping each
-top-250 compound by the weaker of its two reagents (the lower mean-score
-percentile), the recovery gap in favour of TACTICS runs from 17.6\% on
-the most asymmetric pairs down to 0.7\% on the pairs where both reagents
-are strong, which Greedy already builds (SI Fig. S6). Greedy exploits
-both components toward the top mean, so it builds the strong--strong
-pairs as well as TACTICS but skips the asymmetric ones; TACTICS explores
-one component while exploiting the other, co-selecting the low-mean
-partners and recovering their compounds. Over the full top-250 this
-pairing advantage is worth 5.1\% more recovery than Legacy Greedy and
-7.4\% more than Legacy RWS (TACTICS TT-TS 82.8\%, Legacy Greedy 77.7\%,
-Legacy RWS 75.4\%), and both TACTICS methods reproduce it.
-
-\begin{figure}[H]
-
-\centering{
-
-\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/pairing_matrix_2comp_aggregate.png}}
-
-}
-
-\caption{\label{fig-mech-pairmatrix}\textbf{Evaluation budget resolved
-over reagent pairs (two-component libraries).} Each cell holds the
-reagent pairs whose two reagents fall in the given within-component
-mean-score percentile bins (component 1 vertical, component 2
-horizontal); the colour is the difference in the share of evaluation
-budget spent on that cell, TACTICS (TT-TS) − Legacy Greedy (\%),
-averaged over ten two-component libraries (mean ± SD). Legacy Greedy
-concentrates its budget on the strong--strong corner where both reagents
-have high mean scores, while TACTICS moves the same budget onto the
-asymmetric high-mean × low-mean corners --- the pairs it then recovers
-(SI Fig. S6).}
-
-\end{figure}%
+percentiles of its two reagents (SI Fig. S8), Legacy Greedy concentrates
+its budget on the pairs where both reagents have high mean scores ---
+16.2\% more of its budget on that strong--strong corner than TACTICS
+gives it --- while TACTICS spreads the same budget onto the asymmetric
+pairs that combine one high-mean and one low-mean reagent, 5.5\% more in
+each off-diagonal corner. Those asymmetric pairs are exactly the ones
+Greedy leaves out. Grouping each top-250 compound by the weaker of its
+two reagents (the lower mean-score percentile), the recovery gap in
+favour of TACTICS runs from 17.6\% on the most asymmetric pairs down to
+0.7\% on the pairs where both reagents are strong, which Greedy already
+builds (SI Fig. S6). Greedy exploits both components toward the top
+mean, so it builds the strong--strong pairs as well as TACTICS but skips
+the asymmetric ones; TACTICS explores one component while exploiting the
+other, co-selecting the low-mean partners and recovering their
+compounds. Over the full top-250 this pairing advantage is worth 5.1\%
+more recovery than Legacy Greedy and 7.4\% more than Legacy RWS (TACTICS
+TT-TS 82.8\%, Legacy Greedy 77.7\%, Legacy RWS 75.4\%), and both TACTICS
+methods reproduce it.
 
 \subsubsection{Three-component libraries: budget targeting the
 value-carrying
@@ -1562,91 +1521,40 @@ TACTICS finds the enriched reagents through GMIC criticality instead of
 the mean score, and concentrates its budget on them, spending more there
 than either legacy method. It gives the 16-or-more reagents 4.9\% more
 of its budget than Legacy RWS does and 5.4\% more than Legacy Greedy,
-drawing that budget off the lower tiers
-(Figure~\ref{fig-mech-budget-3comp}).
+drawing that budget off the lower tiers (SI Fig. S9).
 
 The gain in recovery over the stronger Legacy RWS baseline is 2.8\%, and
 the per-tier view shows where it comes from. The recovery-rate gain of
 TACTICS TT-TS over Legacy RWS is a roughly uniform 5.4 to 5.5\% across
-the low tiers and falls to 1.9\% at the 16-or-more tier
-(Figure~\ref{fig-mech-recovery-three}, panel a), which appears to say
-TACTICS helps the low-enrichment reagents most. That fall is a ceiling
-effect: the enriched reagents are sampled so heavily that Legacy RWS
-already recovers about 90\% of them, leaving little room to improve.
-Weighting each tier's gain by its share of the top-250 corrects the
-impression: the 16-or-more tier supplies just over half of the total
-recovery gain, and the least-enriched tiers only a few percent each
-(Figure~\ref{fig-mech-recovery-three}, panel b), because the 16-or-more
-tier carries 57\% of the value. In absolute terms it contributes 1.4\%
-of the 2.8\% advantage (TACTICS TT-TS 85.6\%, Legacy RWS 82.8\%; the
-margin over Legacy Greedy is 5.5\%); the same breakdown in percentage
-points, for both TACTICS methods, is in SI Fig. S7. Budget targeting of
-these value-carrying reagents therefore accounts for about half of the
-three-component advantage.
+the low tiers and falls to 1.9\% at the 16-or-more tier (SI Fig. S10,
+panel a), which appears to say TACTICS helps the low-enrichment reagents
+most. That fall is a ceiling effect: the enriched reagents are sampled
+so heavily that Legacy RWS already recovers about 90\% of them, leaving
+little room to improve. Weighting each tier's gain by its share of the
+top-250 corrects the impression: the 16-or-more tier supplies just over
+half of the total recovery gain, and the least-enriched tiers only a few
+percent each (SI Fig. S10, panel b), because the 16-or-more tier carries
+57\% of the value. In absolute terms it contributes 1.4\% of the 2.8\%
+advantage (TACTICS TT-TS 85.6\%, Legacy RWS 82.8\%; the margin over
+Legacy Greedy is 5.5\%). Budget targeting of these value-carrying
+reagents therefore accounts for about half of the three-component
+advantage.
 
 The rest of the gain comes from the lower-enrichment tiers, where its
 origin is less direct. There TACTICS recovers about 5\% more of each
 tier's products even though it spends slightly less of its budget on
-those reagents than Legacy RWS does
-(Figure~\ref{fig-mech-budget-3comp}), so the gain cannot come from
-sampling them more often. Recovering more while sampling less means the
-evaluations that are spent must land on more productive reagent
-combinations, and we anticipate that this is the same pairing effect
-demonstrated on two-component libraries --- co-selecting a lower-mean
-partner with a strong one --- now acting on the less-enriched reagents;
-the three-reagent structure of these libraries makes it harder to
-isolate directly than the two-component pairing of §3.5.1. The
-recovery-rate gains (Figure~\ref{fig-mech-recovery},
-Figure~\ref{fig-mech-recovery-three} panel a) are averages over all 109
-queries and the ten libraries of each type, with small across-library
-error bars, so the tier-by-tier rate pattern holds broadly rather than
-resting on a few libraries.
-
-\begin{figure}[H]
-
-\centering{
-
-\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/mech_budget_delta_3comp.png}}
-
-}
-
-\caption{\label{fig-mech-budget-3comp}\textbf{Difference in evaluation
-budget between TACTICS and each legacy method by enrichment tier
-(three-component libraries).} Bars show the difference in the share of
-evaluation budget spent on each tier, TACTICS (TT-TS) − each legacy
-method (\%), averaged over the ten libraries (mean ± SD); tier 0 is the
-reagents that carry no top-250 product. The weak mean signal leaves both
-legacy methods under-funding the enriched 16-or-more reagents, which
-carry 57\% of the top-250 value; TACTICS spends 4.9\% more of its budget
-there than Legacy RWS and 5.4\% more than Legacy Greedy, drawn off the
-lower tiers.}
-
-\end{figure}%
-
-\begin{figure}[H]
-
-\centering{
-
-\pandocbounded{\includegraphics[keepaspectratio]{figures/mechanism/recovery_gain_2panel_three.png}}
-
-}
-
-\caption{\label{fig-mech-recovery-three}\textbf{Recovery gain of each
-TACTICS method over Legacy RWS by enrichment tier (three-component
-libraries).} \textbf{(a)} Per-tier recovery-rate gain: the difference
-between each TACTICS method's per-product recovery rate and Legacy
-RWS's, averaged over the ten libraries (mean ± SD). \textbf{(b)} Each
-tier's share of the total recovery gain over Legacy RWS, the
-value-weighted contribution of panel (a) normalised to 100\% from the
-library-averaged means. The rate gain in (a) is largest at the low tiers
-and smallest at the 16-or-more tier, where Legacy RWS already recovers
-about 90\% of the products; but by share in (b) the 16-or-more tier
-supplies about half the gain, because it carries 57\% of the top-250
-value, while the least-enriched tiers contribute a few percent each. The
-raw per-tier contribution in percentage points, with across-library
-error bars, is in SI Fig. S7.}
-
-\end{figure}%
+those reagents than Legacy RWS does (SI Fig. S9), so the gain cannot
+come from sampling them more often. Recovering more while sampling less
+means the evaluations that are spent must land on more productive
+reagent combinations, and we anticipate that this is the same pairing
+effect demonstrated on two-component libraries --- co-selecting a
+lower-mean partner with a strong one --- now acting on the less-enriched
+reagents; the three-reagent structure of these libraries makes it harder
+to isolate directly than the two-component pairing of §3.5.1. The
+recovery-rate gains (SI Fig. S7, SI Fig. S10 panel a) are averages over
+all 109 queries and the ten libraries of each type, with small
+across-library error bars, so the tier-by-tier rate pattern holds
+broadly rather than resting on a few libraries.
 
 \section{Discussion}\label{discussion}
 

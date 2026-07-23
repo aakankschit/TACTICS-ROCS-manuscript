@@ -97,8 +97,7 @@ Klarich et al. use paired t-tests with Bonferroni correction within a single fig
 
 ## 1.4 TACTICS: two adaptive selection strategies and a rigorous ROCS benchmark
 
-This work introduces the TACTICS package.
-We present TACTICS --- Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection --- released as an open, pip-installable Python package with pluggable selection, warmup, and evaluator components, together with the reproducible ROCS benchmark used below.
+We present TACTICS (Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection) released as an open, pip-installable Python package with pluggable selection, warmup, and evaluator components, together with the reproducible ROCS benchmark used below.
 Its contributions, each answering a gap above, are the following.
 
 Two new adaptive selection methods balance exploitation and exploration, answering the algorithmic gap.
@@ -143,7 +142,7 @@ Each enumerated product is overlaid on the query molecule and assigned a Tanimot
 Under the additive approximation of @eq-additive its partners contribute an offset that averages out over many pairings, so the center of a reagent's score distribution estimates its own contribution $\theta_{c,i}$ while the width measures how uncertain that estimate remains.
 This distribution is what the selection strategies below draw from, and it is why a reagent observed in more products carries a narrower belief.
 
-![**Generating a reagent's ROCS score distribution.** Each enumerated product is overlaid on the query molecule and scored by ROCS, which rewards shape and color (pharmacophore) overlap. Compounds C1 and C2 share the building block R1-BB1 (purple) but carry different partners, so both of their scores are observations of R1-BB1's latent quality. The scores of every product containing R1-BB1 form the distribution that @eq-prior and @eq-update summarise as a Gaussian belief, and that belief is what the selection strategies sample from. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/0f3tke2>](figures/biorender/TS-ROCS-setup.png){#fig-ts-setup}
+![**Generating a reagent's ROCS score distribution.** Each enumerated product is overlaid on the query molecule and scored by ROCS, which rewards shape and color (pharmacophore) overlap. Compounds C1 and C2 share the building block R1-BB1 (purple) but carry different partners, so both of their scores are observations of R1-BB1's latent quality. The scores of every product containing R1-BB1 form the distribution that @eq-prior and @eq-update summarise as a Gaussian belief, and that belief is what the selection strategies sample from. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TS-ROCS-setup.png){#fig-ts-setup}
 
 When a trial evaluates product $\mathbf{r}$ with score $x$, every participating reagent updates its posterior by the uniform-weighted Normal--Normal conjugate rule with fixed observation variance $\sigma_{0}^2$:
 $$ \mu_{c,i}^{(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,x + \sigma_{0}^2\,\mu_{c,i}^{(t)}}{\sigma_{c,i}^{2(t)} + \sigma_{0}^2}, \qquad \sigma_{c,i}^{2(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,\sigma_{0}^2}{\sigma_{c,i}^{2(t)} + \sigma_{0}^2}. $$ {#eq-update}
@@ -165,7 +164,7 @@ times before truncating; transposing the $C$ tiled lists then gives $r_{\max}$ t
 Because one trial observes a reagent from every component at once, over $k$ cycles a reagent of the largest component is observed $k$ times while a reagent of a smaller component is observed $k\rho_c$ times,
 $$ N_{c,i} = \begin{cases} k, & n_c = r_{\max},\\ k\,\rho_c, & n_c < r_{\max}. \end{cases} $$ {#eq-warmupobs}
 
-![**Lean Enhanced warmup construction (stochastic parallel pairing).** Two warmup cycles on a two-component library in which component R-1 holds $n_1=3$ building blocks and R-2 holds $n_2=2$, so $r_{\max}=3$. Each cycle shuffles both lists and tiles the shorter one to length $r_{\max}$ --- R2-BB1 therefore appears twice --- then transposes them so that every column supplies one building block per component and enumerates a single product (arrows). Because the lists are reshuffled each cycle, Round 2 pairs the same building blocks differently from Round 1. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/q7a4dvw>](figures/biorender/Lean_warmup_figure.png){#fig-warmup}
+![**Lean Enhanced warmup construction (stochastic parallel pairing).** Two warmup cycles on a two-component library in which component R-1 holds $n_1=3$ building blocks and R-2 holds $n_2=2$, so $r_{\max}=3$. Each cycle shuffles both lists and tiles the shorter one to length $r_{\max}$ --- R2-BB1 therefore appears twice --- then transposes them so that every column supplies one building block per component and enumerates a single product (arrows). Because the lists are reshuffled each cycle, Round 2 pairs the same building blocks differently from Round 1. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/Lean_warmup_figure.png){#fig-warmup}
 
 The "lean" property creates a coupling between the warmup and the selection step.
 Parallel pairing is what makes the schedule lean: the Standard warmup gives each of the $\sum_c n_c$ reagents its own $k$ dedicated trials, whereas a single parallel-paired trial serves one reagent from every component at once, so one pass over the largest component covers them all and a cycle costs only $r_{\max}$ evaluations,
@@ -198,7 +197,7 @@ A high GMIC means the reagents are distinguishable, so the component is "solved"
 Both regimes are read off the shape of a component's reagent beliefs (@fig-gmic): separated, narrow beliefs make the signal term dominate and drive GMIC up, whereas overlapping, broad beliefs collapse the ratio toward zero.
 This is the information-theoretic answer to Zhao's signal-blind round-robin: it identifies which component still carries unresolved signal [@zhao2025].
 
-![**Reading GMIC off the per-component score distributions.** Per-reagent ROCS score beliefs for the two reaction components of a two-component library. The three building blocks of component R-1 have well-separated means and narrow distributions, so between-reagent spread dominates within-reagent variance and @eq-gmic returns a high GMIC: the component is solved, and TACTICS exploits it. The two building blocks of component R-2 overlap under broad distributions, so the ratio collapses and GMIC is low: the component is unsolved, and TACTICS directs its exploration there. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/0f3tke2>](figures/biorender/TACTICS-GMIC.png){#fig-gmic}
+![**Reading GMIC off the per-component score distributions.** Per-reagent ROCS score beliefs for the two reaction components of a two-component library. The three building blocks of component R-1 have well-separated means and narrow distributions, so between-reagent spread dominates within-reagent variance and @eq-gmic returns a high GMIC: the component is solved, and TACTICS exploits it. The two building blocks of component R-2 overlap under broad distributions, so the ratio collapses and GMIC is low: the component is unsolved, and TACTICS directs its exploration there. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TACTICS-GMIC.png){#fig-gmic}
 
 GMIC-weighted rotation biases selection toward the unsolved component.
 We replace round-robin rotation with flexibility-weighted selection, choosing component $c$ in proportion to its flexibility,
@@ -223,10 +222,12 @@ This replaces Zhao's duplicate-feedback $\alpha$-ratchet with a signal-driven mu
 A divergence gate holds the multiplier neutral until the per-component signal is trustworthy.
 We set $m_c=1$ until a component's posteriors stabilise, measured by a mean Gaussian KL between successive snapshots below $0.1$, so temperature is shaped only once the per-component signal is reliable.
 
-GMIC drives both TACTICS-RWS levers, and a structural floor keeps TACTICS RWS from underperforming Legacy RWS.
+GMIC drives both TACTICS-RWS levers (@fig-rws-overview), and a structural floor keeps TACTICS RWS from underperforming Legacy RWS.
 GMIC sets GMIC-weighted rotation (which component is heated, @eq-flex) and the EMA-smoothed temperature scale (how hard it is heated or cooled, @eq-tempscale), each replacing a signal-blind choice in Legacy RWS, namely round-robin rotation and the duplicate-feedback $\alpha$-ratchet.
 When GMIC is near-uniform across components both levers go neutral, with rotation reverting to uniform and the multiplier reverting to 1, so neither directed mechanism can do harm and recovery falls back to the plain asymmetric-$\alpha/\beta$ baseline.
 This floor is the structural reason TACTICS RWS is never significantly worse than Legacy RWS on any ROCS library.
+
+![**TACTICS RWS overview.** GMIC-weighted rotation (@eq-flex) selects which component to heat and the EMA-smoothed temperature scale (@eq-tempscale) sets how hard. A high-GMIC component (left, R-1) has well-separated reagent beliefs and is exploited --- the temperature is decreased, sharpening the Boltzmann roulette (@eq-boltzmann) onto the leading reagents --- while a low-GMIC component (right, R-2) has overlapping beliefs and is explored, the temperature increased to flatten the roulette across its reagents. One reagent is drawn from each component's roulette, the product is enumerated and scored by ROCS, and every participating reagent's posterior is updated. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TACTICS-RWS-overview.png){#fig-rws-overview}
 
 ### TACTICS TT-TS
 
@@ -239,7 +240,7 @@ The selection primitive is two-sample posterior disagreement.
 We draw two independent posterior samples per reagent and take each one's argmax,
 $$ \theta_{c,i}^{(1)},\,\theta_{c,i}^{(2)}\sim\mathcal{N}(\mu_{c,i},\,\tilde\sigma_{c,i}^2), \qquad i^{(k)}=\arg\max_i\theta_{c,i}^{(k)}, $$ {#eq-tt}
 then decide by two-sample agreement: if $i^{(1)}=i^{(2)}$ the samples agree, the posterior is concentrated, and we exploit the leader; if they disagree the uncertainty is genuine, and we select the challenger $i^{(2)}$ with challenger-probability $\rho=0.5$.
-The mechanism operates on posterior shape, not posterior value: wide posteriors generate disagreement and get exploration, while narrow posteriors generate agreement and get exploitation.
+The mechanism operates on posterior shape, not posterior value: wide posteriors generate disagreement and get exploration, while narrow posteriors generate agreement and get exploitation (@fig-tt-overview).
 The two-sample disagreement rule is Russo's Top-Two TS [@russo2020]; we use it as a heuristic uncertainty primitive for combinatorial recovery and claim no optimality for the per-component, top-$N$ setting.
 
 TACTICS TT-TS explores by posterior-variance expansion rather than thermal heating.
@@ -253,6 +254,8 @@ The variance-expansion factor self-tunes from the disagreement rate.
 The expansion factor $s_{\text{expand}}$ adapts per component from a two-sample disagreement EMA $d_c\leftarrow a\,\mathbf{1}[i^{(1)}\neq i^{(2)}]+(1-a)\,d_c$ (with $a=0.02$): it grows when disagreement is scarce ($d_c<0.3$), relaxes toward $1$ when disagreement saturates ($d_c>0.8$), and is clipped to $[1,5]$,
 $$ s_{\text{expand}}^{\,\text{new}}=\begin{cases} 1+(s_{\text{expand}}-1)/0.95 & d_c<0.3,\\ 1+(s_{\text{expand}}-1)\cdot0.95 & d_c>0.8,\\ s_{\text{expand}} & \text{otherwise.} \end{cases} $$ {#eq-ttadapt}
 Its role is most pronounced on imbalanced libraries, the subject of the companion paper, and it is a safe no-regression default on the balanced ROCS panel.
+
+![**TACTICS TT-TS overview.** Two independent posterior samples are drawn per reagent and each draw's argmax is taken (@eq-tt). On a high-GMIC component (left, R-1) the concentrated beliefs make both draws pick the same reagent (R1-BB3): the samples agree and the leader is exploited. On a low-GMIC component (right, R-2) the overlapping beliefs make the two draws pick different reagents (R2-BB2 then R2-BB1): the samples disagree and the challenger is selected with challenger-probability $\rho=0.5$. Variance expansion (@eq-ttscale) widens the low-GMIC component's posteriors to generate that disagreement. The product is built from the selected reagents --- the exploited leader on the resolved component and the challenger on the uncertain one --- and scored by ROCS. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TT-TS-overview.png){#fig-tt-overview}
 
 ### The two strategies share GMIC routing and differ only in the exploration lever
 

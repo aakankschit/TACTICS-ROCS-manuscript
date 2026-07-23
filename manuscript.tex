@@ -288,7 +288,7 @@ Evaluations in Ligand-Based Screening of Ultralarge Libraries}
 \author{Aakankschit Nandkeolyar \and Remco L. van den Broek \and Donald
 J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
 Jespers \and David L. Mobley}
-\date{2026-07-21}
+\date{2026-07-22}
 \begin{document}
 % ==================================================================
 % Detailed single-column title block for the TACTICS preprint.
@@ -326,7 +326,7 @@ of Chemistry, University of California, Irvine\par}
 {\small\textsuperscript{*}\,Correspondence:\ %
 \href{mailto:w.jespers@rug.nl}{w.jespers@rug.nl}\quad \href{mailto:dmobley@uci.edu}{dmobley@uci.edu}\quad \par}
 \vskip 0.25em
-{\small\color{black!55}2026-07-21\par}
+{\small\color{black!55}2026-07-22\par}
 \end{center}
 \vskip 0.5em
 {\color{rulegray}\hrule height 0.8pt}
@@ -497,12 +497,11 @@ gap is described in §1.4 and §2.3).
 rigorous ROCS
 benchmark}\label{tactics-two-adaptive-selection-strategies-and-a-rigorous-rocs-benchmark}
 
-This work introduces the TACTICS package. We present TACTICS ---
-Thompson Sampling-Assisted Chemical Targeting and Iterative Compound
-Selection --- released as an open, pip-installable Python package with
-pluggable selection, warmup, and evaluator components, together with the
-reproducible ROCS benchmark used below. Its contributions, each
-answering a gap above, are the following.
+We present TACTICS (Thompson Sampling-Assisted Chemical Targeting and
+Iterative Compound Selection) released as an open, pip-installable
+Python package with pluggable selection, warmup, and evaluator
+components, together with the reproducible ROCS benchmark used below.
+Its contributions, each answering a gap above, are the following.
 
 Two new adaptive selection methods balance exploitation and exploration,
 answering the algorithmic gap. TACTICS RWS makes Zhao's roulette-wheel
@@ -624,7 +623,7 @@ of R1-BB1's latent quality. The scores of every product containing
 R1-BB1 form the distribution that Equation~\ref{eq-prior} and
 Equation~\ref{eq-update} summarise as a Gaussian belief, and that belief
 is what the selection strategies sample from. Created in BioRender.
-Nandkeolyar, A. (2026) \url{https://BioRender.com/0f3tke2}}
+Nandkeolyar, A. (2026) \url{https://BioRender.com/478uzs2}}
 
 \end{figure}%
 
@@ -694,7 +693,7 @@ appears twice --- then transposes them so that every column supplies one
 building block per component and enumerates a single product (arrows).
 Because the lists are reshuffled each cycle, Round 2 pairs the same
 building blocks differently from Round 1. Created in BioRender.
-Nandkeolyar, A. (2026) \url{https://BioRender.com/q7a4dvw}}
+Nandkeolyar, A. (2026) \url{https://BioRender.com/478uzs2}}
 
 \end{figure}%
 
@@ -786,7 +785,7 @@ is solved, and TACTICS exploits it. The two building blocks of component
 R-2 overlap under broad distributions, so the ratio collapses and GMIC
 is low: the component is unsolved, and TACTICS directs its exploration
 there. Created in BioRender. Nandkeolyar, A. (2026)
-\url{https://BioRender.com/0f3tke2}}
+\url{https://BioRender.com/478uzs2}}
 
 \end{figure}%
 
@@ -831,18 +830,42 @@ stabilise, measured by a mean Gaussian KL between successive snapshots
 below \(0.1\), so temperature is shaped only once the per-component
 signal is reliable.
 
-GMIC drives both TACTICS-RWS levers, and a structural floor keeps
-TACTICS RWS from underperforming Legacy RWS. GMIC sets GMIC-weighted
-rotation (which component is heated, Equation~\ref{eq-flex}) and the
-EMA-smoothed temperature scale (how hard it is heated or cooled,
-Equation~\ref{eq-tempscale}), each replacing a signal-blind choice in
-Legacy RWS, namely round-robin rotation and the duplicate-feedback
-\(\alpha\)-ratchet. When GMIC is near-uniform across components both
-levers go neutral, with rotation reverting to uniform and the multiplier
-reverting to 1, so neither directed mechanism can do harm and recovery
-falls back to the plain asymmetric-\(\alpha/\beta\) baseline. This floor
-is the structural reason TACTICS RWS is never significantly worse than
-Legacy RWS on any ROCS library.
+GMIC drives both TACTICS-RWS levers (Figure~\ref{fig-rws-overview}), and
+a structural floor keeps TACTICS RWS from underperforming Legacy RWS.
+GMIC sets GMIC-weighted rotation (which component is heated,
+Equation~\ref{eq-flex}) and the EMA-smoothed temperature scale (how hard
+it is heated or cooled, Equation~\ref{eq-tempscale}), each replacing a
+signal-blind choice in Legacy RWS, namely round-robin rotation and the
+duplicate-feedback \(\alpha\)-ratchet. When GMIC is near-uniform across
+components both levers go neutral, with rotation reverting to uniform
+and the multiplier reverting to 1, so neither directed mechanism can do
+harm and recovery falls back to the plain asymmetric-\(\alpha/\beta\)
+baseline. This floor is the structural reason TACTICS RWS is never
+significantly worse than Legacy RWS on any ROCS library.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/biorender/TACTICS-RWS-overview.png}}
+
+}
+
+\caption{\label{fig-rws-overview}\textbf{TACTICS RWS overview.}
+GMIC-weighted rotation (Equation~\ref{eq-flex}) selects which component
+to heat and the EMA-smoothed temperature scale
+(Equation~\ref{eq-tempscale}) sets how hard. A high-GMIC component
+(left, R-1) has well-separated reagent beliefs and is exploited --- the
+temperature is decreased, sharpening the Boltzmann roulette
+(Equation~\ref{eq-boltzmann}) onto the leading reagents --- while a
+low-GMIC component (right, R-2) has overlapping beliefs and is explored,
+the temperature increased to flatten the roulette across its reagents.
+One reagent is drawn from each component's roulette, the product is
+enumerated and scored by ROCS, and every participating reagent's
+posterior is updated. Created in BioRender. Nandkeolyar, A. (2026)
+\url{https://BioRender.com/478uzs2}}
+
+\end{figure}%
 
 \subsubsection{TACTICS TT-TS}\label{tactics-tt-ts}
 
@@ -868,10 +891,11 @@ disagree the uncertainty is genuine, and we select the challenger
 \(i^{(2)}\) with challenger-probability \(\rho=0.5\). The mechanism
 operates on posterior shape, not posterior value: wide posteriors
 generate disagreement and get exploration, while narrow posteriors
-generate agreement and get exploitation. The two-sample disagreement
-rule is Russo's Top-Two TS\textsuperscript{19}; we use it as a heuristic
-uncertainty primitive for combinatorial recovery and claim no optimality
-for the per-component, top-\(N\) setting.
+generate agreement and get exploitation (Figure~\ref{fig-tt-overview}).
+The two-sample disagreement rule is Russo's Top-Two
+TS\textsuperscript{19}; we use it as a heuristic uncertainty primitive
+for combinatorial recovery and claim no optimality for the
+per-component, top-\(N\) setting.
 
 TACTICS TT-TS explores by posterior-variance expansion rather than
 thermal heating. TACTICS TT-TS does not heat a Boltzmann temperature; it
@@ -898,6 +922,31 @@ to \([1,5]\),
 Its role is most pronounced on imbalanced libraries, the subject of the
 companion paper, and it is a safe no-regression default on the balanced
 ROCS panel.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/biorender/TT-TS-overview.png}}
+
+}
+
+\caption{\label{fig-tt-overview}\textbf{TACTICS TT-TS overview.} Two
+independent posterior samples are drawn per reagent and each draw's
+argmax is taken (Equation~\ref{eq-tt}). On a high-GMIC component (left,
+R-1) the concentrated beliefs make both draws pick the same reagent
+(R1-BB3): the samples agree and the leader is exploited. On a low-GMIC
+component (right, R-2) the overlapping beliefs make the two draws pick
+different reagents (R2-BB2 then R2-BB1): the samples disagree and the
+challenger is selected with challenger-probability \(\rho=0.5\).
+Variance expansion (Equation~\ref{eq-ttscale}) widens the low-GMIC
+component's posteriors to generate that disagreement. The product is
+built from the selected reagents --- the exploited leader on the
+resolved component and the challenger on the uncertain one --- and
+scored by ROCS. Created in BioRender. Nandkeolyar, A. (2026)
+\url{https://BioRender.com/478uzs2}}
+
+\end{figure}%
 
 \subsubsection{The two strategies share GMIC routing and differ only in
 the exploration

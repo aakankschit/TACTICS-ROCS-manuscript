@@ -1,0 +1,7 @@
+# Conclusion
+
+We introduced TACTICS, a Thompson-Sampling framework for ligand-based combinatorial screening with two algorithmic enhancements over the prior art: GMIC-weighted criticality rotation with an EMA-smoothed adaptive temperature scale, extending the roulette-wheel sampling of Zhao 2025 [@zhao2025], and Top-Two Thompson Sampling with adaptive posterior-variance scaling, extending the Thompson Sampling of Klarich 2024 [@klarich2024] with a variance-based two-sample disagreement primitive that explores high-variance reagents.
+Across 20 ROCS similarity libraries, TACTICS recovered more top compounds than the prior art and did so increasingly at lower evaluation budgets; comparing each method's gain over standard Thompson Sampling on a common greedy baseline, TACTICS's algorithmic additions beyond Zhao's RWS add +3.53% at top-100 growing to +5.05% at top-250 in recovery, and expose a previously undocumented failure of Zhao's symmetric thermal cycling at wide top-N on two-component libraries that TACTICS repairs.
+At the reagent level the advantage comes from two complementary behaviours (targeting the enriched reagents that carry the top compounds, and pairing them with high-value partners) whose balance is set by library structure.
+On similarity scoring the two TACTICS selection primitives are practically interchangeable; the condition under which they diverge, non-additive structure-based scoring, is the subject of a companion paper.
+Code and a reproducible ROCS benchmark are released openly with the manuscript.

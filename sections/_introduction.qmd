@@ -1,0 +1,74 @@
+# Introduction
+
+## 1.1 Hit identification on ultra-large combinatorial libraries
+
+The recent expansion of libraries to ultra large chemical libraries has broadened the the top of the drug discovery funnel. Hit identification to prioritze compounds for assays or virtual screening has become more challenging for even virtual screening methods.
+Hit identification in small-molecule drug discovery has moved beyond screening fixed in-house collections toward exploring much larger spaces of synthesizable molecules [@sadybekov2023].
+Over the past decade, contract research organizations (CROs) such as Enamine, WuXi AppTec, Pharmaron, and Evotec have created large virtual chemical spaces that contain compounds which can be synthesized on demand. These virtual chemical spaces are often spanned using large combinatorial libraries which are commonly screened during hit identification campaigns.
+This places combinatorial libraries, rather than fixed screening decks, at the center of modern hit identification [@schuhmacher2016; @mullard2017; @sadybekov2023].
+
+These libraries reach $10^{9}$--$10^{13}$ gaving grown by several orders of magnitude over the last decade. While these sizes represent the range of compounds that can be theoretically 
+Some examples of such virtual chemical spaces provided by different CROs include- Enamine REAL (~50 × $10^{9}$ make-on-demand products from ~140 reactions × 140,000 building blocks), WuXi GalaXi (~$10^{10}$), eMolecules eXplore (~$10^{10}$), and DNA-encoded libraries ($10^{9}$--$10^{13}$).
+Because a CRO's ultra-large library exists as an enumerable set of make-on-demand products rather than physical inventory, and pharma partners pay to have only their selected subset synthesized, the constraint becomes the number of products a virtual-screening pipeline can score to provide insight on what products to synthesize and evaluate with experimental assays [@grygorenko2020; @goodnow2017; @hoffmann2019; @warr2022].
+
+Exhaustive scoring of these libraries is infeasible, which motivates algorithmic selection that recovers most of the top compounds while scoring a small fraction0 (1--2%) of the enumerated space.
+Brute-force with cheaper virtual screening methods such as similarity or structure-based scoring demonstrations on $10^{9}$--$10^{10}$-product collections require $10^{5}$--$10^{6}$ CPU hours and remain accessible to only a handful of groups.
+The practical alternative, and the algorithmic objective of this work, is to select a small fraction of products for evaluation while recovering the majority of the top-K best-scoring compounds: equivalently, to recover more top compounds per evaluation spent.
+
+## 1.2 Thompson Sampling for combinatorial library screening
+
+Thompson Sampling is a natural fit for screening combinatorial libraries.
+A combinatorial library is built by combining reagents across a few reaction components, so choosing a product amounts to choosing one reagent for each component: an amide-coupling library, for instance, pairs each of a set of amines with each of a set of carboxylic acids.
+This maps directly onto a multi-armed bandit problem: each reagent is an arm, evaluating a product that contains it is a pull that returns a noisy reward (the product's score), and the aim is to spend a limited number of pulls on the arms that build the highest-scoring products.
+Thompson Sampling approaches such a problem by maintaining a probabilistic belief about each arm's value and sampling from those beliefs to choose what to evaluate next, which balances exploiting promising reagents against exploring uncertain ones [@thompson1933; @russo2018].
+Compared with surrogate-model active learning [@graff2021], deep-learning structure-based surrogates [@gentile2020], and evolutionary or genetic search [@jensen2019], Thompson Sampling needs no surrogate to be trained and retrained, is agnostic to whether scores come from similarity, structure-based scoring, or a future machine-learning predictor, and parallelizes trivially at the batch level: the right fit for production-scale screening, where the scoring call is the expensive step.
+We therefore extend the Thompson Sampling family rather than replacing it, keeping the deployment properties that make it practical.
+
+Thompson Sampling recovers a majority of the top-100 molecules in combinatorial virtual screening [@klarich2024].
+Klarich et al. 2024 introduced Thompson Sampling for this setting, where argmax-over-posterior-samples selection performs well for ligand-similarity scoring [@klarich2024].
+For ROCS scoring it reaches 54--90% top-100 recovery at a 0.1--1% budget across libraries of 94 million to 335 million products.
+Thompson Sampling with shape-based scoring has since been carried into prospective discovery, recovering SARS-CoV-2 macrodomain inhibitors through fragment linking and active learning [@correy2025].
+
+Roulette-wheel selection extends greedy Thompson Sampling and recovers nearly 80% of the top-100 molecules.
+Greedy selection cannot explore chemical space efficiently and misses much of the diversity among the top-scoring compounds.
+Zhao et al. 2025 addressed this by replacing the greedy argmax with a Boltzmann-weighted roulette and adding round-robin thermal cycling (heating each reaction component in turn, one per cycle in a fixed repeating order), and showed that roulette-wheel selection outperforms greedy Thompson Sampling on 9 of 10 three-component ROCS libraries [@zhao2025].
+
+## 1.3 The gap: existing strategies do not adapt exploration to what the search has learned
+
+The algorithmic gap is that ligand-based screening needs an adaptive explore/exploit balance that neither prior method provides.
+Ligand-based scoring (ROCS) ranks products by their shape and pharmacophore similarity to a reference molecule, so the top-scoring products cluster around the substructures most similar to that reference.
+Greedy Thompson Sampling (Klarich et al.) is exploitation-dominated: it concentrates selection on the most-similar reagents and tends to stay within that local cluster, rarely sampling the reagents that build still-strong products in neighbouring regions of chemical space.
+The roulette-wheel selection of Zhao et al. adds exploration through thermal cycling, but its fixed round-robin schedule over-corrects: it keeps heating components whose signal is already resolved, over-exploring and spending budget where it no longer helps.
+Neither adapts the explore/exploit balance to what has been learned during the search; the gap is an adaptive selection strategy that exploits the best-similar reagents while exploring just enough to escape the local cluster, the role the adaptive methods developed here fill.
+
+The evaluation gap is that a method must be judged across the full similarity gradient, not at a single narrow window.
+Useful screening recovers not only the handful of most-similar products but the broader set of still-relevant analogues; widening the recovery window (top-N) progressively admits compounds that are less similar to the reference yet still chemically relevant.
+How well a method finds, and differentiates, compounds from very-similar down to minimally-similar is therefore the property of interest, and it is precisely what escaping the local cluster enables.
+Prior work reports recovery mainly at a single narrow top-N; this work resolves recovery across the top-N range (§3.2, §3.3, §3.4).
+
+The statistical gap is that prior comparisons lack a cross-library, FWER-controlled framework.
+Klarich et al. use paired t-tests with Bonferroni correction within a single figure, and Zhao et al. use uncorrected paired t-tests per library; neither applies a benchmark-statistics framework such as that of Ash et al. [@ash2025], which controls family-wise error across many libraries and reports comparable effect sizes (how this work closes the gap is described in §1.4 and §2.3).
+
+## 1.4 TACTICS: two adaptive selection strategies and a rigorous ROCS benchmark
+
+We present TACTICS (Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection) released as an open, pip-installable Python package with pluggable selection, warmup, and evaluator components, together with the reproducible ROCS benchmark used below.
+Its contributions, each answering a gap above, are the following.
+
+Two new adaptive selection methods balance exploitation and exploration, answering the algorithmic gap.
+TACTICS RWS makes Zhao's roulette-wheel selection adaptive: weighted rotation steers heating to the component that still carries unresolved signal instead of a blind round-robin, and an EMA-smoothed temperature scale tunes how hard that component is explored, exploiting the best-similar reagents while exploring just enough to leave the local cluster.
+TT-TS is a second adaptive method, but uncertainty-driven: it draws two posterior samples per component and explores a reagent when the two disagree, allocating exploration in proportion to the reagent's uncertainty.
+Together they replace the prior art's fixed behaviour (greedy exploitation and roulette-wheel selection's blind over-exploration) with a learned explore/exploit balance.
+
+A benchmark tests whether the adaptive methods outperform the legacy methods across the similarity gradient, answering the evaluation gap.
+It comprises 20 ROCS similarity libraries (10 two-component and 10 three-component, with 109 query molecules each) and resolves recovery across the top-N range so the comparison spans very-similar through minimally-similar compounds; it is released as a reproducible open benchmark.
+
+Rigorous statistical validation establishes that the comparison is both real and fair, answering the statistical gap.
+Following Ash et al. [@ash2025], every method is run at an equalised evaluation budget, and the adaptive-versus-legacy differences are tested with repeated-measures ANOVA and Tukey HSD together with raw-mean-difference effect sizes across all 20 libraries (§2.3), confirming that the gains are statistically supported and that no method benefits from extra evaluations.
+
+One idea underlies all of this: TACTICS spends its fixed evaluation budget where the search has learned there is still signal to gain.
+GMIC criticality steers sampling to the reaction component whose reagents are not yet distinguished (§2.1), which concentrates budget on the enriched reagents there (adaptive targeting) and, through joint Thompson sampling, builds them with high-value partners (adaptive pairing), so at equal budget more of the top compounds are recovered (§3.5).
+
+The remainder of the paper is organized as follows.
+Section 2 specifies the TACTICS algorithm (warmup, adaptive roulette-wheel selection, and TT-TS), the 20-library ROCS benchmark, and the statistical framework; structure-based scoring is the subject of the companion paper.
+Section 3 reports the lower-budget efficiency result (§3.1), recovery across the panel and the top-N range (§3.2), each method's gain over greedy and the widening lead over Legacy RWS at wide top-N (§3.3), diversity-robustness (§3.4), and the reagent-level mechanism of adaptive targeting and pairing (§3.5).
+Section 4 discusses TACTICS as efficient learning and the interchangeability of the two selection methods (§4.1), the resolution of Zhao's wide-top-N pathology (§4.2), how the recovery gain arises from different mechanisms in two- and three-component libraries (§4.3), and limitations and future work (§4.4).

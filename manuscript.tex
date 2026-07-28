@@ -670,12 +670,11 @@ warmup carry the differences between strategies.
 
 The warmup procedure was taken unchanged from Zhao
 2025\textsuperscript{15}, which builds its trials by stochastic parallel
-pairing (Figure~\ref{fig-warmup}). Write \(n_c\) for the number of
-reagents in component \(c\), \(r_{\max}=\max_c n_c\) for the reagent
-count of the largest component, and \(k\) for the number of warmup
-cycles. Each cycle shuffles every component's reagent list independently
-and tiles the shorter lists up to length \(r_{\max}\), repeating
-component \(c\)'s list
+pairing. Write \(n_c\) for the number of reagents in component \(c\),
+\(r_{\max}=\max_c n_c\) for the reagent count of the largest component,
+and \(k\) for the number of warmup cycles. Each cycle shuffles every
+component's reagent list independently and tiles the shorter lists up to
+length \(r_{\max}\), repeating component \(c\)'s list
 \begin{equation}\protect\phantomsection\label{eq-repeat}{ \rho_c = \left\lceil r_{\max}/n_c \right\rceil }\end{equation}
 times before truncating; transposing the \(C\) tiled lists then gives
 \(r_{\max}\) trials per cycle, each drawing one reagent from every
@@ -684,27 +683,6 @@ reagent from every component at once, over \(k\) cycles a reagent of the
 largest component is observed \(k\) times while a reagent of a smaller
 component is observed \(k\rho_c\) times,
 \begin{equation}\protect\phantomsection\label{eq-warmupobs}{ N_{c,i} = \begin{cases} k, & n_c = r_{\max},\\ k\,\rho_c, & n_c < r_{\max}. \end{cases} }\end{equation}
-
-\begin{figure}[H]
-
-\centering{
-
-\pandocbounded{\includegraphics[keepaspectratio]{figures/biorender/Lean_warmup_figure.png}}
-
-}
-
-\caption{\label{fig-warmup}\textbf{Lean Enhanced warmup construction
-(stochastic parallel pairing).} Two warmup cycles on a two-component
-library in which component R-1 holds \(n_1=3\) building blocks and R-2
-holds \(n_2=2\), so \(r_{\max}=3\). Each cycle shuffles both lists and
-tiles the shorter one to length \(r_{\max}\) (R2-BB1 therefore appears
-twice), then transposes them so that every column supplies one building
-block per component and enumerates a single product (arrows). Because
-the lists are reshuffled each cycle, Round 2 pairs the same building
-blocks differently from Round 1. Created in BioRender. Nandkeolyar, A.
-(2026) \url{https://BioRender.com/478uzs2}}
-
-\end{figure}%
 
 The ``lean'' property creates a coupling between the warmup and the
 selection step. Parallel pairing is what makes the schedule lean: the

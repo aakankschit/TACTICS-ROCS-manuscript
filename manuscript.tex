@@ -288,7 +288,7 @@ Evaluations in Ligand-Based Screening of Ultralarge Libraries}
 \author{Aakankschit Nandkeolyar \and Remco L. van den Broek \and Donald
 J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
 Jespers \and David L. Mobley}
-\date{2026-07-23}
+\date{2026-07-27}
 \begin{document}
 % ==================================================================
 % Detailed single-column title block for the TACTICS preprint.
@@ -326,7 +326,7 @@ of Chemistry, University of California, Irvine\par}
 {\small\textsuperscript{*}\,Correspondence:\ %
 \href{mailto:w.jespers@rug.nl}{w.jespers@rug.nl}\quad \href{mailto:dmobley@uci.edu}{dmobley@uci.edu}\quad \par}
 \vskip 0.25em
-{\small\color{black!55}2026-07-23\par}
+{\small\color{black!55}2026-07-27\par}
 \end{center}
 \vskip 0.5em
 {\color{rulegray}\hrule height 0.8pt}
@@ -367,31 +367,41 @@ their divergence on structure-based scoring in a companion paper.\par}
 \subsection{1.1 Hit identification on ultra-large combinatorial
 libraries}\label{hit-identification-on-ultra-large-combinatorial-libraries}
 
-Hit identification in small-molecule discovery increasingly runs on
-chemical matter supplied by contract research organizations (CROs)
-rather than on curated in-house screening collections. Over the past
-decade, CROs such as Enamine, WuXi AppTec, Pharmaron, and Evotec have
-come to supply both the building blocks and the virtual-screening
-infrastructure that nominates which products to synthesize. This places
-combinatorial libraries, rather than fixed screening decks, at the
-center of modern hit identification\textsuperscript{1--3}.
+The recent expansion of libraries to ultra large chemical libraries has
+broadened the the top of the drug discovery funnel. Hit identification
+to prioritze compounds for assays or virtual screening has become more
+challenging for even virtual screening methods. Hit identification in
+small-molecule drug discovery has moved beyond screening fixed in-house
+collections toward exploring much larger spaces of synthesizable
+molecules\textsuperscript{1}. Over the past decade, contract research
+organizations (CROs) such as Enamine, WuXi AppTec, Pharmaron, and Evotec
+have created large virtual chemical spaces that contain compounds which
+can be synthesized on demand. These virtual chemical spaces are often
+spanned using large combinatorial libraries which are commonly screened
+during hit identification campaigns. This places combinatorial
+libraries, rather than fixed screening decks, at the center of modern
+hit identification\textsuperscript{1--3}.
 
-These libraries reach \(10^{9}\)--\(10^{13}\) products and exceed any
-tractable scoring budget by orders of magnitude. The dominant offerings
-are constructed combinatorially from reagent sets spanning balanced
-panels to highly imbalanced production libraries: Enamine REAL
+These libraries reach \(10^{9}\)--\(10^{13}\) gaving grown by several
+orders of magnitude over the last decade. While these sizes represent
+the range of compounds that can be theoretically Some examples of such
+virtual chemical spaces provided by different CROs include- Enamine REAL
 (\textasciitilde50 × \(10^{9}\) make-on-demand products from
 \textasciitilde140 reactions × 140,000 building blocks), WuXi GalaXi
 (\textasciitilde{}\(10^{10}\)), eMolecules eXplore
 (\textasciitilde{}\(10^{10}\)), and DNA-encoded libraries
-(\(10^{9}\)--\(10^{13}\)). Because the pharma--CRO transaction is
-structured around scoring access rather than physical inventory, the
-binding resource is the number of products a virtual-screening pipeline
-can score\textsuperscript{4--7}.
+(\(10^{9}\)--\(10^{13}\)). Because a CRO's ultra-large library exists as
+an enumerable set of make-on-demand products rather than physical
+inventory, and pharma partners pay to have only their selected subset
+synthesized, the constraint becomes the number of products a
+virtual-screening pipeline can score to provide insight on what products
+to synthesize and evaluate with experimental
+assays\textsuperscript{4--7}.
 
 Exhaustive scoring of these libraries is infeasible, which motivates
-algorithmic selection that recovers most of the top-K while scoring no
-more than 1--2\% of the enumerated space. Brute-force similarity or
+algorithmic selection that recovers most of the top compounds while
+scoring a small fraction0 (1--2\%) of the enumerated space. Brute-force
+with cheaper virtual screening methods such as similarity or
 structure-based scoring demonstrations on
 \(10^{9}\)--\(10^{10}\)-product collections require
 \(10^{5}\)--\(10^{6}\) CPU hours and remain accessible to only a handful
@@ -612,15 +622,16 @@ narrower belief.
 
 }
 
-\caption{\label{fig-ts-setup}\textbf{Generating a reagent's ROCS score
-distribution.} Each enumerated product is overlaid on the query molecule
-and scored by ROCS, which rewards shape and color (pharmacophore)
-overlap. Compounds C1 and C2 share the building block R1-BB1 (purple)
-but carry different partners, so both of their scores are observations
-of R1-BB1's latent quality. The scores of every product containing
-R1-BB1 form the distribution that Equation~\ref{eq-prior} and
-Equation~\ref{eq-update} summarise as a Gaussian belief, and that belief
-is what the selection strategies sample from. Created in BioRender.
+\caption{\label{fig-ts-setup}\textbf{The score distributions for each
+reagent are generated from scoring products that contain it.} Each
+enumerated product is overlaid on the query molecule and scored by ROCS
+(TODO: Add citation to Openeye ROCS paper). Compounds C1 and C2 share
+the building block R1-BB1 (purple) but carry different partners, so both
+of their scores are observations of R1-BB1's score distribution. The
+scores of every product containing R1-BB1 form the distribution, each
+time a new product containing R1-BB1 is evaluated the score distribution
+is upated using Equation~\ref{eq-prior} and Equation~\ref{eq-update}.
+This forms the score distrbution that the Created in BioRender.
 Nandkeolyar, A. (2026) \url{https://BioRender.com/478uzs2}}
 
 \end{figure}%
@@ -1747,22 +1758,22 @@ Dutch National Growth Fund project under grant number NGFOP2201
 
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{0}{0}
-\bibitem[\citeproctext]{ref-schuhmacher2016}
+\bibitem[\citeproctext]{ref-sadybekov2023}
 \CSLLeftMargin{1 }%
+\CSLRightInline{\href{https://doi.org/10.1038/s41586-023-05905-z}{A. V.
+Sadybekov and V. Katritch, \emph{Nature}, 2023, \textbf{616},
+673--685}.}
+
+\bibitem[\citeproctext]{ref-schuhmacher2016}
+\CSLLeftMargin{2 }%
 \CSLRightInline{\href{https://doi.org/10.1186/s12967-016-0838-4}{A.
 Schuhmacher, O. Gassmann and M. Hinder, \emph{Journal of Translational
 Medicine}, 2016, \textbf{14}, 105}.}
 
 \bibitem[\citeproctext]{ref-mullard2017}
-\CSLLeftMargin{2 }%
+\CSLLeftMargin{3 }%
 \CSLRightInline{\href{https://doi.org/10.1038/549445a}{A. Mullard,
 \emph{Nature}, 2017, \textbf{549}, 445--447}.}
-
-\bibitem[\citeproctext]{ref-sadybekov2023}
-\CSLLeftMargin{3 }%
-\CSLRightInline{\href{https://doi.org/10.1038/s41586-023-05905-z}{A. V.
-Sadybekov and V. Katritch, \emph{Nature}, 2023, \textbf{616},
-673--685}.}
 
 \bibitem[\citeproctext]{ref-grygorenko2020}
 \CSLLeftMargin{4 }%

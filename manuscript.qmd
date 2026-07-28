@@ -49,16 +49,17 @@ abstract: |
 
 ## 1.1 Hit identification on ultra-large combinatorial libraries
 
-Hit identification in small-molecule discovery increasingly runs on chemical matter supplied by contract research organizations (CROs) rather than on curated in-house screening collections.
-Over the past decade, CROs such as Enamine, WuXi AppTec, Pharmaron, and Evotec have come to supply both the building blocks and the virtual-screening infrastructure that nominates which products to synthesize.
+The recent expansion of libraries to ultra large chemical libraries has broadened the the top of the drug discovery funnel. Hit identification to prioritze compounds for assays or virtual screening has become more challenging for even virtual screening methods.
+Hit identification in small-molecule drug discovery has moved beyond screening fixed in-house collections toward exploring much larger spaces of synthesizable molecules [@sadybekov2023].
+Over the past decade, contract research organizations (CROs) such as Enamine, WuXi AppTec, Pharmaron, and Evotec have created large virtual chemical spaces that contain compounds which can be synthesized on demand. These virtual chemical spaces are often spanned using large combinatorial libraries which are commonly screened during hit identification campaigns.
 This places combinatorial libraries, rather than fixed screening decks, at the center of modern hit identification [@schuhmacher2016; @mullard2017; @sadybekov2023].
 
-These libraries reach $10^{9}$--$10^{13}$ products and exceed any tractable scoring budget by orders of magnitude.
-The dominant offerings are constructed combinatorially from reagent sets spanning balanced panels to highly imbalanced production libraries: Enamine REAL (~50 × $10^{9}$ make-on-demand products from ~140 reactions × 140,000 building blocks), WuXi GalaXi (~$10^{10}$), eMolecules eXplore (~$10^{10}$), and DNA-encoded libraries ($10^{9}$--$10^{13}$).
-Because the pharma–CRO transaction is structured around scoring access rather than physical inventory, the binding resource is the number of products a virtual-screening pipeline can score [@grygorenko2020; @goodnow2017; @hoffmann2019; @warr2022].
+These libraries reach $10^{9}$--$10^{13}$ gaving grown by several orders of magnitude over the last decade. While these sizes represent the range of compounds that can be theoretically 
+Some examples of such virtual chemical spaces provided by different CROs include- Enamine REAL (~50 × $10^{9}$ make-on-demand products from ~140 reactions × 140,000 building blocks), WuXi GalaXi (~$10^{10}$), eMolecules eXplore (~$10^{10}$), and DNA-encoded libraries ($10^{9}$--$10^{13}$).
+Because a CRO's ultra-large library exists as an enumerable set of make-on-demand products rather than physical inventory, and pharma partners pay to have only their selected subset synthesized, the constraint becomes the number of products a virtual-screening pipeline can score to provide insight on what products to synthesize and evaluate with experimental assays [@grygorenko2020; @goodnow2017; @hoffmann2019; @warr2022].
 
-Exhaustive scoring of these libraries is infeasible, which motivates algorithmic selection that recovers most of the top-K while scoring no more than 1--2% of the enumerated space.
-Brute-force similarity or structure-based scoring demonstrations on $10^{9}$--$10^{10}$-product collections require $10^{5}$--$10^{6}$ CPU hours and remain accessible to only a handful of groups.
+Exhaustive scoring of these libraries is infeasible, which motivates algorithmic selection that recovers most of the top compounds while scoring a small fraction0 (1--2%) of the enumerated space.
+Brute-force with cheaper virtual screening methods such as similarity or structure-based scoring demonstrations on $10^{9}$--$10^{10}$-product collections require $10^{5}$--$10^{6}$ CPU hours and remain accessible to only a handful of groups.
 The practical alternative, and the algorithmic objective of this work, is to select a small fraction of products for evaluation while recovering the majority of the top-K best-scoring compounds: equivalently, to recover more top compounds per evaluation spent.
 
 ## 1.2 Thompson Sampling for combinatorial library screening
@@ -142,7 +143,7 @@ Each enumerated product is overlaid on the query molecule and assigned a Tanimot
 Under the additive approximation of @eq-additive its partners contribute an offset that averages out over many pairings, so the center of a reagent's score distribution estimates its own contribution $\theta_{c,i}$ while the width measures how uncertain that estimate remains.
 This distribution is what the selection strategies below draw from, and it is why a reagent observed in more products carries a narrower belief.
 
-![**Generating a reagent's ROCS score distribution.** Each enumerated product is overlaid on the query molecule and scored by ROCS, which rewards shape and color (pharmacophore) overlap. Compounds C1 and C2 share the building block R1-BB1 (purple) but carry different partners, so both of their scores are observations of R1-BB1's latent quality. The scores of every product containing R1-BB1 form the distribution that @eq-prior and @eq-update summarise as a Gaussian belief, and that belief is what the selection strategies sample from. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TS-ROCS-setup.png){#fig-ts-setup}
+![**The score distributions for each reagent are generated from scoring products that contain it.** Each enumerated product is overlaid on the query molecule and scored by ROCS (TODO: Add citation to Openeye ROCS paper). Compounds C1 and C2 share the building block R1-BB1 (purple) but carry different partners, so both of their scores are observations of R1-BB1's score distribution. The scores of every product containing R1-BB1 form the distribution, each time a new product containing R1-BB1 is evaluated the score distribution is upated using @eq-prior and @eq-update. This forms the score distrbution that the  Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TS-ROCS-setup.png){#fig-ts-setup}
 
 When a trial evaluates product $\mathbf{r}$ with score $x$, every participating reagent updates its posterior by the uniform-weighted Normal--Normal conjugate rule with fixed observation variance $\sigma_{0}^2$:
 $$ \mu_{c,i}^{(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,x + \sigma_{0}^2\,\mu_{c,i}^{(t)}}{\sigma_{c,i}^{2(t)} + \sigma_{0}^2}, \qquad \sigma_{c,i}^{2(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,\sigma_{0}^2}{\sigma_{c,i}^{2(t)} + \sigma_{0}^2}. $$ {#eq-update}

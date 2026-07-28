@@ -3,6 +3,8 @@
 Use one block per comment.
 Record the current line number and a short anchor quote so the note still makes sense if the manuscript shifts.
 
+> **Note (2026-07-27):** the `Line:` fields below reference the pre-rewrite 2026-06-20 single-file `manuscript.qmd`, and predate both the Intro/Results rewrite and the split into `sections/*.qmd`. Treat them as historical (most are superseded — see `STATUS.md`); anchor new comments by section file + quote.
+
 ## Comment template
 
 - Line: ``

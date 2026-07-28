@@ -13,7 +13,8 @@ Tooling: Quarto + Markdown, rendered via the Positron editor.
 
 ```
 TACTICS-manuscript/
-├── manuscript.qmd         # Single-file draft (Quarto)
+├── manuscript.qmd         # Root: front matter + {{< include >}} of each section partial
+├── sections/              # Per-section partials (_introduction/_methods/_results/… .qmd) — edit here
 ├── references.bib         # BibTeX bibliography
 ├── _quarto.yml            # Quarto project config (format, bibliography, csl)
 ├── figures/               # Rendered figure artifacts (.pdf, .png, .tiff)
@@ -23,9 +24,11 @@ TACTICS-manuscript/
 └── CLAUDE.md              # This file
 ```
 
+**Editing model:** `manuscript.qmd` holds only YAML front matter and `{{< include sections/… >}}` shortcodes; the prose lives in the six `sections/*.qmd` partials. Edit the partials; render/preview the root (`quarto render manuscript.qmd`). Cross-references, numbering, and the bibliography all resolve across the stitched whole (a pure include is a text splice). `SI.qmd` remains a separate document.
+
 ## Writing conventions
 
-1. **One sentence per line** in `manuscript.qmd`.
+1. **One sentence per line** in the section partials under `sections/` (e.g. `sections/_results.qmd`).
    Clean diffs, stable line numbers for collaborator comments.
    Quarto/pandoc join consecutive lines within a paragraph; preserve a blank line between paragraphs.
 
@@ -79,7 +82,7 @@ When drafting needs information from the code repo:
 
 ## Collaborator feedback workflow
 
-Default: GitHub PR line comments on `manuscript.qmd` (line-anchored).
+Default: GitHub PR line comments on the section partials (`sections/*.qmd`), line-anchored.
 Fallback for low-tech collaborators: share rendered PDF; transcribe annotations into
 `reviews/YYYY-MM-DD_<lastname>.md` with line-number anchors back to the source.
 

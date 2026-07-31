@@ -223,7 +223,7 @@ Each method pairs the warmup regime native to it with its own selection rule, so
 All methods share the same per-library budget, set by a formula with a warmup floor.
 Per library, the total budget is `budget = max(2% × theoretical_library_size, warmup_cost + 10,000)`, where `theoretical_library_size` is the product of the reagent counts and the `+10,000` floor guarantees at least 10,000 search evaluations after warmup.
 All twenty ROCS libraries hold 1,000,000 products, so the 2% fraction binds and every library receives a 20,000-evaluation budget, identical across all four methods, with only the warmup/search split varying by warmup strategy.
-The 2% point is the canonical operating budget; §3.1 reports the 1--5% sweep that motivates it.
+The 2% point is the canonical operating budget; §3.4 reports the 1--5% sweep that motivates it.
 
 | Library class       | Products  | Warmup evals | Search evals | Total budget (2%) |
 |---------------------|-----------|--------------|--------------|-------------------|

@@ -38,11 +38,14 @@ keywords:
   - Bayesian optimization
 date: today
 abstract: |
-  Hit identification increasingly runs on contract-research combinatorial libraries of $10^{9}$--$10^{13}$ products, far more than any pipeline can score exhaustively, so the practical goal is to recover most of the top-scoring compounds while evaluating only a small fraction of the library.
-  Thompson Sampling addresses this by searching in reagent space: greedy selection exploits the most-similar reagents, and roulette-wheel selection adds exploration through round-robin thermal cycling, but neither adapts its explore/exploit balance to what the search has already learned.
-  We introduce TACTICS, an open Python package with two adaptive selection strategies built on a shared per-component criticality signal: an adaptive roulette-wheel method (TACTICS RWS) that steers and scales heating toward components with unresolved signal, and a Top-Two Thompson Sampling method (TT-TS) that explores reagents in proportion to their posterior uncertainty.
-  Across a reproducible 20-library ROCS benchmark at a 2% evaluation budget, TACTICS recovers more top compounds than the prior art: the best TACTICS method beats the best prior method on all 20 libraries at the top-250 recovery window, and its lead widens as the budget tightens (+7.0% at 1% versus +5.1% at 2%) and grows across the recovery window and with the diversity of the top-N reagents.
-  The advantage traces to how TACTICS spends its budget at the reagent level (targeting the enriched reagents that carry the top compounds and pairing them with high-value partners), and the two selection strategies are practically interchangeable on similarity scoring, which sets up their divergence on structure-based scoring in a companion paper.
+  The advent of ultra-large combinatorial libraries has made hit identification in early-stage drug discovery more challenging.
+  These ultra-large libraries contain $10^{9}$--$10^{13}$ products that are enumerated from a few chemical reactions and a catalogue of reagents.
+  While it is feasible to virtually screen these libraries by scoring every product, doing so is expensive in time and computing resources, and impractical to repeat across multiple discovery campaigns.
+  Thompson Sampling (TS) can recover hit compounds by scoring only a small fraction of the products of the library.
+  TS does this by searching over reagents rather than products, learning each reagent's value from the scores of the products containing it, but existing implementations either select greedily, committing to the reagents that currently look best, or explore blindly on a fixed schedule that ignores what the search has learned (Legacy Roulette-Wheel selection).
+  We introduce TACTICS, an open Python package with two adaptive selection methods that instead decide where to explore from evidence gathered during the search, measuring how well the reagents of each reaction component can already be told apart and exploring those still unresolved, one from a reagent's estimated score and the other from the uncertainty in that estimate.
+  We evaluate its performance across 20 one-million-product libraries scored by shape and pharmacophore similarity (OpenEye ROCS), each screened against 109 queries at a 2% evaluation budget, and both methods recover more of a query's top-scoring products than either prior method on all 20 libraries.
+  Their lead over Legacy Roulette-Wheel selection grows as the recovery window widens, from +2.2% over a query's 25 best-scoring products to +5.1% over its best 250, and the advantage over the better prior method on each library grows as fewer compounds are evaluated, reaching +7.0% at a 1% budget.
 ---
 
 {{< include sections/_introduction.qmd >}}
@@ -51,7 +54,7 @@ abstract: |
 
 {{< include sections/_results.qmd >}}
 
-{{< include sections/_discussion.qmd >}}
+{{< include sections/_limitations.qmd >}}
 
 {{< include sections/_conclusion.qmd >}}
 

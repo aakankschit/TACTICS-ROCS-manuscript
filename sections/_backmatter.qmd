@@ -1,15 +1,16 @@
 # Data and code availability
 
-The TACTICS Python package and all benchmark and analysis code are released openly, with the GitHub repository becoming public at submission (https://github.com/aakankschit/TACTICS).
-TODO(ref): confirm public GitHub URL at submission.
-The ROCS benchmark outputs (the `full_benchmark_ema_cats` benchmark covering 20 libraries, all four methods, and 20 replicates) are archived to Zenodo with a DOI at submission.
-TODO(ref): add Zenodo DOI at submission.
-The Supporting Information is provided as a separate document, and the manuscript source in Quarto and the figure-generation scripts are contained in this repository.
+The TACTICS Python package is available on PyPI as [`chem-TACTICS`](https://pypi.org/project/chem-tactics/), and its source can be found at <https://github.com/aakankschit/TACTICS>.
+The repository that holds all of the code and data needed to replicate the results of this study can be found at <https://github.com/aakankschit/TACTICS-ROCS-manuscript>.
+The repository also holds the derived benchmark outputs from which every figure and table in this work is regenerated, together with the manuscript source in Quarto.
+The 20 ROCS libraries and the exhaustive-search scores that define the ground truth were adopted unchanged from Zhao et al., who release them with their publication [@zhao2025].
+Because the benchmark replays those precomputed scores, every result reported here can be reproduced from that data with the scripts provided; generating scores for a new library instead requires ROCS and OMEGA, which are licensed from OpenEye Scientific Software.
+The Supporting Information is provided as a separate document.
 
 # Acknowledgements
 
-Computation was performed on the UCI High-Performance Computing Cluster (HPC3).
-ROCS and other OpenEye software were used under an academic license from OpenEye Scientific (Cadence Molecular Sciences).
+The authors appreciate computing support from the UCI Research Cyberinfrastructure Center, supported in part by NSF Grant CNS-1828779.
+DLM appreciates financial support from the National Institutes of Health (R35GM148236).
 Research reported in this publication was supported by Oncode Accelerator, a Dutch National Growth Fund project under grant number NGFOP2201 (R.L.v.d.B., G.J.P.v.W.).
 
 # References

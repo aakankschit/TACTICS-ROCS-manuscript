@@ -1,54 +1,8 @@
-# Discussion
-
-## 4.1 TACTICS as efficient learning
-
-TACTICS reallocates its exploration using what the search has learned, whereas Legacy RWS explores by a fixed round-robin that heats each reaction component in turn, one per cycle, regardless of the accumulated evidence.
-TACTICS RWS (GMIC with the temperature scale) and TT-TS (posterior disagreement) instead identify the components the search has not yet resolved (those whose reagents remain hard to tell apart, so their GMIC is low) and concentrate exploration there.
-Spending fewer evaluations re-exploring components it has already resolved is the architectural source of the budget-efficiency result (§3.1) and the wide-top-N divergence (§3.3): more of the budget lands where recovery can still be gained.
-
-TACTICS is a technique for prioritizing which compounds to score, and its aim is to spend a fixed evaluation budget where it recovers the most top compounds: the budget that matters when each evaluation is a synthesis or an assay.
-Because it reallocates exploration toward the components whose GMIC signal is still unresolved, its recovery is greater at lower evaluation budgets: the lead over Legacy RWS is largest at the tightest 1% budget (+7.0% versus +5.1% at 2%).
-This is the operative constraint for ultra-large make-on-demand libraries, whose $10^{9}$--$10^{13}$ enumerable products dwarf any synthesizable subset [@warr2022; @grygorenko2020]; reaching the same recovery in fewer evaluations directly lowers the downstream synthesis-and-assay cost [@ash2025; @graff2021].
-
-The advantage over the legacy methods is largest on the two-component libraries.
-On these libraries Legacy RWS decays relative to Legacy Greedy as the top-N window widens, to the point where Legacy Greedy becomes the better of the two legacy methods at wide top-N; on the three-component libraries the same decay appears, but Legacy RWS still outperforms Legacy Greedy across the window.
-In both cases TACTICS consistently matches or outperforms the legacy methods across all libraries and top-N thresholds, and at the wider windows both TACTICS methods outperform both legacy methods.
-
-The two TACTICS selection methods deliver this advantage interchangeably on similarity scoring, so headlining TT-TS needs no per-library method-selection caveat.
-Across the per-library top-N comparison (SI Table S1), TACTICS RWS exceeds TT-TS on only 21 of 200 (library × top-N) cells, with a maximum gap of 0.79% (below practical significance), and the two differ by more than 0.1% on only a single library; every other difference is replicate noise.
-
-## 4.2 Resolving Zhao 2025's wide-top-N pathology
-
-ROCS recovery decays as the top-N window widens because the deeper hits (those admitted only at wider top-N) score lower, carrying more structural differences from the query and therefore a lower ROCS score, and they are built from reagents the search had no reason to sample while it was recovering the top-scoring hits.
-As the window widens and the recovered compounds become more diverse, TACTICS's advantage over Legacy RWS grows: its recovery decays about 1.8× more slowly than Legacy RWS's (a decay of 3.63% for TT-TS against 6.49% for Legacy RWS from top-25 to top-250), and the advantage rises monotonically with the window (+2.19% → +3.53% → +5.05% at top-25 → top-100 → top-250).
-The advantage therefore grows with the number of distinct reagents represented in the top-250 (§3.4).
-
-Legacy RWS does not prioritize exploring some reaction components over others; it explores all of them equally, which costs performance at larger top-N.
-Its symmetric round-robin keeps heating components that are already resolved, wasting exploration at exactly the wide-top-N regime where it should consolidate: the source of its negative gain over Legacy Greedy on two-component libraries (§3.3).
-TACTICS instead redirects exploration to the reaction component that still carries unresolved signal, which is what makes it adaptable to a given query and library.
-
-## 4.3 The recovery gain of TACTICS can be attributed to different mechanisms based on the number of components in a library
-
-TACTICS's advantage over the legacy methods is largest on the two-component libraries, and there it comes from how it pairs reagents rather than which reagents it targets.
-On these libraries each component holds about 1000 reagents, and the top compounds are built from the reagents with clearly the highest mean scores (SI Fig. S3), so a mean-following method already lands its budget on the right reagents.
-Legacy Greedy is therefore the stronger legacy baseline (Legacy RWS decays below it at wide top-N, §3.3), and it funds the enriched reagents as heavily as TACTICS does (§3.5).
-Because allocation cannot separate the two, TACTICS's edge over Legacy Greedy is instead adaptive pairing: its joint Thompson sampling recovers the asymmetric high-mean × low-mean reagent pairs that Greedy skips as it exploits both components toward the top mean (§3.5).
-A sharp mean signal is thus what makes pairing, not targeting, the operative mechanism on two-component libraries.
-
-On the three-component libraries the mechanism is targeting rather than pairing, and the structure of these libraries is what sets it up.
-Each component holds only about 100 reagents, so round-robin exploration reaches every reagent cheaply, and the top-250 value concentrates on a few highly enriched reagents: 57% of it on the 16-or-more tier (SI Fig. S3).
-This structure favours Legacy RWS over Legacy Greedy: the enriched reagents sit only moderately above average in mean score, so mean-following Greedy mis-targets them, whereas Legacy RWS, sampling broadly, still lands on the value-carrying 16-or-more reagents often enough to recover the top compounds and beat Legacy Greedy at every top-N (by +2.6 to +4.3%), which is why the legacy ordering reverses from the two-component case.
-TACTICS finds those reagents through GMIC criticality rather than mean and out-funds both legacies on them (§3.5), and this budget targeting of the value-heavy tier accounts for about half of its advantage.
-The remainder comes from the lower-enrichment tiers, where TACTICS recovers more even though it spends slightly less budget there than Legacy RWS: a recovery gain without a budget gain that we attribute to the same pairing effect demonstrated on two-component libraries, harder to isolate directly in the three-reagent setting (§3.5).
-
-## 4.4 Limitations and future work
+# Limitations and future work
 
 The panel is limited in the libraries it covers.
-It contains no imbalanced ROCS libraries (the warmup-and-selection coupling on highly imbalanced libraries, with large reagent-count ratios, is demonstrated in the companion paper rather than here), and it would be strengthened by testing on larger libraries and on libraries with structures beyond the balanced two- and three-component panels used here.
-
-A second limitation is in how GMIC directs exploration.
-Because the criticality-weighted rotation compares each component's GMIC to the mean GMIC across the components, it always differentiates them, so even when the components are all comparably resolved, TACTICS keeps redirecting exploration by the (then small) differences between them rather than standing down.
-This keeps the routing robust to the absolute scale of the signal, but it also lets exploration be steered by criticality differences that are within noise; a rotation that stands down once every component is confidently resolved is a natural refinement.
+It contains no imbalanced ROCS libraries, those with large reagent-count ratios, and it would be strengthened by testing on larger libraries and on libraries with structures beyond the balanced two- and three-component panels used here.
 
 The main direction for future work is to test these methods on structure-based scoring functions.
-Ligand-based similarity and structure-based scoring produce different scoring landscapes (the additive per-reagent structure that makes reagent means informative here need not hold when the score comes from a structure-based method), so the two regimes warrant separate evaluation, which is the subject of the companion paper.
+The mechanisms reported here rest on a reagent's mean score carrying information about the products it builds, and that property is markedly weaker for docking than for shape-based similarity: the reagents that build the best-docking molecules sit far less distinctly above the rest than their ROCS counterparts do, to the point where an idealised reagent-level search needs orders of magnitude more attempts to reach them [@riley2024].
+Since a mean-driven signal is what both GMIC and the Boltzmann-weighted update depend on, the two scoring regimes warrant separate evaluation rather than an assumption that these results carry across.

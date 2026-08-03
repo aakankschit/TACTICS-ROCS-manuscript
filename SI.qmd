@@ -238,7 +238,7 @@ Recovery is the mean over the library's 109 queries and 20 replicates; the top-2
 
 ![**Per-library recovery against the top-N threshold, two-component libraries.** For each of the ten two-component libraries, the mean recovery (%) over its 109 queries and 20 replicates against the top-N threshold, for all four methods. Both TACTICS methods (red, blue) sit above both legacy methods on every library, and Legacy RWS (purple) decays fastest as the window widens.](figures/perlib_recovery_2comp.png){#fig-perlib-2comp}
 
-![**Per-library recovery against the top-N threshold, three-component libraries.** For each of the ten three-component libraries, the mean recovery (%) over its 109 queries and 20 replicates against the top-N threshold, for all four methods. Legacy Greedy (teal) is typically the weakest, mis-targeting the enriched reagents (§4.3), while Legacy RWS (purple) stays competitive; both TACTICS methods lead.](figures/perlib_recovery_3comp.png){#fig-perlib-3comp}
+![**Per-library recovery against the top-N threshold, three-component libraries.** For each of the ten three-component libraries, the mean recovery (%) over its 109 queries and 20 replicates against the top-N threshold, for all four methods. Legacy Greedy (teal) is typically the weakest, mis-targeting the enriched reagents, while Legacy RWS (purple) stays competitive; both TACTICS methods lead.](figures/perlib_recovery_3comp.png){#fig-perlib-3comp}
 
 # References
 

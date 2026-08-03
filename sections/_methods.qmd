@@ -5,7 +5,7 @@
 TACTICS contains four selection strategies.
 Two are taken from previous work: Legacy Greedy [@klarich2024] and Legacy Roulette Wheel Selection (Legacy RWS) [@zhao2025].
 Two are introduced here: TACTICS Roulette Wheel Selection (TACTICS RWS) and TACTICS Top-Two Thompson Sampling (TACTICS TT-TS).
-The subsections below set out how Thompson Sampling applies to combinatorial chemical libraries, describe the warmup that seeds it, and then give the theory and implementation of each selection strategy.
+The subsections below set out how TS applies to combinatorial chemical libraries, describe the warmup that seeds it, and then give the theory and implementation of each selection strategy.
 
 ### Thompson Sampling: Application to Chemical Combinatorial Libraries
 
@@ -14,7 +14,7 @@ A reaction component is a list of reagents that are combined to form the product
 Consider a library of $C$ reaction components; the product set $\mathcal{L}=\mathcal{R}_1\times\cdots\times\mathcal{R}_C$ with $|\mathcal{L}|=\prod_{c=1}^{C} n_c$, where component $c$ holds $n_c$ reagents.
 A trial picks one reagent from each reaction component, giving a reagent index $i_c$ per component and a selection $\mathbf{r}=(r_{1,i_1},\dots,r_{C,i_C})$, enumerates the product $p$ formed from those reagents, and observes its similarity score $f(p)$.
 A reagent is never scored on its own; its score distribution is built from the scores of the products that contain it (@fig-ts-setup).
-This framework makes Thompson Sampling agnostic to the scoring function used.
+This framework makes TS agnostic to the scoring function used.
 
 Each reagent $r_{c,i}$ (the $i$-th reagent of reaction component $c$) carries a Gaussian belief $\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)$ [@gelman2013] approximating its contribution to the scores of the products that contain it.
 The mean $\mu_{c,i}^{(t)}$ is the current estimate of that contribution and the variance $\sigma_{c,i}^{2(t)}$ its uncertainty, both after $t$ scored products containing the reagent (warmup and search combined).
@@ -26,7 +26,7 @@ $$ \mu_{c,i} = \frac{1}{N_{c,i}}\sum_{p,\,r_{c,i}\in p} f(p), $$ {#eq-additive}
 where $N_{c,i}$ is the total number of products containing reagent $r_{c,i}$.
 Equation @eq-additive is used by Legacy Greedy alone; Legacy RWS and both TACTICS methods replace it with the Boltzmann-weighted mean of @eq-mean-update below [@zhao2025].
 
-Thompson Sampling updates these beliefs by Bayesian inference, so every reagent needs a prior.
+TS updates these beliefs by Bayesian inference, so every reagent needs a prior.
 The warmup routine scores a set of randomly assembled products to establish a baseline score distribution, and each reagent is initialized from the moments of that distribution: the global mean $m_{\mathrm{glob}}$, the global variance $v_{\mathrm{glob}}$, and the global standard deviation $s_{\mathrm{glob}} = \sqrt{v_{\mathrm{glob}}}$, all pooled over every product scored during warmup.
 Two quantities derived from these moments stay fixed for the rest of the search: the observation variance $\sigma_0^2 = v_{\mathrm{glob}}$, which is identical across reagents, and the Boltzmann scale $\sigma_s = s_{\mathrm{glob}}$, which sets how sharply high-scoring products are weighted.
 $$\mu_{c,i}^{(0)} = m_{\mathrm{glob}}, \qquad \sigma_{c,i}^{2(0)} = \sigma_0^2 = v_{\mathrm{glob}}, \qquad W_{c,i}^{(0)} = \exp\big(\mu_{c,i}^{(0)}/\sigma_s\big)$$ {#eq-priors}
@@ -38,7 +38,8 @@ The mean is updated as a Boltzmann-weighted moving average, so higher-scoring pr
 $$\mu_{c,i}^{(t+1)} = \mu_{c,i}^{(t)} + \frac{w}{W_{c,i}^{(t+1)}}\big(x - \mu_{c,i}^{(t)}\big)$$ {#eq-mean-update}
 The variance follows a conjugate update under the fixed observation variance $\sigma_0^2$, shrinking to $v_{\mathrm{glob}}/(N_{c,i}+1)$ once the reagent has appeared in $N_{c,i}$ scored products.
 $$\sigma_{c,i}^{2(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,\sigma_0^2}{\sigma_{c,i}^{2(t)} + \sigma_0^2}$$ {#eq-std-update}
-The variance therefore depends only on how many products a reagent has appeared in, not on their scores, which keeps it comparable across reagents; this is the property the GMIC criticality signal below relies on (SI §S1 gives the full derivation). These beliefs are what the selection strategies below draw from, and they are why a reagent observed in more products carries a narrower belief.
+The variance therefore depends only on how many products a reagent has appeared in, not on their scores, which keeps it comparable across reagents; this is the property the GMIC criticality signal below relies on (SI §S1 gives the full derivation).
+These beliefs are what the selection strategies below draw from, and they are why a reagent observed in more products carries a narrower belief.
 
 ![**The score distributions for each reagent are generated from scoring products that contain it.** Each enumerated product is overlaid on the query molecule and scored by ROCS [@rush2005]. Compounds C1 and C2 share the building block R1-BB1 (purple) but carry different partners, so both of their scores are observations of R1-BB1's score distribution. The scores of every product containing R1-BB1 form the distribution; each time a new product containing R1-BB1 is evaluated, that distribution is updated through @eq-mean-update and @eq-std-update. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TS-ROCS-setup.png){#fig-ts-setup}
 
@@ -67,7 +68,7 @@ On the balanced libraries of this panel, where every component of a library hold
 
 ### Legacy selection strategies
 
-Thompson Sampling selects reagents from sampled scores rather than from the belief means directly.
+TS selects reagents from sampled scores rather than from the belief means directly.
 At each iteration one score is drawn at random from every reagent's current belief: for reagent $r_{c,i}$ with belief $\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)$
 $$ \theta_{c,i} \sim \mathcal{N}(\mu_{c,i},\sigma_{c,i}^2). $$ {#eq-sample}
 Here $\theta_{c,i}$ is a randomly sampled score for reagent $r_{c,i}$, one plausible value of its quality under the current belief, and it is these samples, not the means $\mu_{c,i}$, that the selection strategies act on.
@@ -96,7 +97,7 @@ Both choices (which component is heated and how hot) are therefore made without 
 
 ### Gaussian Mutual Information Criticality (GMIC): choosing which component to explore
 
-The legacy methods explore and exploit every reaction component equally, without accounting for the fact that some components need more exploration than others.
+The legacy methods explore and exploit every reaction component equally, even though some components need more exploration than others.
 GMIC addresses this by measuring how well a component's reagents can already be told apart, so that exploration can be routed to the components that still need it.
 Both TACTICS methods use GMIC for this purpose, and it is computed from the means and variances of all reagent score distributions in a component (@eq-gmic).
 It takes the Gaussian channel-capacity form $\tfrac{1}{2}\ln(1+\mathrm{SNR})$ [@cover2006], with the spread of the reagent means as signal and the mean within-reagent variance as noise.
@@ -181,13 +182,13 @@ TACTICS RWS uses a mean-driven Boltzmann temperature (@eq-tempscale feeding @eq-
 
 ## 2.2 Benchmark design
 
-We benchmarked the two TACTICS strategies against the two legacy method on 20 combinatorial libraries, each scored against 109 query molecules.
+We benchmarked the two TACTICS strategies against the two legacy methods on 20 combinatorial libraries, each scored against 109 query molecules.
 Every product in each library was brute-force scored to define the ground truth, and for each query the $N$ highest-scoring products are the targets to be recovered.
 Recovery is the percentage of those true top-$N$ products that a method evaluates during its search, and we report it at top-$N$ windows from $N = 25$ to $N = 250$.
 
 ### Libraries
 
-To benchmark TACTICS methods against legacy methods we used a benchmark dataset provided by Zhao et al., scored by ROCS similarity [@rush2005; @hawkins2007] queries [@zhao2025].
+To benchmark TACTICS methods against legacy methods we used a benchmark dataset provided by Zhao et al. [@zhao2025], in which every product was scored by ROCS similarity to each query molecule [@rush2005; @hawkins2007].
 The panel varies one structural axis, the reaction component count, comprising 10 two-component and 10 three-component libraries.
 The libraries and their exhaustive-ROCS ground truth were adopted unchanged from Zhao 2025, and the full dataset-generation details (reaction definitions, reagent enumeration, conformer generation, and the 109 exhaustive ROCS searches per library) are given in Zhao et al. [@zhao2025].
 Reaction products were enumerated from the reagent sets with the RDKit cheminformatics toolkit [@rdkit].
@@ -200,9 +201,10 @@ Both library types therefore enumerate exactly 1,000,000 products per library ($
 
 ### Scoring function
 
-Products were scored by ROCS similarity (OpenEye).
-Each query was scored against every product by ROCS [@rush2005; @hawkins2007] (OpenEye), following Zhao 2025 [@zhao2025], and the score is the TanimotoCombo: shape plus color/pharmacophore overlap, each in the range 0--1, for a maximum of 2.0.
-Both the queries and the library products were represented as multiconformer ensembles generated with OMEGA [@hawkins2010], following Zhao 2025.
+The ground-truth scores were computed by Zhao et al., who scored every product in each library against each of the 109 queries with ROCS [@rush2005; @hawkins2007; @zhao2025].
+The score is the TanimotoCombo: shape plus color and pharmacophore overlap, each in the range 0--1, for a maximum of 2.0.
+Both the queries and the library products were represented as multiconformer ensembles generated with OMEGA [@hawkins2010].
+We use those scores unchanged, so no products were rescored in this work.
 
 ### Methods compared
 
@@ -234,7 +236,7 @@ The 2% point is the canonical operating budget; §3.4 reports the 1--5% sweep th
 
 ## 2.3 Statistical analysis
 
-Zhao et al. used uncorrected pairwise t-tests to compare differences in recovery between Legacy RWS and Legacy Greedy (from Klarich et al.) [@zhao2025].
+Zhao et al. used uncorrected paired t-tests to compare differences in recovery between Legacy RWS and Legacy Greedy (from Klarich et al.) [@zhao2025].
 With four methods there are six pairwise comparisons per library, so separate paired t-tests would inflate the family-wise error rate; following Ash et al. [@ash2025] we instead use an omnibus repeated-measures ANOVA with Tukey HSD correction, which controls it.
 
 For each library and top-$N$ window, we compare the four methods with a single repeated-measures ANOVA.

@@ -1,4 +1,4 @@
-# Results
+# Results and Discussion
 
 The aim of the search is to recover the compounds the scoring function would rank highest without scoring the whole library, so every result below is reported as recovery: the percentage of a query's true top-$N$ products that a method evaluates within its budget.
 We report recovery at the top-250 window throughout, because the wider window is what a ligand-based screen is ultimately for.
@@ -26,11 +26,14 @@ On the remaining two the methods are statistically tied rather than TACTICS bein
 
 ## 3.2 TACTICS's lead over Legacy RWS (Zhao 2025) grows with top-N while staying consistently above Legacy Greedy
 
-That leaves the question of how the gain is divided between the three later methods, which turns out to depend on the number of components and on how wide the window is.
-Legacy Greedy was the first Thompson Sampling method applied to combinatorial libraries, so we take its recovery as a common baseline and measure what each later method adds to it.
+That leaves the question of how the gain is divided among the three later methods, which turns out to depend on the number of components and on how wide the window is.
+Legacy Greedy was the first TS method applied to combinatorial libraries, so we take its recovery as a common baseline and measure what each later method adds to it.
 For method $m$, library $L$, and window top-$N$, let $R_m(L,N)$ be mean recovery over the $Q=109$ queries and $R=20$ replicates; the increase in recovery is the gain over Klarich-style standard TS (Legacy Greedy),
 $$ \Delta_m(L,N) = R_m(L,N) - R_{\text{Grdy}}(L,N). $$ {#eq-increase}
 We evaluate @eq-increase per library and method, average across the libraries of a component class, and place all three later methods on this common greedy baseline (SI Fig. S2).
+
+Recovery falls for every method as the window widens, because the compounds admitted at wider top-$N$ score lower: they carry more structural difference from the query, which is exactly what makes them the chemically distinct chemotypes a shape-based screen is looking for, and they are built from reagents the search had no reason to sample while it was recovering the closest analogues.
+Widening the window therefore does not simply add more of the same compounds; it adds the ones that are hardest to reach.
 
 On two-component libraries both TACTICS methods hold a gain of about +5% over Legacy Greedy across the whole window, whereas the Legacy RWS gain falls from +1.6% at top-25 to −0.26% at top-100 and −2.28% at top-250.
 At top-100, the window Zhao et al. reported, Legacy RWS and Legacy Greedy are level, which reproduces their finding that the two methods perform comparably on two-component chemistries [@zhao2025].
@@ -52,7 +55,7 @@ On two-component libraries that advantage holds essentially flat, neither erodin
 On three-component libraries it grows, and grows almost linearly, so TACTICS helps most on exactly the libraries that are hardest to search (SI Fig. S4, SI Fig. S5).
 TACTICS TT-TS and TACTICS RWS match each other's recovery rates across all four panels of @fig-div-combined.
 
-![**Recovery is robust to reagent diversity, and the two TACTICS methods behave equivalently.** Mean top-250 recovery against the number of unique reagents among a library's top-250 compounds (a proxy for reagent diversity); each point is a library, with its ordinary-least-squares fit. Rows are the two TACTICS selection methods, TACTICS TT-TS **(a, b)** and TACTICS RWS **(c, d)**; columns are the two library types, each compared against the higher-recovering legacy method for that type: two-component libraries versus Legacy Greedy **(a, c)** and three-component libraries versus Legacy RWS **(b, d)**. Recovery falls with diversity for every method, but more slowly for TACTICS, so its advantage over the higher-recovering legacy method is sustained on two-component libraries and grows with diversity on three-component libraries. The TACTICS TT-TS and TACTICS RWS rows are near-identical, so the mean-driven and variance-driven exploration levers give the same diversity-robust recovery (§4.1). The per-regime Δ-recovery slopes are in SI Fig. S4 and SI Fig. S5.](figures/diversity/diversity_combined_4panel.png){#fig-div-combined}
+![**Recovery is robust to reagent diversity, and the two TACTICS methods behave equivalently.** Mean top-250 recovery against the number of unique reagents among a library's top-250 compounds (a proxy for reagent diversity); each point is a library, with its ordinary-least-squares fit. Rows are the two TACTICS selection methods, TACTICS TT-TS **(a, b)** and TACTICS RWS **(c, d)**; columns are the two library types, each compared against the higher-recovering legacy method for that type: two-component libraries versus Legacy Greedy **(a, c)** and three-component libraries versus Legacy RWS **(b, d)**. Recovery falls with diversity for every method, but more slowly for TACTICS, so its advantage over the higher-recovering legacy method is sustained on two-component libraries and grows with diversity on three-component libraries. The TACTICS TT-TS and TACTICS RWS rows are near-identical, so the mean-driven and variance-driven exploration levers give the same diversity-robust recovery. The per-regime Δ-recovery slopes are in SI Fig. S4 and SI Fig. S5.](figures/diversity/diversity_combined_4panel.png){#fig-div-combined}
 
 ## 3.4 Lower evaluation budgets widen the TACTICS advantage
 
@@ -69,7 +72,7 @@ That is the regime that matters on an ultra-large library, where the cost of a c
 
 Both TACTICS methods recover more top compounds than both legacy methods at an evaluation budget that is identical for every method, so the advantage must come from which compounds each method chooses to score rather than from how many.
 Two mechanisms could produce it: targeting the reagents that carry many top compounds (adaptive targeting), or building those reagents with stronger partners (adaptive pairing).
-We test both, and find that which one matters depends on the number of components in the library.
+We tested both, and found that which one matters depends on the number of components in the library.
 
 Resolving either mechanism requires a way of saying which reagents are worth finding.
 We define the enrichment of a reagent as the number of times it appears among a query's top-250 compounds, and group the enriched reagents into five tiers: 1, 2--3, 4--7, 8--15, and 16 or more top-250 compounds.
@@ -82,29 +85,29 @@ On three-component libraries the same tiers span only the 63rd to the 94th perce
 Because a three-component library also holds far fewer reagents per component, about 100 against about 1000, its top-250 compounds concentrate on a small set of highly enriched reagents: 57% sit on the 16-or-more tier, against 30% on two-component libraries (SI Fig. S6).
 A method that follows the mean score, such as Legacy Greedy, therefore lands its budget on the right reagents in two-component libraries but misses them in three-component ones, which is why the two library types call for different mechanisms and why we treat them separately below.
 
-### 3.5.1 Two-component libraries: adaptive pairing carries the advantage over Greedy
+### 3.5.1 Two-component libraries: adaptive pairing carries the advantage over Legacy Greedy
 
 Because the enriched reagents of a two-component library sit so high in the mean-score ranking, a greedy method that chases the mean should already be well matched to an additive landscape like ROCS, and yet both TACTICS methods still recover more than Legacy Greedy.
 To find out why, we measured the budget each method gives to every enrichment tier: the fraction of its evaluations that go to building compounds from reagents in that tier, counted over the search phase and summed within the tier (SI Fig. S7).
 Both TACTICS and Legacy Greedy spend more of that budget on the enriched reagents than Legacy RWS does, and their allocations are nearly identical to each other: TACTICS gives the most-enriched reagents about 4 to 5% more of its budget than Legacy RWS does, whereas against Legacy Greedy the difference at every tier is close to zero.
 Legacy Greedy therefore already funds the enriched reagents as heavily as TACTICS, yet TACTICS still recovers about 5% more of each tier's top compounds, most of it in the mid-enrichment tiers (§3.1; SI Fig. S10, and the per-product recovery rate for all four methods in SI Fig. S8, panel a).
-Since the two methods spread their budget across the tiers almost identically, that extra recovery cannot come from how the budget is allocated, which rules out the first of our two mechanisms here.
+Because the two methods spread their budget across the tiers almost identically, that extra recovery cannot come from how the budget is allocated, which rules out the first of our two mechanisms here.
 
 That leaves the second mechanism, which turns on something the per-tier budget cannot capture.
 A top compound is a pair of reagents, and it is recovered only when that exact pair is built and scored, whereas the per-tier budget records only how often each reagent is sampled and not which partner it was built with.
 Two methods can therefore spend the same budget on the same tiers and still build entirely different compounds, and this is where TACTICS and Legacy Greedy part company.
 
 Counting the budget over reagent pairs makes the difference clear: grouping every evaluated pair by the mean-score percentiles of its two reagents (SI Fig. S11), Legacy Greedy concentrates its budget on the corner where both reagents score highly, taking 16.2% more of its budget there than TACTICS does, while TACTICS spends 5.5% more in each of the off-diagonal corners that combine one high-mean reagent with one low-mean partner.
-Those asymmetric pairs are exactly the ones Greedy leaves out, and they are where the recovery difference lies: grouping each top-250 compound by the weaker of its two reagents, the gap in favour of TACTICS runs from 17.6% on the most asymmetric pairs down to 0.7% on the strong--strong pairs that Greedy already builds (SI Fig. S9).
-Greedy exploits both components by pairing reagents with higher mean scores, so it builds the strong--strong pairs as well as TACTICS but skips the asymmetric ones, whereas TACTICS explores one component while exploiting the other, co-selecting the low-mean partners and recovering their compounds.
+Those asymmetric pairs are exactly the ones Legacy Greedy leaves out, and they are where the recovery difference lies: grouping each top-250 compound by the weaker of its two reagents, the gap in favour of TACTICS runs from 17.6% on the most asymmetric pairs down to 0.7% on the strong--strong pairs that Legacy Greedy already builds (SI Fig. S9).
+Legacy Greedy exploits both components by pairing reagents with higher mean scores, so it builds the strong--strong pairs as well as TACTICS but skips the asymmetric ones, whereas TACTICS explores one component while exploiting the other, co-selecting the low-mean partners and recovering their compounds.
 Over the full top-250 this pairing advantage is worth 5.1% more recovery than Legacy Greedy and 7.4% more than Legacy RWS, and both TACTICS methods reproduce it.
 
 ### 3.5.2 Three-component libraries: budget targeting the value-carrying reagents
 
-On three-component libraries the ordering of the two legacy methods reverses, and Legacy RWS recovers more than Legacy Greedy at every top-$N$ window.
+On three-component libraries the ordering of the two legacy methods reverses, and Legacy RWS recovers more than Legacy Greedy at every top-$N$ window, by +2.6 to +4.3%.
 The weaker link between mean score and enrichment described above is what causes this, although the mean does not fail everywhere: the most-enriched reagents still sit around the 94th percentile, and it is the lower tiers, at the 63rd through 85th, where the mean stops separating enriched reagents from ordinary ones.
 Legacy Greedy, which follows the mean score, is therefore pulled away from the enriched reagents and under-recovers even the value-heavy 16-or-more tier (86.5%, against 89.8% for Legacy RWS).
-Legacy RWS targets no component in particular, but because it spreads its sampling broadly it still evaluates the enriched reagents about as often as they appear among the top-250, without needing the mean score to point the way (§4.3 explains why).
+Legacy RWS targets no component in particular, but because it spreads its sampling broadly it still evaluates the enriched reagents about as often as they appear among the top-250, without needing the mean score to point the way.
 
 TACTICS finds those reagents through GMIC criticality instead of the mean score and concentrates its budget on them, giving the 16-or-more tier 4.9% more of its budget than Legacy RWS does and 5.4% more than Legacy Greedy, drawn off the lower tiers (SI Fig. S12).
 Unlike the two-component case, then, the first of our two mechanisms does hold here: TACTICS reallocates its budget toward the reagents that carry the top compounds.
@@ -120,3 +123,24 @@ There TACTICS recovers about 5% more of each tier's top compounds even though it
 Recovering more while sampling less means the evaluations that are spent must land on more productive reagent combinations, and we anticipate that this is the same pairing effect demonstrated on two-component libraries, now acting on the less-enriched reagents; the three-reagent structure of these libraries makes it harder to isolate directly than the two-component pairing of §3.5.1.
 Both of the mechanisms we proposed therefore appear to contribute on three-component libraries, in contrast with the two-component case, where pairing carries the advantage on its own.
 The per-product recovery rates behind these comparisons (SI Fig. S10, SI Fig. S13 panel a) are averages over all 109 queries and the ten libraries of each type, with small across-library error bars, so the tier-by-tier pattern holds broadly rather than resting on a few libraries.
+
+## 3.6 What this means for screening ultra-large libraries
+
+TACTICS reallocates its exploration using what the search has learned, whereas Legacy RWS explores by a fixed round-robin that heats each reaction component in turn, one per cycle, regardless of the accumulated evidence.
+TACTICS RWS (GMIC with the temperature scale) and TT-TS (posterior disagreement) instead identify the components the search has not yet resolved, those whose reagents remain hard to tell apart and whose GMIC is therefore low, and concentrate exploration there.
+Spending fewer evaluations re-exploring components it has already resolved is the architectural source of the budget result of §3.4 and the wide-top-$N$ divergence of §3.2: more of the budget lands where recovery can still be gained.
+
+A sharp mean signal is what makes pairing, not targeting, the operative mechanism on two-component libraries, and its absence is what makes targeting the operative one on three-component libraries.
+
+TACTICS packages the TS implementation of Klarich et al. together with the selection and warmup strategies compared here, so a user can pick among them, or add their own, without rewriting the search [@klarich2024].
+The four strategies in this benchmark run against one shared core and differ only in the selection step, the warmup, and the batch size (§2.1), which is what let us reproduce Klarich's greedy argmax and Zhao's roulette wheel alongside the two methods introduced here and compare all four at an equalized budget.
+The evaluator interface, carried over from Klarich et al., accepts any scoring function that returns one score per product, so a different scorer can be used without changing the selection logic.
+
+Working in reagent space is also what keeps the method practical as libraries grow.
+Because a trial is chosen by picking one reagent from each component, the search never has to enumerate the products it does not score; it keeps one belief for each reagent rather than a record for each product.
+A three-component library built from a thousand reagents per component holds a billion products, but it still presents the search with only three thousand reagents to choose between, comparable to the two thousand in the two-component libraries benchmarked here.
+What changes with library size is how much of the space a given evaluation budget can reach, not the number of choices the method has to make.
+Screens of this kind are already run against commercial make-on-demand collections, by docking [@lyu2019] and by shape-based methods coupled to active learning [@correy2025; @klarich2024]; the libraries used here were kept to a million products so that every product could be scored exhaustively, giving a ground truth against which recovery is measured.
+
+TACTICS is a technique for prioritizing which compounds to score, and its aim is to spend a fixed evaluation budget where it recovers the most top compounds, which is the budget that matters when each evaluation is a synthesis or an assay.
+This is the operative constraint for ultra-large make-on-demand libraries, whose $10^{9}$--$10^{13}$ enumerable products dwarf any synthesizable subset [@warr2022; @grygorenko2020]; reaching the same recovery in fewer evaluations directly lowers the downstream synthesis-and-assay cost [@ash2025; @graff2021].

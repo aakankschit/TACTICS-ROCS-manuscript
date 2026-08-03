@@ -1,0 +1,8 @@
+# Limitations and future work
+
+The panel is limited in the libraries it covers.
+It contains no imbalanced ROCS libraries, those with large reagent-count ratios, and it would be strengthened by testing on larger libraries and on libraries with structures beyond the balanced two- and three-component panels used here.
+
+The main direction for future work is to test these methods on structure-based scoring functions.
+The mechanisms reported here rest on a reagent's mean score carrying information about the products it builds, and that property is markedly weaker for docking than for shape-based similarity: the reagents that build the best-docking molecules sit far less distinctly above the rest than their ROCS counterparts do, to the point where an idealised reagent-level search needs orders of magnitude more attempts to reach them [@riley2024].
+Since a mean-driven signal is what both GMIC and the Boltzmann-weighted update depend on, the two scoring regimes warrant separate evaluation rather than an assumption that these results carry across.

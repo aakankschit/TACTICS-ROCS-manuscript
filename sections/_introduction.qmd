@@ -1,0 +1,104 @@
+# Introduction
+
+## 1.1 Budget-limited hit identification in combinatorial libraries
+
+Hit identification in small-molecule drug discovery has moved beyond screening fixed in-house collections toward exploring much larger spaces of synthesizable molecules [@sadybekov2023].
+Combinatorial libraries are central to that shift because they replace a static screening deck with a reaction-defined product space: a library is a chemical reaction together with a list of candidate reagents for each of its components, and choosing one reagent from every component enumerates a product that comes with a plausible synthetic route [@grygorenko2020].
+Contract research organizations such as Enamine, WuXi AppTec and eMolecules supply libraries of this kind at scale, and advances in automated synthesis and the growing catalogue of purchasable reagents have made their products not only enumerable in silico but orderable and testable [@coley2019; @tom2024; @warr2022].
+Hit identification therefore increasingly means navigating a combinatorial space far larger than can be evaluated exhaustively.
+
+The size of these spaces is usually quoted at the level of aggregate collections, with Enamine REAL, WuXi GalaXi, eMolecules eXplore and DNA-encoded libraries each holding $10^{9}$ to $10^{13}$ possible or make-on-demand products [@sadybekov2023; @goodnow2017; @neumann2023].
+Those headline figures combine many separate reaction-defined libraries rather than describing one uniform product space [@hoffmann2019].
+The unit that matters to a selection algorithm is a single reaction scheme together with the reagents available for it, and even at that level a two- or three-component library can span thousands to hundreds of millions of products, depending on the size of the reagent sets and the filters applied [@grygorenko2020].
+
+Virtual screening (VS) is widely used to identify candidate hit compounds in drug discovery campaigns, and prospective screens of hundreds of millions of molecules have delivered experimentally confirmed ligands [@sadybekov2023; @lyu2019].
+Screens on that scale are demanding but achievable, so the difficulty presented by an ultra-large library is not that scoring every product is impossible, but that even a comparatively cheap scoring function has to be applied to each one of them, which makes the number of products a VS pipeline can afford to score the limiting factor in a campaign [@warr2022; @hoffmann2019].
+While the computing resources needed to screen a library of this size exhaustively can be rented for a single campaign, the expense becomes impractical once such libraries have to be screened repeatedly across many projects.
+Klarich et al. estimate that exhaustively docking a billion molecules on cloud resources costs approximately \$12,000, and that carrying the same calculation out over fifty billion molecules would cost approximately \$600,000, which exceeds the VS budget of most organizations [@klarich2024].
+Zhao et al. arrive at a comparable figure independently, placing the cloud cost of docking a billion molecules at approximately \$10,000 and observing that, although a single screen of that size is manageable within a typical pharmaceutical research budget, screening ten or fifty billion molecules is not [@zhao2025].
+
+Ligand-based screening costs less per compound than docking does, but it is not exempt from the same arithmetic.
+An exhaustive ROCS search of one 234-million-product library consumed 110,208 CPU hours, which is equivalent to 12.5 CPU years [@klarich2024], and generating the multiconformer ensembles that such a search depends on required 457,600 CPU hours and more than 10 TB of storage for a collection of 1.56 billion molecules [@sivula2023].
+Because a fresh search has to be run for every new query molecule and every new target, these costs are incurred again repeatedly with each campaign rather than being paid once.
+Exhaustive screening of an ultra-large library is therefore feasible in principle but difficult to justify in practice, which is what motivates methods that are able to identify hit compounds while scoring far fewer of them.
+
+## 1.2 Searching ultra-large libraries without scoring every product
+
+The methods described in this section all pursue the same goal, which is to identify the products that an exhaustive screen would have ranked highest while evaluating only a small fraction of the library.
+One family of methods evaluates the building blocks before the products are ever assembled.
+V-SYNTHES reduces a combinatorial library to a set of scaffolds each bearing a single synthon (reagent), docks that much smaller collection, and elaborates only the fragments that score well, an approach that reduced an 11-billion-molecule library to 600,000 fragments for the first pass [@sadybekov2022], and the same strategy has since been applied to shape-based searching [@cheng2024].
+The assumption underlying these methods is that the score a fragment receives in isolation predicts the score of the product built from it, and that assumption does not always hold.
+A second family trains a machine-learning surrogate on a small subset that has been scored directly and then uses the surrogate to choose the next subset, repeating the cycle several times [@graff2021; @gentile2020].
+Active learning of this kind evaluates far fewer compounds than an exhaustive run does, but it still requires the entire library to be enumerated, stored on disk, and passed through the model once per cycle, which for a billion molecules amounts to more than a day of inference in each round [@klarich2024; @zhao2025].
+
+Thompson Sampling (TS) avoids both of these costs by searching over reagents rather than over products.
+The products of a combinatorial library are not independent of one another, because they are assembled from a much smaller shared set of reagents, and every product that is scored therefore carries information about each of the reagents used to build it.
+TS makes use of that structure by treating the search as a multi-armed bandit problem in which each reagent is an arm and each scored product is a noisy observation of every reagent it contains [@thompson1933; @russo2018].
+
+The multi-armed bandit problem describes an agent standing before a row of slot machines, each of which pays out at an unknown average rate, who must decide which arm to pull next using only the payouts observed so far.
+Every pull serves two purposes at once, because it both collects a reward and sharpens the agent's estimate of the arm that was pulled, so the agent has to weigh pulling the arm that currently looks best against pulling one whose value is still uncertain.
+That tension between exploiting what is already known and exploring what is not is the explore/exploit trade-off, and it is the quantity that the methods compared in this work each balance in a different way.
+In a combinatorial library the arms are the reagents, a pull consists of choosing one reagent from every reaction component, building the resulting product and scoring it, and the reward is the score that the product receives.
+The formulation is useful here because of the reduction in scale it produces, since the search chooses among the reagents of a library rather than among its products: a three-component library built from a thousand reagents per component holds a billion products but presents the search with only three thousand arms.
+TS addresses the bandit problem by maintaining a probability distribution over each arm's unknown value, drawing one sample from every distribution, and pulling the arm whose sampled value is highest, so that arms which look consistently good are pulled most often while arms whose value remains uncertain continue to be pulled from time to time.
+
+Because the choice is made among reagents, the library never has to be enumerated, and because no surrogate model is involved, nothing has to be retrained when the target or the scoring function changes.
+TS also accepts scores from any evaluator that returns a single number per product and selects a batch of products in each cycle, so that the expensive scoring calls can be run concurrently.
+These properties together make it the most viable of the three approaches for budget-limited combinatorial screening, and we therefore extend the TS family rather than replacing it.
+
+The studies that established TS for combinatorial libraries have all used ligand-based scoring functions to demonstrate its utility [@klarich2024; @zhao2025; @correy2025].
+A ligand-based screen ranks each product by how closely it resembles a query molecule, which is a reference structure carrying the shape and pharmacophore features that the screen is searching for, so a library is screened once for every query.
+ROCS performs this comparison in three dimensions by overlaying multiconformer ensembles of the query and the product and measuring both their steric overlap and the overlap of their pharmacophoric features, reported together as the TanimotoCombo score on a scale from 0 to 2 [@rush2005; @hawkins2007; @hawkins2010].
+Similarity scoring of this kind is the setting in which reagent-space TS has been most thoroughly characterized, and it is the setting in which an exhaustively scored ground truth is available, which is why we work in it here.
+
+Klarich et al. introduced TS to combinatorial VS [@klarich2024].
+Their method maintains a running estimate of each reagent's quality together with the uncertainty in that estimate, a quantity we refer to as the reagent's belief, draws a single sampled score from every reagent's belief at each iteration, and selects the reagent whose sampled score is highest in each component; we refer to this method throughout as Legacy Greedy.
+Performance in this setting is reported as recovery, which is the fraction of the products that an exhaustive search would have ranked highest that a method actually evaluates within its budget, where one evaluation is one product scored.
+Using ROCS as the scoring function, Klarich et al. recovered between 54 and 69 of the top 100 products of a 234-million-product two-component library while evaluating 0.1% of it, and a single TS run took 32 CPU hours against the 110,208 CPU hours that the exhaustive search of the same library required [@klarich2024].
+The approach has since been carried into prospective discovery, where Correy et al. paired shape-based scoring with TS to search 22 billion molecules of the Enamine REAL collection for SARS-CoV-2 macrodomain binders and tested 32 of the selected compounds experimentally [@correy2025].
+
+Because greedy selection commits every draw to the reagent that currently leads, it tends to become confined to one region of chemical space and to miss high-scoring products built from reagents it has stopped sampling.
+Zhao et al. addressed this by replacing the greedy choice with a weighted random draw, so that lower-ranked reagents retain some chance of being selected, and by cycling which reaction component is searched more broadly, one component per cycle in a fixed repeating order known as round-robin selection [@zhao2025].
+We refer to their method as Legacy RWS.
+Across 109 queries run against twenty one-million-product libraries, both methods recovered more than 80% of the top 100 products on average while evaluating 2% of each library, and although the two performed comparably on two-component libraries, Legacy RWS was significantly better on 9 of the 10 three-component ones [@zhao2025].
+Establishing the ground truth for that comparison required 2.18 billion exhaustive ROCS comparisons and more than 30,000 CPU hours, and Zhao et al. released the resulting dataset [@zhao2025].
+We build on their benchmark rather than constructing a new one, because it is one of the few cases in which the exhaustive answer is known for every product of every library, so that recovery can be measured exactly instead of being estimated.
+These two methods are the baselines throughout this work.
+
+Both of the prior methods therefore already recover most of the top 100 products while evaluating only a small percentage of a library, and the open question is consequently no longer whether searching in reagent space works.
+The question that remains is how much further recovery can be raised at a fixed evaluation budget, and that is the objective of this work.
+Where recovery is measured matters as much as how high it is.
+Prior work reports recovery over the top 100 products of a query, whereas the purpose of a shape-based screen is to reach chemically distinct scaffolds that share the query's shape and pharmacophore rather than to enumerate its close analogues [@rush2005].
+Such scaffold-hopping compounds are by construction less similar to the query than its analogues are, and they therefore rank below them, so a narrow window rewards a method mainly for recovering analogues and the distinct chemotypes that motivate the screen enter the target set only as the window is widened.
+We consequently report recovery over a range of top-$N$ windows, where a window is the set of the $N$ best-scoring products of a query, extending out to $N = 250$, and we treat the wider windows as both the more demanding and the more relevant measure.
+
+## 1.3 Exploration is fixed rather than learned
+
+Neither prior method changes how it explores as the search accumulates evidence.
+Legacy Greedy does not explore by construction, since every draw goes to the reagent whose sampled score is highest.
+Legacy RWS does explore, but on a fixed schedule, because the round-robin rotation steps through the components in order and the choice therefore never depends on what the search has already learned about them.
+A component whose reagents have separated cleanly by score is therefore searched just as broadly as one whose reagents remain indistinguishable, and evaluations are spent where there is little left to learn.
+An adaptive method would instead measure, at each point in the search, which components it has already resolved, and direct the exploration that remains toward the ones it has not.
+
+Whether that adaptivity makes a difference depends on the operating point at which a method is measured.
+At a generous evaluation budget and a narrow recovery window, the products being sought are the closest analogues of the query, they are built from the reagents that any method identifies first, and the methods are consequently difficult to tell apart.
+The differences between them emerge at the operating points that make screening hard, which are the wider recovery windows described above and the tighter budgets that an ultra-large library imposes.
+Because prior work reports recovery at a single narrow window and a single budget, we resolve it across windows from top-25 to top-250 and across evaluation budgets ranging from 1 to 5% of the library.
+
+Comparing methods across a whole benchmark also requires controlling how many statistical comparisons are made.
+Klarich et al. used t-tests with a Bonferroni correction applied across the comparisons made within a single figure, and Zhao et al. used paired t-tests within each library without any correction across libraries or methods [@klarich2024; @zhao2025].
+With four methods there are six pairwise comparisons in each library and twenty libraries in the panel, so testing every pair separately would inflate the family-wise error rate.
+We therefore follow the benchmark-comparison framework of Ash et al. [@ash2025], running every method at an identical evaluation budget and controlling family-wise error across the comparisons made within each library (§2.3).
+
+## 1.4 TACTICS: exploration that follows the evidence
+
+We introduce TACTICS (Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection), which adapts exploration depending on the state of the search.
+At each cycle it measures, for every reaction component, how well that component's reagents can already be told apart by score, and routes exploration toward the components that are still unresolved.
+We introduce two new adaptive selection methods, release both in an open-source Python package that also implements Legacy Greedy and Legacy RWS, and benchmark the two new methods against those two baselines.
+
+TACTICS RWS keeps the weighted random draw of Legacy RWS but discards its round-robin rotation, choosing the component to explore from the measured signal and adjusting how broadly that component is searched as the signal changes.
+TACTICS TT-TS explores on a different principle: it draws two plausible values for each component rather than one and reads disagreement between them as evidence that the component is unresolved, so exploration is directed at the reagents whose quality is least certain.
+One method is therefore driven by a reagent's estimated score and the other by the uncertainty in that estimate, and because they share their routing and differ only in this lever, comparing them isolates the effect of the exploration mechanism itself.
+
+We benchmark both new methods against Legacy Greedy and Legacy RWS on the 20 libraries of Zhao et al. described above, 10 of them built from two reaction components and 10 from three, each holding exactly one million products and screened against 109 query molecules [@zhao2025].
+Beyond measuring how much recovery the adaptive methods add, we investigate at the level of individual reagents which mechanisms drive that advantage, and whether the two library types call on the same ones, since they differ in how well a reagent's average score predicts the quality of the products built from it.

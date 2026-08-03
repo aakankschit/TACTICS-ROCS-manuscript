@@ -1472,6 +1472,116 @@ def _(fig_to_pdf_bytes, mo, plt, zhao_mixed_delta):
 @app.cell
 def _(mo):
     mo.md(r"""
+    ### Combined §3.4 figure — one 2×2 for both TACTICS methods (@fig-div-combined)
+
+    The two best-legacy-per-regime pairwise figures above, stacked into a single
+    2×2: row = TACTICS selection method (TT-TS top, RWS bottom), column = library
+    arity (and hence the best legacy baseline for that arity). Axis limits are
+    shared down each column so the two rows are directly comparable — the point of
+    the figure is that TT-TS and RWS land on the same scatter. This is the figure
+    the manuscript now carries in §3.4; the four separate panels above remain the
+    per-method views. Headless twin: `combined_4panel()` in
+    `code/diversity_topn.py` → `figures/diversity/diversity_combined_4panel.{pdf,png}`.
+    """)
+    return
+
+
+@app.cell
+def _(np, pl, plt, stats, zhao_data_250):
+    """Combined 2×2 diversity figure: TT-TS (top row) and TACTICS RWS (bottom row)."""
+    _BEST_COMB = {  # n_components -> (method, color, label)
+        2: ("Legacy Standard-Greedy", "#76B7B2", "Legacy Greedy (Klarich 2024 TS)"),
+        3: ("Legacy Enhanced-RWS", "#B07AA1", "Legacy RWS (Zhao 2025)"),
+    }
+    _COMBINED_ROWS = [  # (challenger, color, label)
+        ("TACTICS Enhanced-TT-TS (GMIC)", "#E45756", "TACTICS TT-TS (GMIC)"),
+        ("TACTICS Enhanced-RWS (GMIC)", "#4C78A8", "TACTICS RWS (GMIC)"),
+    ]
+    _PANEL_LETTERS = [["a", "b"], ["c", "d"]]
+
+    def zhao_combined_4panel():
+        _fig, _axes = plt.subplots(2, 2, figsize=(18, 16), facecolor="white")
+        for _ri, (_ch_m, _ch_c, _ch_l) in enumerate(_COMBINED_ROWS):
+            for _pi, _nc in enumerate([2, 3]):
+                _baseline, _bsc, _bsl = _BEST_COMB[_nc]
+                _ax = _axes[_ri, _pi]
+                _ax.set_facecolor("white")
+                _panel = zhao_data_250.filter(pl.col("n_components") == _nc)
+                _nl = _panel.filter(pl.col("method") == _ch_m).height
+                _ch = _panel.filter(pl.col("method") == _ch_m).sort("library_id")
+                _bs = _panel.filter(pl.col("method") == _baseline).sort("library_id")
+                for _row in _ch.join(_bs, on=["library_id"], suffix="_bs").iter_rows(named=True):
+                    _ax.annotate("", xy=(_row["mean_diversity"], _row["mean_rec"] * 100),
+                                 xytext=(_row["mean_diversity"], _row["mean_rec_bs"] * 100),
+                                 arrowprops=dict(arrowstyle="-|>", color="#333333", alpha=0.65,
+                                                 lw=1.4, shrinkA=5, shrinkB=5, mutation_scale=20),
+                                 zorder=2.5)
+                for _m, _c, _s in ((_ch_m, _ch_c, _ch_l), (_baseline, _bsc, _bsl)):
+                    _md = _panel.filter(pl.col("method") == _m).sort("library_id")
+                    if len(_md) < 2:
+                        continue
+                    _x = _md["mean_diversity"].to_numpy()
+                    _y = _md["mean_rec"].to_numpy() * 100
+                    _sl, _ic, _r, _p, _se = stats.linregress(_x, _y)
+                    _xf = np.linspace(_x.min(), _x.max(), 50)
+                    _ax.scatter(_x, _y, color=_c, marker="o", s=110, alpha=0.85, edgecolor="black",
+                                linewidth=0.7, zorder=3,
+                                label=f"{_s} (n={len(_x)}, slope={_sl:+.3f}, R²={_r**2:.2f})")
+                    _ax.plot(_xf, _sl * _xf + _ic, color=_c, linewidth=2.5, alpha=0.7, zorder=2)
+                _ax.set_xlabel("Total unique reagents in top-250", fontsize=13, color="black")
+                _ax.set_ylabel("Mean Top-250 Recovery (%)", fontsize=13, color="black")
+                _ax.set_title(f"({_PANEL_LETTERS[_ri][_pi]}) {_nc}-Component ROCS Libraries "
+                              f"(n={_nl}) — vs {_bsl.split(' (')[0]}",
+                              fontsize=13, fontweight="bold", color="black")
+                _ax.tick_params(colors="black", labelsize=12)
+                _ax.grid(alpha=0.3, color="grey", zorder=1)
+                for _sp in _ax.spines.values():
+                    _sp.set_color("black")
+                _ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=1, fontsize=11,
+                           facecolor="white", edgecolor="black", labelcolor="black", framealpha=0.95)
+
+        # Shared limits down each column so the two method rows are visually comparable.
+        for _col in range(2):
+            _col_axes = [_axes[0, _col], _axes[1, _col]]
+            _xlims = [_a.get_xlim() for _a in _col_axes]
+            _ylims = [_a.get_ylim() for _a in _col_axes]
+            _xlo, _xhi = min(_l[0] for _l in _xlims), max(_l[1] for _l in _xlims)
+            _ylo, _yhi = min(_l[0] for _l in _ylims), max(_l[1] for _l in _ylims)
+            for _a in _col_axes:
+                _a.set_xlim(_xlo, _xhi)
+                _a.set_ylim(_ylo, _yhi)
+
+        _fig.suptitle("Top-250 Recovery vs Library Diversity — TACTICS TT-TS (top row) and "
+                      "TACTICS RWS (bottom row) vs best legacy per regime",
+                      fontsize=15, fontweight="bold", color="black", y=0.965)
+        _fig.subplots_adjust(left=0.08, right=0.97, top=0.91, bottom=0.10,
+                             wspace=0.18, hspace=0.34)
+        # Rotated row headers naming the TACTICS selection method for each row.
+        for _ri, (_unused, _ch_c, _ch_l) in enumerate(_COMBINED_ROWS):
+            _pos = _axes[_ri, 0].get_position()
+            _fig.text(0.022, 0.5 * (_pos.y0 + _pos.y1), _ch_l, rotation=90, va="center",
+                      ha="center", fontsize=16, fontweight="bold", color=_ch_c)
+        return _fig
+
+    return (zhao_combined_4panel,)
+
+
+@app.cell
+def _(fig_to_pdf_bytes, mo, plt, zhao_combined_4panel):
+    """§3.4 MAIN — combined 2×2, TT-TS over TACTICS RWS vs best legacy (@fig-div-combined)."""
+    _fig = zhao_combined_4panel()
+    mo.vstack([
+        plt.gcf(),
+        mo.download(data=fig_to_pdf_bytes(_fig),
+                    filename="diversity_combined_4panel.pdf",
+                    mimetype="application/pdf", label="Download as PDF"),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     ## Uniform-baseline top-250 diversity plots (SI §S2)
 
     TACTICS vs a single legacy method across both arities, for each legacy method.
@@ -2526,6 +2636,236 @@ def _(fig_to_pdf_bytes, mo, pl, plt, sens_delta_agg, sens_per_method):
         mo.download(
             data=fig_to_pdf_bytes(_fig),
             filename="sensitivity_rocs.pdf",
+            mimetype="application/pdf",
+            label="Download as PDF",
+        ),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Split budget views — recovery lines (main text) and Δ bars (SI)
+
+    The 2×2 grid above is now split in the manuscript: the recovery lines are
+    @fig-budget in §3.1 and the best-TACTICS − best-Legacy Δ bars moved to the SI.
+    Both are drawn at the paper-wide **top-250** window (the cells above use
+    top-100); the dropdown below switches between top-250 and the top-100
+    companion. Headless twin:
+    `python code/budget_sensitivity.py [--top-n 250|100] [--panels lines|bars]`
+    → `figures/Sensitivity_plots_ROCS_{lines,bars}.{pdf,png}`.
+    """)
+    return
+
+
+@app.cell
+def _(pl, project_root):
+    """Budget parquets at both recovery windows (top-250 main text, top-100 companion)."""
+    _frames = []
+    for _b in (1, 2, 3, 4, 5):
+        _path = project_root / f"outputs/full_benchmark_{_b}pct/analysis/recovery_summary.parquet"
+        if not _path.exists():
+            continue
+        _frames.append(
+            pl.read_parquet(_path)
+            .filter(pl.col("top_n").is_in([100, 250]))
+            .with_columns(pl.lit(_b).alias("budget_pct"))
+        )
+    sensitivity_data_windows = pl.concat(_frames)
+    return (sensitivity_data_windows,)
+
+
+@app.cell
+def _(pl, sensitivity_data_windows):
+    """ROCS per-method and Δ aggregates per (top_n, n_comp, method, budget).
+
+    Same pipeline as the top-100 cells above — per-library mean over
+    queries × replicates, then mean ± SE across the ten libraries of each
+    component count — but carrying `top_n` through so both windows are available.
+    Mirrors `load()` in `code/budget_sensitivity.py`.
+    """
+    _SHORT = {
+        "TACTICS Enhanced-TT-TS (GMIC)": "TT-TS",
+        "TACTICS Enhanced-RWS (GMIC)":   "T-RWS",
+        "Legacy Enhanced-RWS":           "L-RWS",
+        "Legacy Standard-Greedy":        "L-Grdy",
+    }
+    _NCOMP = {
+        "rxn101": 2, "rxn102a": 2, "rxn108b": 2, "rxn111b": 2, "rxn114b": 2,
+        "rxn203": 2, "rxn205": 2, "rxn206": 2, "rxn207": 2, "rxn208": 2,
+        "amide-suzuki": 3, "betti": 3, "dobener": 3, "groebke-blackburn-bienayme": 3,
+        "mannich": 3, "niementowski": 3, "orru": 3, "passerini": 3, "petasis": 3, "poparov": 3,
+    }
+
+    _df = (
+        sensitivity_data_windows
+        .filter(pl.col("method").is_in(list(_SHORT)) & pl.col("library_id").is_in(set(_NCOMP)))
+        .with_columns([
+            pl.col("method").replace_strict(_SHORT).alias("m"),
+            pl.col("library_id").replace_strict(_NCOMP).cast(pl.Int64).alias("n_comp"),
+        ])
+    )
+    _per_lib = (
+        _df.group_by(["top_n", "library_id", "n_comp", "m", "budget_pct"])
+        .agg(pl.col("recovery_frac").mean().alias("rec"))
+    )
+    sens_per_method_win = (
+        _per_lib.group_by(["top_n", "n_comp", "m", "budget_pct"])
+        .agg([
+            pl.col("rec").mean().alias("mean_rec"),
+            pl.col("rec").std().alias("std_rec"),
+            pl.col("rec").count().alias("n_libs"),
+        ])
+        .with_columns((pl.col("std_rec") / pl.col("n_libs").sqrt()).alias("se_rec"))
+    )
+    _wide = _per_lib.pivot(
+        values="rec", index=["top_n", "library_id", "n_comp", "budget_pct"], on="m"
+    )
+    _delta_per_lib = _wide.with_columns([
+        pl.max_horizontal(["TT-TS", "T-RWS"]).alias("best_T"),
+        pl.max_horizontal(["L-RWS", "L-Grdy"]).alias("best_L"),
+    ]).with_columns(((pl.col("best_T") - pl.col("best_L")) * 100).alias("delta_pp"))
+    sens_delta_agg_win = (
+        _delta_per_lib.group_by(["top_n", "n_comp", "budget_pct"])
+        .agg([
+            pl.col("delta_pp").mean().alias("mean_delta"),
+            pl.col("delta_pp").std().alias("std_delta"),
+            pl.col("delta_pp").count().alias("n_libs"),
+        ])
+        .with_columns((pl.col("std_delta") / pl.col("n_libs").sqrt()).alias("se_delta"))
+        .sort(["top_n", "n_comp", "budget_pct"])
+    )
+    return sens_delta_agg_win, sens_per_method_win
+
+
+@app.cell
+def _(pl, plt):
+    """Lines-only and bars-only budget figures (mirrors render_lines / render_bars)."""
+    _ORDER = ["TT-TS", "T-RWS", "L-RWS", "L-Grdy"]
+    _LABELS = {
+        "TT-TS": "TACTICS TT-TS (GMIC)", "T-RWS": "TACTICS RWS (GMIC)",
+        "L-RWS": "Legacy Enhanced-RWS", "L-Grdy": "Legacy Standard-Greedy",
+    }
+    _COLORS = {"TT-TS": "#E45756", "T-RWS": "#4C78A8", "L-RWS": "#B07AA1", "L-Grdy": "#76B7B2"}
+    _MARKERS = {"TT-TS": "D", "T-RWS": "o", "L-RWS": "^", "L-Grdy": "s"}
+    _N = len(_ORDER)
+    _DODGE = {_m: (_i - (_N - 1) / 2) * (0.28 / (_N - 1)) for _i, _m in enumerate(_ORDER)}
+
+    def budget_lines_fig(per_method, top_n):
+        """Main-text 1×2: per-method recovery vs budget, 2-component | 3-component."""
+        _fig, _axes = plt.subplots(1, 2, figsize=(14, 5), facecolor="white", sharex=True)
+        for _col, _nc in enumerate([2, 3]):
+            _ax = _axes[_col]
+            _ax.set_facecolor("white")
+            _sm = per_method.filter((pl.col("top_n") == top_n) & (pl.col("n_comp") == _nc))
+            _nl = int(_sm["n_libs"][0]) if _sm.height else 0
+            for _m in _ORDER:
+                _md = _sm.filter(pl.col("m") == _m).sort("budget_pct")
+                if _md.height == 0:
+                    continue
+                _x = _md["budget_pct"].to_numpy() + _DODGE[_m]
+                _y = _md["mean_rec"].to_numpy() * 100
+                _se = _md["se_rec"].to_numpy() * 100
+                _ax.errorbar(_x, _y, yerr=1.96 * _se, color=_COLORS[_m], marker=_MARKERS[_m],
+                             markersize=7, linewidth=2, capsize=4, capthick=1.2,
+                             label=_LABELS[_m], zorder=3)
+            _ax.set_ylabel(f"Mean Top-{top_n} Recovery (%)", fontsize=12, color="black")
+            _ax.set_title(f"ROCS {_nc}-Component (n = {_nl} libraries)",
+                          fontsize=13, fontweight="bold", color="black")
+            _ax.set_xlabel("Library Fraction (%)", fontsize=12, color="black")
+            _ax.set_xticks([1, 2, 3, 4, 5])
+            _ax.grid(alpha=0.3, color="grey", zorder=1)
+            _ax.tick_params(colors="black", labelsize=11)
+            for _sp in _ax.spines.values():
+                _sp.set_color("black")
+        _h, _l = _axes[0].get_legend_handles_labels()
+        _fig.legend(_h, _l, loc="lower center", ncol=5, fontsize=11, facecolor="white",
+                    edgecolor="black", labelcolor="black", bbox_to_anchor=(0.5, -0.08))
+        _fig.suptitle(f"Budget Sensitivity — ROCS Libraries (Top-{top_n} Recovery)",
+                      fontsize=14, fontweight="bold", color="black", y=1.00)
+        _fig.tight_layout(rect=[0, 0.02, 1, 0.96])
+        return _fig
+
+    def budget_bars_fig(delta_agg, top_n):
+        """SI 1×2: Δ(best-TACTICS − best-Legacy) vs budget, 2-component | 3-component."""
+        _da = delta_agg.filter(pl.col("top_n") == top_n)
+        _dm = _da["mean_delta"].to_numpy()
+        _dse = _da["se_delta"].fill_null(0.0).to_numpy()
+        _hi = float((_dm + 1.96 * _dse).max())
+        _lo = float(min((_dm - 1.96 * _dse).min(), 0.0))
+        _span = _hi - _lo
+        _ylim = (_lo - 0.10 * _span, _hi + 0.20 * _span)
+
+        _fig, _axes = plt.subplots(1, 2, figsize=(14, 5), facecolor="white", sharex=True)
+        for _col, _nc in enumerate([2, 3]):
+            _ax = _axes[_col]
+            _ax.set_facecolor("white")
+            _sd = _da.filter(pl.col("n_comp") == _nc).sort("budget_pct")
+            _x = _sd["budget_pct"].to_numpy()
+            _y = _sd["mean_delta"].to_numpy()
+            _se = _sd["se_delta"].to_numpy()
+            _ax.bar(_x, _y, yerr=1.96 * _se, color="#4C78A8", alpha=0.85, edgecolor="black",
+                    linewidth=0.8, capsize=5, error_kw={"linewidth": 1.2, "color": "black"},
+                    zorder=3)
+            _ax.axhline(0, color="black", linewidth=0.8, zorder=2)
+            _ax.set_xlabel("Library Fraction (%)", fontsize=12, color="black")
+            _ax.set_ylabel("Δ Best-TACTICS − Best-Legacy (%)", fontsize=12, color="black")
+            _ax.set_xticks([1, 2, 3, 4, 5])
+            _ax.set_ylim(_ylim)
+            _ax.set_title(f"ROCS {_nc}-Component", fontsize=13, fontweight="bold", color="black")
+            _ax.grid(axis="y", alpha=0.3, color="grey", zorder=1)
+            _ax.tick_params(colors="black", labelsize=11)
+            for _sp in _ax.spines.values():
+                _sp.set_color("black")
+            for _xi, _yi in zip(_x, _y):
+                _ax.text(_xi, _yi + 0.15, f"{_yi:+.2f}", ha="center", va="bottom",
+                         fontsize=10, color="black", fontweight="bold")
+        _fig.suptitle(f"Budget Sensitivity — Best-TACTICS − Best-Legacy (Top-{top_n} Recovery)",
+                      fontsize=14, fontweight="bold", color="black", y=1.00)
+        _fig.tight_layout(rect=[0, 0, 1, 0.96])
+        return _fig
+
+    return budget_bars_fig, budget_lines_fig
+
+
+@app.cell
+def _(mo):
+    """Recovery window for the two split budget figures."""
+    budget_window = mo.ui.dropdown(
+        options={"top-250 (main text)": 250, "top-100 (SI companion)": 100},
+        value="top-250 (main text)",
+        label="Budget-sensitivity recovery window",
+    )
+    budget_window
+    return (budget_window,)
+
+
+@app.cell
+def _(budget_lines_fig, budget_window, fig_to_pdf_bytes, mo, plt, sens_per_method_win):
+    """§3.1 MAIN — recovery vs budget, lines only (@fig-budget)."""
+    _fig = budget_lines_fig(sens_per_method_win, budget_window.value)
+    mo.vstack([
+        plt.gcf(),
+        mo.download(
+            data=fig_to_pdf_bytes(_fig),
+            filename=f"Sensitivity_plots_ROCS_lines_top{budget_window.value}.pdf",
+            mimetype="application/pdf",
+            label="Download as PDF",
+        ),
+    ])
+    return
+
+
+@app.cell
+def _(budget_bars_fig, budget_window, fig_to_pdf_bytes, mo, plt, sens_delta_agg_win):
+    """SI — Δ(best-TACTICS − best-Legacy) vs budget, bars only."""
+    _fig = budget_bars_fig(sens_delta_agg_win, budget_window.value)
+    mo.vstack([
+        plt.gcf(),
+        mo.download(
+            data=fig_to_pdf_bytes(_fig),
+            filename=f"Sensitivity_plots_ROCS_bars_top{budget_window.value}.pdf",
             mimetype="application/pdf",
             label="Download as PDF",
         ),

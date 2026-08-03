@@ -330,6 +330,92 @@ for ch, chc, chl, ptitle, pstem, dtitle, dstem in MIXED:
     mixed_pairwise(ch, chc, chl, ptitle, pstem)
     mixed_delta(ch, chc, chl, dtitle, dstem)
 
+
+# ---------------------------------------------------------------------------
+# COMBINED §3.4 figure: the two mixed_pairwise figures stacked into one 2x2.
+# Row = TACTICS selection method (TT-TS, RWS), column = library arity (and hence
+# the best legacy baseline for that arity). Axis limits are shared down each
+# column so the two rows are directly comparable — the point of the figure is
+# that TT-TS and RWS land on the same scatter.
+COMBINED_ROWS = [  # (challenger, color, label)
+    ("TACTICS Enhanced-TT-TS (GMIC)", "#E45756", "TACTICS TT-TS (GMIC)"),
+    ("TACTICS Enhanced-RWS (GMIC)", "#4C78A8", "TACTICS RWS (GMIC)"),
+]
+PANEL_LETTERS = [["a", "b"], ["c", "d"]]
+
+
+def combined_4panel(stem):
+    fig, axes = plt.subplots(2, 2, figsize=(18, 16), facecolor="white")
+    for row_idx, (challenger, ch_color, ch_label) in enumerate(COMBINED_ROWS):
+        for panel_idx, nc in enumerate([2, 3]):
+            baseline, bs_color, bs_label = BEST[nc]
+            ax = axes[row_idx, panel_idx]
+            ax.set_facecolor("white")
+            panel = zhao_data.filter(pl.col("n_components") == nc)
+            n_libs = panel.filter(pl.col("method") == challenger).height
+            ch_libs = panel.filter(pl.col("method") == challenger).sort("library_id")
+            bs_libs = panel.filter(pl.col("method") == baseline).sort("library_id")
+            paired = ch_libs.join(bs_libs, on=["library_id"], suffix="_bs")
+            for row in paired.iter_rows(named=True):
+                ax.annotate("", xy=(row["mean_diversity"], row["mean_rec"] * 100),
+                            xytext=(row["mean_diversity"], row["mean_rec_bs"] * 100),
+                            arrowprops=dict(arrowstyle="-|>", color="#333333", alpha=0.65,
+                                            lw=1.4, shrinkA=5, shrinkB=5, mutation_scale=20),
+                            zorder=2.5)
+            for method, color, short in ((challenger, ch_color, ch_label),
+                                         (baseline, bs_color, bs_label)):
+                md = panel.filter(pl.col("method") == method).sort("library_id")
+                if len(md) < 2:
+                    continue
+                x = md["mean_diversity"].to_numpy()
+                y = md["mean_rec"].to_numpy() * 100
+                slope, intercept, r, p, se = stats.linregress(x, y)
+                xf = np.linspace(x.min(), x.max(), 50)
+                ax.scatter(x, y, color=color, marker="o", s=110, alpha=0.85,
+                           edgecolor="black", linewidth=0.7, zorder=3,
+                           label=f"{short} (n={len(x)}, slope={slope:+.3f}, R²={r**2:.2f})")
+                ax.plot(xf, slope * xf + intercept, color=color, linewidth=2.5,
+                        alpha=0.7, zorder=2)
+                if method == challenger:
+                    _slopes.append((stem, f"({PANEL_LETTERS[row_idx][panel_idx]}) {ch_label} "
+                                          f"{nc}-comp", slope, r**2))
+            ax.set_xlabel(f"Total unique reagents in top-{TOPN}", fontsize=13, color="black")
+            ax.set_ylabel(f"Mean Top-{TOPN} Recovery (%)", fontsize=13, color="black")
+            ax.set_title(f"({PANEL_LETTERS[row_idx][panel_idx]}) {nc}-Component ROCS Libraries "
+                         f"(n={n_libs}) — vs {bs_label.split(' (')[0]}",
+                         fontsize=13, fontweight="bold", color="black")
+            ax.tick_params(colors="black", labelsize=12)
+            ax.grid(alpha=0.3, color="grey", zorder=1)
+            for sp in ax.spines.values():
+                sp.set_color("black")
+            ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=1, fontsize=11,
+                      facecolor="white", edgecolor="black", labelcolor="black", framealpha=0.95)
+
+    # Shared limits down each column so the two method rows are visually comparable.
+    for col in range(2):
+        col_axes = [axes[0, col], axes[1, col]]
+        xlims = [a.get_xlim() for a in col_axes]
+        ylims = [a.get_ylim() for a in col_axes]
+        xlo, xhi = min(l[0] for l in xlims), max(l[1] for l in xlims)
+        ylo, yhi = min(l[0] for l in ylims), max(l[1] for l in ylims)
+        for a in col_axes:
+            a.set_xlim(xlo, xhi)
+            a.set_ylim(ylo, yhi)
+
+    fig.suptitle(f"Top-{TOPN} Recovery vs Library Diversity — TACTICS TT-TS (top row) and "
+                 f"TACTICS RWS (bottom row) vs best legacy per regime",
+                 fontsize=15, fontweight="bold", color="black", y=0.965)
+    fig.subplots_adjust(left=0.08, right=0.97, top=0.91, bottom=0.10, wspace=0.18, hspace=0.34)
+    # Rotated row headers naming the TACTICS selection method for each row.
+    for row_idx, (_ch, ch_color, ch_label) in enumerate(COMBINED_ROWS):
+        pos = axes[row_idx, 0].get_position()
+        fig.text(0.022, 0.5 * (pos.y0 + pos.y1), ch_label, rotation=90, va="center",
+                 ha="center", fontsize=16, fontweight="bold", color=ch_color)
+    _save(fig, stem)
+
+
+combined_4panel("diversity_combined_4panel")
+
 print(f"\n=== Δ-slope / R² at top-{TOPN} (for outline captions) ===")
 for rec in _slopes:
     if len(rec) == 4:

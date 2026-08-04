@@ -20,11 +20,11 @@ The per-library differences and their significance are in SI Table S1, and the a
 Which legacy method is hardest to beat depends on the library type, and that difference shapes everything that follows.
 On two-component libraries the result is clean: both TACTICS methods significantly outperform both legacy methods on all ten libraries at every window.
 On three-component libraries Legacy RWS is the tougher baseline, and TACTICS TT-TS overtakes it on a growing share of libraries as the window widens, reaching 8 of 10 at top-250.
-On the remaining two the methods are statistically tied rather than TACTICS being behind, so TACTICS is never worse than Legacy RWS on any three-component library, and 18 of the 20 in the panel show a significant TT-TS advantage over it.
+On the remaining two the methods are statistically tied rather than TACTICS being behind, so TACTICS is never worse than Legacy RWS on any three-component library, and 18 of the 20 in the panel show a significant TT-TS advantage over it (per-library recovery and significance in SI Table S1).
 
 ![**Recovery across the top-N range.** Aggregate recovery against the top-N window for all four methods over the 20 ROCS libraries: both TACTICS methods recover more top compounds than both legacy methods at every window, and the advantage over Legacy RWS widens as the window grows.](figures/topn_recovery.png){#fig-recovery-topn}
 
-## 3.2 TACTICS's lead over Legacy RWS (Zhao 2025) grows with top-N while staying consistently above Legacy Greedy
+## 3.2 TACTICS's lead over Legacy RWS (Zhao et al.) grows with top-N while staying consistently above Legacy Greedy
 
 That leaves the question of how the gain is divided among the three later methods, which turns out to depend on the number of components and on how wide the window is.
 Legacy Greedy was the first TS method applied to combinatorial libraries, so we take its recovery as a common baseline and measure what each later method adds to it.
@@ -70,6 +70,8 @@ That is the regime that matters on an ultra-large library, where the cost of a c
 
 ## 3.5 TACTICS targets the enriched reagents and pairs them better
 
+This section is an in-depth analysis of why the adaptive methods recover more, carried out at the level of individual reagents and resting largely on the supporting figures; readers concerned mainly with what the methods deliver in practice can continue from §3.6.
+
 Both TACTICS methods recover more top compounds than both legacy methods at an evaluation budget that is identical for every method, so the advantage must come from which compounds each method chooses to score rather than from how many.
 Two mechanisms could produce it: targeting the reagents that carry many top compounds (adaptive targeting), or building those reagents with stronger partners (adaptive pairing).
 We tested both, and found that which one matters depends on the number of components in the library.
@@ -82,7 +84,7 @@ The mean percentile of a tier is then the average percentile of the reagents in 
 The two library types differ sharply on this measure.
 On two-component libraries every tier of enriched reagents ranks high by mean score, from the 81st percentile for the least-enriched tier up to the 99.6th for the most-enriched, so a reagent's mean score alone identifies the enriched ones.
 On three-component libraries the same tiers span only the 63rd to the 94th percentile, so the mean score separates enriched from ordinary reagents much less cleanly.
-Because a three-component library also holds far fewer reagents per component, about 100 against about 1000, its top-250 compounds concentrate on a small set of highly enriched reagents: 57% sit on the 16-or-more tier, against 30% on two-component libraries (SI Fig. S6).
+Because a three-component library also holds far fewer reagents per component, 100 against 1000, its top-250 compounds concentrate on a small set of highly enriched reagents: 57% sit on the 16-or-more tier, against 30% on two-component libraries (SI Fig. S6).
 A method that follows the mean score, such as Legacy Greedy, therefore lands its budget on the right reagents in two-component libraries but misses them in three-component ones, which is why the two library types call for different mechanisms and why we treat them separately below.
 
 ### 3.5.1 Two-component libraries: adaptive pairing carries the advantage over Legacy Greedy

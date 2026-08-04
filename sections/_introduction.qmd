@@ -4,15 +4,16 @@
 
 Hit identification in small-molecule drug discovery has moved beyond screening fixed in-house collections toward exploring much larger spaces of synthesizable molecules [@sadybekov2023].
 Combinatorial libraries are central to that shift because they replace a static screening deck with a reaction-defined product space: a library is a chemical reaction together with a list of candidate reagents for each of its components, and choosing one reagent from every component enumerates a product that comes with a plausible synthetic route [@grygorenko2020].
-Contract research organizations such as Enamine, WuXi AppTec and eMolecules supply libraries of this kind at scale, and advances in automated synthesis and the growing catalogue of purchasable reagents have made their products not only enumerable in silico but orderable and testable [@coley2019; @tom2024; @warr2022].
-Hit identification therefore increasingly means navigating a combinatorial space far larger than can be evaluated exhaustively.
+Contract research organizations such as Enamine, WuXi AppTec and eMolecules supply libraries of this kind at scale, and advances in automated synthesis and the growing catalogue of procurable reagents have made their products not only enumerable in silico but orderable and testable [@coley2019; @tom2024; @warr2022].
+Hit identification therefore increasingly means navigating a combinatorial space far larger than can reasonably be evaluated in full.
 
-The size of these spaces is usually quoted at the level of aggregate collections, with Enamine REAL, WuXi GalaXi, eMolecules eXplore and DNA-encoded libraries each holding $10^{9}$ to $10^{13}$ possible or make-on-demand products [@sadybekov2023; @goodnow2017; @neumann2023].
+The size of these spaces is usually quoted at the level of aggregate collections, with the flagship offerings of those organizations, together with DNA-encoded libraries, each holding $10^{9}$ to $10^{13}$ possible or make-on-demand products [@sadybekov2023; @goodnow2017; @neumann2023].
 Those headline figures combine many separate reaction-defined libraries rather than describing one uniform product space [@hoffmann2019].
 The unit that matters to a selection algorithm is a single reaction scheme together with the reagents available for it, and even at that level a two- or three-component library can span thousands to hundreds of millions of products, depending on the size of the reagent sets and the filters applied [@grygorenko2020].
 
 Virtual screening (VS) is widely used to identify candidate hit compounds in drug discovery campaigns, and prospective screens of hundreds of millions of molecules have delivered experimentally confirmed ligands [@sadybekov2023; @lyu2019].
-Screens on that scale are demanding but achievable, so the difficulty presented by an ultra-large library is not that scoring every product is impossible, but that even a comparatively cheap scoring function has to be applied to each one of them, which makes the number of products a VS pipeline can afford to score the limiting factor in a campaign [@warr2022; @hoffmann2019].
+Screens on that scale are demanding but achievable, so the difficulty presented by an ultra-large library is not that scoring every product is impossible.
+It is that the scoring function, however cheap, has to be applied to every one of them, which makes the number of products a VS pipeline can afford to score the limiting factor in a campaign [@warr2022; @hoffmann2019].
 While the computing resources needed to screen a library of this size exhaustively can be rented for a single campaign, the expense becomes impractical once such libraries have to be screened repeatedly across many projects.
 Klarich et al. estimate that exhaustively docking a billion molecules on cloud resources costs approximately \$12,000, and that carrying the same calculation out over fifty billion molecules would cost approximately \$600,000, which exceeds the VS budget of most organizations [@klarich2024].
 Zhao et al. arrive at a comparable figure independently, placing the cloud cost of docking a billion molecules at approximately \$10,000 and observing that, although a single screen of that size is manageable within a typical pharmaceutical research budget, screening ten or fifty billion molecules is not [@zhao2025].
@@ -27,9 +28,9 @@ Exhaustive screening of an ultra-large library is therefore feasible in principl
 The methods described in this section all pursue the same goal, which is to identify the products that an exhaustive screen would have ranked highest while evaluating only a small fraction of the library.
 One family of methods evaluates the building blocks before the products are ever assembled.
 V-SYNTHES reduces a combinatorial library to a set of scaffolds each bearing a single synthon (reagent), docks that much smaller collection, and elaborates only the fragments that score well, an approach that reduced an 11-billion-molecule library to 600,000 fragments for the first pass [@sadybekov2022], and the same strategy has since been applied to shape-based searching [@cheng2024].
-The assumption underlying these methods is that the score a fragment receives in isolation predicts the score of the product built from it, and that assumption does not always hold.
+The assumption underlying these methods is that the score a fragment receives in isolation predicts the score of the product built from it, which does not always hold: fragments docked on their own frequently do not reproduce the pose they adopt within the complete molecule [@klarich2024].
 A second family trains a machine-learning surrogate on a small subset that has been scored directly and then uses the surrogate to choose the next subset, repeating the cycle several times [@graff2021; @gentile2020].
-Active learning of this kind evaluates far fewer compounds than an exhaustive run does, but it still requires the entire library to be enumerated, stored on disk, and passed through the model once per cycle, which for a billion molecules amounts to more than a day of inference in each round [@klarich2024; @zhao2025].
+Active learning of this kind evaluates far fewer compounds than an exhaustive run does, but it still requires the entire library to be fully enumerated, stored on disk, and passed through the model once per cycle, which for a billion molecules amounts to more than a day of inference in each round [@klarich2024; @zhao2025].
 
 Thompson Sampling (TS) avoids both of these costs by searching over reagents rather than over products.
 The products of a combinatorial library are not independent of one another, because they are assembled from a much smaller shared set of reagents, and every product that is scored therefore carries information about each of the reagents used to build it.
@@ -47,19 +48,22 @@ TS also accepts scores from any evaluator that returns a single number per produ
 These properties together make it the most viable of the three approaches for budget-limited combinatorial screening, and we therefore extend the TS family rather than replacing it.
 
 The studies that established TS for combinatorial libraries have all used ligand-based scoring functions to demonstrate its utility [@klarich2024; @zhao2025; @correy2025].
-A ligand-based screen ranks each product by how closely it resembles a query molecule, which is a reference structure carrying the shape and pharmacophore features that the screen is searching for, so a library is screened once for every query.
+A ligand-based screen ranks each product by how closely it resembles a query molecule, which is a reference structure carrying the shape and pharmacophore features sought by the screen.
+Because each query represents a distinct reference pattern, the full library must be screened separately against every query.
 ROCS performs this comparison in three dimensions by overlaying multiconformer ensembles of the query and the product and measuring both their steric overlap and the overlap of their pharmacophoric features, reported together as the TanimotoCombo score on a scale from 0 to 2 [@rush2005; @hawkins2007; @hawkins2010].
 Similarity scoring of this kind is the setting in which reagent-space TS has been most thoroughly characterized, and it is the setting in which an exhaustively scored ground truth is available, which is why we work in it here.
 
 Klarich et al. introduced TS to combinatorial VS [@klarich2024].
-Their method maintains a running estimate of each reagent's quality together with the uncertainty in that estimate, a quantity we refer to as the reagent's belief, draws a single sampled score from every reagent's belief at each iteration, and selects the reagent whose sampled score is highest in each component; we refer to this method throughout as Legacy Greedy.
-Performance in this setting is reported as recovery, which is the fraction of the products that an exhaustive search would have ranked highest that a method actually evaluates within its budget, where one evaluation is one product scored.
+Their method maintains a running estimate of each reagent's quality together with the uncertainty in that estimate, a quantity we refer to as the reagent's belief.
+At each iteration it draws a single sampled score from every reagent's belief and selects the reagent whose sampled score is highest in each component.
+We refer to this method throughout as Legacy Greedy.
+Performance in the ligand-based screening setting is reported as recovery, which is the fraction of the products that an exhaustive search would have ranked highest that a method actually evaluates within its budget, where one evaluation is one product scored.
 Using ROCS as the scoring function, Klarich et al. recovered between 54 and 69 of the top 100 products of a 234-million-product two-component library while evaluating 0.1% of it, and a single TS run took 32 CPU hours against the 110,208 CPU hours that the exhaustive search of the same library required [@klarich2024].
 The approach has since been carried into prospective discovery, where Correy et al. paired shape-based scoring with TS to search 22 billion molecules of the Enamine REAL collection for SARS-CoV-2 macrodomain binders and tested 32 of the selected compounds experimentally [@correy2025].
 
 Because greedy selection commits every draw to the reagent that currently leads, it tends to become confined to one region of chemical space and to miss high-scoring products built from reagents it has stopped sampling.
 Zhao et al. addressed this by replacing the greedy choice with a weighted random draw, so that lower-ranked reagents retain some chance of being selected, and by cycling which reaction component is searched more broadly, one component per cycle in a fixed repeating order known as round-robin selection [@zhao2025].
-We refer to their method as Legacy RWS.
+We refer to their method as Legacy Roulette-Wheel Selection (Legacy RWS).
 Across 109 queries run against twenty one-million-product libraries, both methods recovered more than 80% of the top 100 products on average while evaluating 2% of each library, and although the two performed comparably on two-component libraries, Legacy RWS was significantly better on 9 of the 10 three-component ones [@zhao2025].
 Establishing the ground truth for that comparison required 2.18 billion exhaustive ROCS comparisons and more than 30,000 CPU hours, and Zhao et al. released the resulting dataset [@zhao2025].
 We build on their benchmark rather than constructing a new one, because it is one of the few cases in which the exhaustive answer is known for every product of every library, so that recovery can be measured exactly instead of being estimated.
@@ -101,4 +105,5 @@ TACTICS TT-TS explores on a different principle: it draws two plausible values f
 One method is therefore driven by a reagent's estimated score and the other by the uncertainty in that estimate, and because they share their routing and differ only in this lever, comparing them isolates the effect of the exploration mechanism itself.
 
 We benchmark both new methods against Legacy Greedy and Legacy RWS on the 20 libraries of Zhao et al. described above, 10 of them built from two reaction components and 10 from three, each holding exactly one million products and screened against 109 query molecules [@zhao2025].
-Beyond measuring how much recovery the adaptive methods add, we investigate at the level of individual reagents which mechanisms drive that advantage, and whether the two library types call on the same ones, since they differ in how well a reagent's average score predicts the quality of the products built from it.
+Beyond measuring how much recovery the adaptive methods add, we investigate at the level of individual reagents which mechanisms drive that advantage.
+We also ask whether the two library types call on the same mechanisms, since they differ in how well a reagent's average score predicts the quality of the products built from it.

@@ -126,13 +126,16 @@ Recovering more while sampling less means the evaluations that are spent must la
 Both of the mechanisms we proposed therefore appear to contribute on three-component libraries, in contrast with the two-component case, where pairing carries the advantage on its own.
 The per-product recovery rates behind these comparisons (SI Fig. S10, SI Fig. S13 panel a) are averages over all 109 queries and the ten libraries of each type, with small across-library error bars, so the tier-by-tier pattern holds broadly rather than resting on a few libraries.
 
-## 3.6 What this means for screening ultra-large libraries
+## 3.6 TACTICS makes screening ultra-large libraries more efficient by optimizing the search
 
 TACTICS reallocates its exploration using what the search has learned, whereas Legacy RWS explores by a fixed round-robin that heats each reaction component in turn, one per cycle, regardless of the accumulated evidence.
 TACTICS RWS (GMIC with the temperature scale) and TT-TS (posterior disagreement) instead identify the components the search has not yet resolved, those whose reagents remain hard to tell apart and whose GMIC is therefore low, and concentrate exploration there.
 Spending fewer evaluations re-exploring components it has already resolved is the architectural source of the budget result of §3.4 and the wide-top-$N$ divergence of §3.2: more of the budget lands where recovery can still be gained.
 
 A sharp mean signal is what makes pairing, not targeting, the operative mechanism on two-component libraries, and its absence is what makes targeting the operative one on three-component libraries.
+The TACTICS methods adapt to both cases and recover more top compounds than the legacy methods in each.
+Because both methods perform similarly under ROCS scoring, either can be used on any library scored the same way, without having to prospectively choose a selection strategy for a specific library.
+This lets a user apply a single selection strategy across every library in a campaign, which matters most in a prospective screen, where no brute-force result exists to indicate which strategy suits the library at hand.
 
 TACTICS packages the TS implementation of Klarich et al. together with the selection and warmup strategies compared here, so a user can pick among them, or add their own, without rewriting the search [@klarich2024].
 The four strategies in this benchmark run against one shared core and differ only in the selection step, the warmup, and the batch size (§2.1), which is what let us reproduce Klarich's greedy argmax and Zhao's roulette wheel alongside the two methods introduced here and compare all four at an equalized budget.
@@ -144,5 +147,5 @@ A three-component library built from a thousand reagents per component holds a b
 What changes with library size is how much of the space a given evaluation budget can reach, not the number of choices the method has to make.
 Screens of this kind are already run against commercial make-on-demand collections, by docking [@lyu2019] and by shape-based methods coupled to active learning [@correy2025; @klarich2024]; the libraries used here were kept to a million products so that every product could be scored exhaustively, giving a ground truth against which recovery is measured.
 
-TACTICS is a technique for prioritizing which compounds to score, and its aim is to spend a fixed evaluation budget where it recovers the most top compounds, which is the budget that matters when each evaluation is a synthesis or an assay.
+TACTICS is a technique for prioritizing which compounds to score, and its aim is to spend a fixed evaluation budget where it recovers the most top compounds, which is the budget that matters when each prioritizing which compounds to test with experimental assays.
 This is the operative constraint for ultra-large make-on-demand libraries, whose $10^{9}$--$10^{13}$ enumerable products dwarf any synthesizable subset [@warr2022; @grygorenko2020]; reaching the same recovery in fewer evaluations directly lowers the downstream synthesis-and-assay cost [@ash2025; @graff2021].

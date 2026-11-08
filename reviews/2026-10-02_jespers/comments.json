@@ -74,7 +74,7 @@
     "file": "manuscript.qmd",
     "line": 2,
     "state": "edited",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "content",
    "status": "applied",
@@ -144,7 +144,7 @@
     "file": "manuscript.qmd",
     "line": 48,
     "state": "edited",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "clarity",
    "status": "applied",
@@ -215,7 +215,7 @@
     "file": "manuscript.qmd",
     "line": 48,
     "state": "edited",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "clarity",
    "status": "applied",
@@ -284,7 +284,7 @@
     "file": "sections/_introduction.qmd",
     "line": 74,
     "state": "same",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "content",
    "status": "applied",
@@ -354,7 +354,7 @@
     "file": "sections/_introduction.qmd",
     "line": 97,
     "state": "moved",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "structure",
    "status": "applied",
@@ -424,7 +424,7 @@
     "file": "sections/_introduction.qmd",
     "line": 99,
     "state": "moved",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "content",
    "status": "applied",
@@ -489,7 +489,7 @@
     "file": "sections/_methods.qmd",
     "line": 60,
     "state": "same",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "structure",
    "status": "declined",
@@ -559,7 +559,7 @@
     "file": "sections/_methods.qmd",
     "line": 122,
     "state": "same",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "wording",
    "status": "applied",
@@ -628,7 +628,7 @@
     "file": "sections/_methods.qmd",
     "line": 157,
     "state": "same",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "praise",
    "status": "noted",
@@ -693,7 +693,7 @@
     "file": "sections/_methods.qmd",
     "line": 213,
     "state": "edited",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "question",
    "status": "applied",
@@ -758,7 +758,7 @@
     "file": "sections/_results.qmd",
     "line": 52,
     "state": "same",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "content",
    "status": "applied",
@@ -831,7 +831,7 @@
     "file": "sections/_results.qmd",
     "line": 76,
     "state": "edited",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "structure",
    "status": "applied",
@@ -902,7 +902,7 @@
     "file": "sections/_limitations.qmd",
     "line": 3,
     "state": "gone",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "structure",
    "status": "applied",
@@ -975,7 +975,7 @@
     "file": "sections/_backmatter.qmd",
     "line": 13,
     "state": "same",
-    "checked": "2026-10-15"
+    "checked": "2026-11-08"
    },
    "kind": "typo",
    "status": "applied",

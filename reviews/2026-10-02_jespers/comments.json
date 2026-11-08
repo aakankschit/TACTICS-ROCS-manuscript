@@ -1,0 +1,976 @@
+{
+ "schema": 1,
+ "round": {
+  "prefix": "WJ3",
+  "reviewer": "Willem Jespers",
+  "initials": "WJ",
+  "round": 3,
+  "received": "2026-10-02",
+  "pdf": "annotated.pdf",
+  "original": "/Users/aakankschitnandkeolyar/Downloads/manuscript_WJ_02-10-2026.pdf",
+  "pdf_sha256": "1721b748adc16cb672f5259f456eedff2d40b2e04a04299c2e4a8355f1138992",
+  "pages": 30,
+  "diff_pdf": false,
+  "matched_against": {
+   "commit": "71659af",
+   "dirty": true,
+   "describe": "the working tree at `71659af` (with uncommitted edits)"
+  },
+  "created": "2026-10-14",
+  "tool": "manuscript-kit 0.1.0"
+ },
+ "comments": [
+  {
+   "id": "WJ3.01",
+   "seq": 1,
+   "page": 1,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "Suggest to  add TACTICS in the title",
+   "quote": "Libraries",
+   "quote_kind": "highlight",
+   "context": "Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries",
+   "replies": [],
+   "rect": [
+    362.1,
+    127.0,
+    428.7,
+    147.9
+   ],
+   "crop": "crops/WJ3.01.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "manuscript.qmd",
+    "line": 2,
+    "end_line": null,
+    "text": "title: \"Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries\"",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "manuscript.qmd",
+      "line": 2,
+      "score": 100.0
+     },
+     {
+      "file": "SI.qmd",
+      "line": 2,
+      "score": 88.0
+     },
+     {
+      "file": "manuscript.qmd",
+      "line": 36,
+      "score": 68.9
+     }
+    ]
+   },
+   "current": {
+    "file": "manuscript.qmd",
+    "line": 2,
+    "state": "edited",
+    "checked": "2026-10-15"
+   },
+   "kind": "content",
+   "status": "applied",
+   "response": "Title now opens with TACTICS: \"TACTICS: An Adaptive Thompson Sampling Approach That Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries\" (SI title and running head to match).",
+   "links": {
+    "repeat_of": "W1 (2026-08-05_jespers.md)",
+    "related": [
+     "WJ3.05"
+    ]
+   },
+   "group": "title-acronym",
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.02",
+   "seq": 2,
+   "page": 1,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "Explain abbreviation",
+   "quote": "TACTICS RWS",
+   "quote_kind": "highlight",
+   "context": "Both measure how well the reagents of each reaction component can already be told apart and explore those still unresolved: TACTICS RWS acts on a reagent’s estimated score through a per-component criticality signal (GMIC), and TACTICS TT-TS acts on the uncertainty in that estimate.",
+   "replies": [],
+   "rect": [
+    393.1,
+    469.7,
+    456.5,
+    483.3
+   ],
+   "crop": "crops/WJ3.02.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "manuscript.qmd",
+    "line": 48,
+    "end_line": null,
+    "text": "  Both measure how well the reagents of each reaction component can already be told apart and explore those still unresolved: TACTICS RWS acts on a reagent's estimated score through a per-component criticality signal (GMIC), and TACTICS TT-TS acts on the uncertainty in that estimate.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "manuscript.qmd",
+      "line": 48,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_conclusion.qmd",
+      "line": 3,
+      "score": 53.3
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 40,
+      "score": 51.0
+     }
+    ]
+   },
+   "current": {
+    "file": "manuscript.qmd",
+    "line": 48,
+    "state": "edited",
+    "checked": "2026-10-15"
+   },
+   "kind": "clarity",
+   "status": "applied",
+   "response": "Abstract now reads \"TACTICS Roulette Wheel Selection (RWS)\" at first mention.",
+   "links": {
+    "related": [
+     "WJ3.03",
+     "R2 (2026-08-03_vandenbroek.md)",
+     "R3 (2026-08-03_vandenbroek.md)"
+    ]
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.03",
+   "seq": 3,
+   "page": 1,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "Explain abbreviation",
+   "quote": "TACTICS TT-TS",
+   "quote_kind": "highlight",
+   "context": "Both measure how well the reagents of each reaction component can already be told apart and explore those still unresolved: TACTICS RWS acts on a reagent’s estimated score through a per-component criticality signal (GMIC), and TACTICS TT-TS acts on the uncertainty in that estimate.",
+   "replies": [],
+   "rect": [
+    369.0,
+    482.6,
+    437.5,
+    496.2
+   ],
+   "crop": "crops/WJ3.03.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "manuscript.qmd",
+    "line": 48,
+    "end_line": null,
+    "text": "  Both measure how well the reagents of each reaction component can already be told apart and explore those still unresolved: TACTICS RWS acts on a reagent's estimated score through a per-component criticality signal (GMIC), and TACTICS TT-TS acts on the uncertainty in that estimate.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "manuscript.qmd",
+      "line": 48,
+      "score": 100.0
+     },
+     {
+      "file": "manuscript.qmd",
+      "line": 51,
+      "score": 58.1
+     },
+     {
+      "file": "sections/_conclusion.qmd",
+      "line": 3,
+      "score": 57.1
+     }
+    ]
+   },
+   "current": {
+    "file": "manuscript.qmd",
+    "line": 48,
+    "state": "edited",
+    "checked": "2026-10-15"
+   },
+   "kind": "clarity",
+   "status": "applied",
+   "response": "Abstract now reads \"TACTICS Top-Two Thompson Sampling (TT-TS)\" at first mention; GMIC stays the only unexpanded mechanism term, to keep the abstract light.",
+   "links": {
+    "related": [
+     "WJ3.02"
+    ]
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.04",
+   "seq": 4,
+   "page": 5,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "This number is also dependent on company purchase budget, so this is not only a consequence of scaffold hopping but also how much compounds get bought in the end.",
+   "quote": "𝑁= 250,",
+   "quote_kind": "highlight",
+   "context": "We therefore report recovery over a range of top-𝑁windows, where a window is the set of the 𝑁best-scoring products of a query, up to 𝑁= 250, and treat the wider windows as the more demanding and more relevant measure.",
+   "replies": [],
+   "rect": [
+    327.5,
+    125.5,
+    371.3,
+    142.1
+   ],
+   "crop": "crops/WJ3.04.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 74,
+    "end_line": null,
+    "text": "We therefore report recovery over a range of top-$N$ windows, where a window is the set of the $N$ best-scoring products of a query, up to $N = 250$, and treat the wider windows as the more demanding and more relevant measure.",
+    "score": 99.2,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 74,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 87,
+      "score": 52.3
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 55,
+      "score": 51.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 74,
+    "state": "same",
+    "checked": "2026-10-15"
+   },
+   "kind": "content",
+   "status": "applied",
+   "response": "Added: \"The ceiling of 250 reflects practice as well as chemistry: a campaign purchases and tests only as many compounds as its budget allows.\"",
+   "links": {
+    "related": [
+     "M15 (2026-09-07_mobley.md)",
+     "W9 (2026-08-05_jespers.md)"
+    ]
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.05",
+   "seq": 5,
+   "page": 5,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "For \"branding\" purposes I think it is not good that TACTICS gets mentioned first at page 5. See also my comment on the title. I would write TACTICS: \"current title\" and then write out the acronym in the abstract.",
+   "quote": "TACTICS",
+   "quote_kind": "highlight",
+   "context": "1.4 TACTICS: exploration that follows the evidence We introduce TACTICS (Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection), which adapts exploration depending on the state of the search.",
+   "replies": [],
+   "rect": [
+    146.4,
+    635.3,
+    187.0,
+    650.2
+   ],
+   "crop": "crops/WJ3.05.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 96,
+    "end_line": null,
+    "text": "We introduce TACTICS (Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection), which adapts exploration depending on the state of the search.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 96,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 94,
+      "score": 81.9
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 7,
+      "score": 61.8
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 97,
+    "state": "moved",
+    "checked": "2026-10-15"
+   },
+   "kind": "structure",
+   "status": "applied",
+   "response": "TACTICS is now spelled out at its first mention in the abstract (Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection) and leads the title, so the name appears on page 1.",
+   "links": {
+    "repeat_of": "W1 (2026-08-05_jespers.md)",
+    "related": [
+     "WJ3.01"
+    ]
+   },
+   "group": "title-acronym",
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.06",
+   "seq": 6,
+   "page": 5,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "I would specifically mention the license here too",
+   "quote": "open-source Python",
+   "quote_kind": "highlight",
+   "context": "We introduce two new adaptive selection methods, release both in an open-source Python package that also implements Legacy Greedy",
+   "replies": [],
+   "rect": [
+    243.1,
+    693.8,
+    333.5,
+    708.7
+   ],
+   "crop": "crops/WJ3.06.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 98,
+    "end_line": null,
+    "text": "We introduce two new adaptive selection methods, release both in an open-source Python package that also implements Legacy Greedy and Legacy RWS, and benchmark the two new methods against those two baselines.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 98,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 7,
+      "score": 57.8
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 41,
+      "score": 56.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 99,
+    "state": "moved",
+    "checked": "2026-10-15"
+   },
+   "kind": "content",
+   "status": "applied",
+   "response": "The package is now described as \"an open-source Python package (MIT License)\".",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.07",
+   "seq": 7,
+   "page": 9,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "so this paragraph does not include anything new? If that is the case you can put it into supplementary methods I think?",
+   "quote": "warmup",
+   "quote_kind": "highlight",
+   "context": "Enhanced warmup The warmup procedure was taken unchanged from Zhao et al.11, who build their trials by stochastic parallel pairing.",
+   "replies": [],
+   "rect": [
+    131.5,
+    158.6,
+    172.3,
+    172.3
+   ],
+   "crop": "crops/WJ3.07.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 60,
+    "end_line": null,
+    "text": "The warmup procedure was taken unchanged from Zhao et al. [@zhao2025], who build their trials by stochastic parallel pairing.",
+    "score": 97.5,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 60,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 58,
+      "score": 76.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 68,
+      "score": 64.6
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 60,
+    "state": "same",
+    "checked": "2026-10-15"
+   },
+   "kind": "structure",
+   "status": "declined",
+   "response": "Kept in Methods. The first half restates Zhao et al.'s procedure, and says so, but the second half is new here: the comparison with the Standard warmup, whose C-fold saving (the lean-warmup equation) sets the warmup budgets in the budget table, and that comparison needs the observation counts the first half defines.",
+   "links": {
+    "related": [
+     "M27 (2026-09-07_mobley.md)",
+     "R25 (2026-08-03_vandenbroek.md)"
+    ]
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "WJ3.08",
+   "seq": 8,
+   "page": 12,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "I think it is pretty obvious this is schematic rather than benchmark data. Better say something like \"A schematic overview of...\" or something",
+   "quote": "schematic rather than benchmark data:",
+   "quote_kind": "highlight",
+   "context": "A schematic rather than benchmark data: per-reagent ROCS score beliefs for the two reaction components of a hypothetical two-component library.",
+   "replies": [],
+   "rect": [
+    125.3,
+    415.9,
+    274.2,
+    429.6
+   ],
+   "crop": "crops/WJ3.08.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 122,
+    "end_line": null,
+    "text": "![**The GMIC shows how well the scores of reagents for a given reaction component can be distinguished.** A schematic rather than benchmark data: per-reagent ROCS score beliefs for the two reaction components of a hypothetical two-component library. The three building blocks of component R-1 have well-separated means and narrow distributions, so between-reagent spread dominates within-reagent variance and @eq-gmic returns a high GMIC: the component is solved, and TACTICS exploits it. The two building blocks of component R-2 overlap under broad distributions, so the ratio collapses and GMIC is low: the component is unsolved, and TACTICS directs its exploration there. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TACTICS-GMIC.png){#fig-gmic}",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 122,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 137,
+      "score": 57.4
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 116,
+      "score": 56.7
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 122,
+    "state": "same",
+    "checked": "2026-10-15"
+   },
+   "kind": "wording",
+   "status": "applied",
+   "response": "Caption now opens \"A schematic overview of per-reagent ROCS score beliefs ... of a hypothetical two-component library.\"",
+   "links": {
+    "conflicts": [
+     "M37 (2026-09-07_mobley.md)"
+    ]
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.09",
+   "seq": 9,
+   "page": 14,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "I think the build up from figure 1 to figure 4 is excellent and really helps the readers who might not be into all the equations",
+   "quote": "Figure",
+   "quote_kind": "highlight",
+   "context": "Figure 3. TACTICS RWS uses the GMIC to drive which component is explored and also governs the rate of exploration.",
+   "replies": [],
+   "rect": [
+    82.1,
+    404.0,
+    112.6,
+    417.6
+   ],
+   "crop": "crops/WJ3.09.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 157,
+    "end_line": null,
+    "text": "![**TACTICS RWS uses the GMIC to drive which component is explored and also governs the rate of exploration.** GMIC-weighted rotation (@eq-flex) selects which component to heat and the EMA-smoothed temperature scale (@eq-tempscale) sets how hard. A high-GMIC component (left, R-1) has well-separated reagent beliefs and is exploited, the temperature decreased to sharpen the Boltzmann roulette (@eq-boltzmann) onto the leading reagents, while a low-GMIC component (right, R-2) has overlapping beliefs and is explored, the temperature increased to flatten the roulette across its reagents. One reagent is drawn from each component's roulette, the product is enumerated and scored by ROCS, and every participating reagent's posterior is updated. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TACTICS-RWS-overview.png){#fig-rws-overview}",
+    "score": 86.2,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 157,
+      "score": 92.2
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 130,
+      "score": 59.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 152,
+      "score": 59.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 157,
+    "state": "same",
+    "checked": "2026-10-15"
+   },
+   "kind": "praise",
+   "status": "noted",
+   "response": "",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "WJ3.10",
+   "seq": 10,
+   "page": 17,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "Do we need to state versions of ROCS, OMEGA etc?",
+   "quote": "OMEGA22.",
+   "quote_kind": "highlight",
+   "context": "Both the queries and the library products were represented as multiconformer ensembles generated with OMEGA22.",
+   "replies": [],
+   "rect": [
+    401.3,
+    523.9,
+    436.7,
+    538.8
+   ],
+   "crop": "crops/WJ3.10.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 213,
+    "end_line": null,
+    "text": "Both the queries and the library products were represented as multiconformer ensembles generated with OMEGA [@hawkins2010].",
+    "score": 90.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 213,
+      "score": 96.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 184,
+      "score": 51.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 194,
+      "score": 50.8
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 213,
+    "state": "edited",
+    "checked": "2026-10-15"
+   },
+   "kind": "question",
+   "status": "applied",
+   "response": "Yes, added. The scores come from Zhao et al.'s data, which they computed with ROCS 3.6.2.3 and OMEGA 5.0.1.3; the Scoring function section now gives both versions.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "WJ3.11",
+   "seq": 11,
+   "page": 21,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "I guess this is the slope in figure 6? If that is the case, please write exact numbers in the text",
+   "quote": "We compared TACTICS against whichever legacy method has the higher recovery rate for the library type in question, which is the harder comparison to win: Legacy Greedy on two-component libraries, Legacy RWS on three-component ones (Figure 6).",
+   "quote_kind": "highlight",
+   "context": "We compared TACTICS against whichever legacy method has the higher recovery rate for the library type in question, which is the harder comparison to win: Legacy Greedy on two-component libraries, Legacy RWS on three-component ones (Figure 6).",
+   "replies": [],
+   "rect": [
+    81.6,
+    578.9,
+    529.5,
+    623.0
+   ],
+   "crop": "crops/WJ3.11.png",
+   "crop_size": [
+    1440,
+    284
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 52,
+    "end_line": null,
+    "text": "We compared TACTICS against whichever legacy method has the higher recovery rate for the library type in question, which is the harder comparison to win: Legacy Greedy on two-component libraries, Legacy RWS on three-component ones (@fig-div-combined).",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 52,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 58,
+      "score": 64.1
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 20,
+      "score": 59.9
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 52,
+    "state": "same",
+    "checked": "2026-10-15"
+   },
+   "kind": "content",
+   "status": "applied",
+   "response": "Yes, it is the difference between the TACTICS and legacy slopes in each Fig. 6 panel. The text now gives one value per library type: −0.006% per unique reagent on two-component libraries (the advantage is flat) and +0.089% on three-component libraries; the per-panel slopes stay in the Fig. 6 legends and SI Figs. S4–S5, to keep the Results number count down. This also corrected the text and caption, which had said TACTICS loses recovery more slowly on both library types.",
+   "links": {
+    "related": [
+     "M63 (2026-09-07_mobley.md)",
+     "R38 (2026-08-03_vandenbroek.md)"
+    ],
+    "conflicts": [
+     "Mobley 2026-07-24 'too many in-text numbers' (2026-07-24_mobley.md)"
+    ]
+   },
+   "group": "number-density",
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "WJ3.12",
+   "seq": 12,
+   "page": 23,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "ok fair enough but I would still summarize the main findings in this first paragraph, 2-3 sentences should suffice.\n\nYou could then also decide to move the remainder of this discussion into SI.",
+   "quote": "readers concerned mainly with what the methods deliver in practice can continue from Sec. 3.6.",
+   "quote_kind": "highlight",
+   "context": "3.5 TACTICS targets the enriched reagents and pairs them better This section is an in-depth analysis of why the adaptive methods recover more, carried out at the level of individual reagents and resting largely on the supporting figures; readers concerned mainly with what the methods deliver in practice can continue from Sec. 3.6.",
+   "replies": [],
+   "rect": [
+    82.1,
+    500.2,
+    528.2,
+    529.7
+   ],
+   "crop": "crops/WJ3.12.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 73,
+    "end_line": null,
+    "text": "This section is an in-depth analysis of why the adaptive methods recover more, carried out at the level of individual reagents and resting largely on the supporting figures; readers concerned mainly with what the methods deliver in practice can continue from Sec. 3.6.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 73,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 71,
+      "score": 63.7
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 69,
+      "score": 55.9
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 76,
+    "state": "edited",
+    "checked": "2026-10-15"
+   },
+   "kind": "structure",
+   "status": "applied",
+   "response": "Sec. 3.5 now opens with a three-sentence summary: pairing carries the advantage on two-component libraries, and on three-component libraries budget targeting supplies about half of it, with pairing appearing to supply the rest. The reagent-level detail stays in the main text for now.",
+   "links": {
+    "related": [
+     "R39 (2026-08-03_vandenbroek.md)",
+     "R38 (2026-08-03_vandenbroek.md)",
+     "M63 (2026-09-07_mobley.md)"
+    ]
+   },
+   "group": "number-density",
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "WJ3.13",
+   "seq": 13,
+   "page": 27,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "I am not so fond of this limitation section. I think you can move whatever is said here into Results & Discussion. The future work can go to the conclusions section and that section renamed to Conclusions & Future Prospects",
+   "quote": "The panel is limited in the libraries it covers.",
+   "quote_kind": "highlight",
+   "context": "Limitations and future work The panel is limited in the libraries it covers.",
+   "replies": [],
+   "rect": [
+    87.0,
+    200.0,
+    274.7,
+    214.9
+   ],
+   "crop": "crops/WJ3.13.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_limitations.qmd",
+    "line": 3,
+    "end_line": null,
+    "text": "The panel is limited in the libraries it covers.",
+    "score": 97.9,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_limitations.qmd",
+      "line": 3,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_limitations.qmd",
+      "line": 1,
+      "score": 68.5
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 126,
+      "score": 62.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_limitations.qmd",
+    "line": 3,
+    "state": "gone",
+    "checked": "2026-10-15"
+   },
+   "kind": "structure",
+   "status": "applied",
+   "response": "Limitations section removed. The panel-coverage caveat now sits in Sec. 3.6, next to why the libraries were kept to a million products; the future-work point is one closing sentence of the Conclusion, now titled \"Conclusions and Future Prospects\".",
+   "links": {
+    "related": [
+     "R41 (2026-08-03_vandenbroek.md)"
+    ],
+    "conflicts": [
+     "W10 (2026-08-05_jespers.md)",
+     "M69 (2026-09-07_mobley.md)"
+    ]
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "WJ3.14",
+   "seq": 14,
+   "page": 28,
+   "type": "Highlight",
+   "author": "",
+   "created": "2026-10-04T08:41",
+   "comment": "Name abbreviations are not consistent here",
+   "quote": "DLM",
+   "quote_kind": "highlight",
+   "context": "DLM appreciates financial support from the National Institutes of Health (R35GM148236).",
+   "replies": [],
+   "rect": [
+    239.0,
+    404.6,
+    263.4,
+    419.5
+   ],
+   "crop": "crops/WJ3.14.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_backmatter.qmd",
+    "line": 13,
+    "end_line": null,
+    "text": "DLM appreciates financial support from the National Institutes of Health (R35GM148236).",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_backmatter.qmd",
+      "line": 13,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_backmatter.qmd",
+      "line": 12,
+      "score": 55.3
+     },
+     {
+      "file": "sections/_backmatter.qmd",
+      "line": 8,
+      "score": 51.7
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_backmatter.qmd",
+    "line": 13,
+    "state": "same",
+    "checked": "2026-10-15"
+   },
+   "kind": "typo",
+   "status": "applied",
+   "response": "Initials made consistent: \"DLM\" is now \"D.L.M.\", matching W.J. and R.L.v.d.B.",
+   "links": {},
+   "group": null,
+   "proposal": "{\"file\": \"sections/_backmatter.qmd\", \"line\": 13, \"old\": \"DLM appreciates\", \"new\": \"D.L.M. appreciates\"}",
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-14"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 % ==================================================================
 % ChemRxiv-style single-column preprint look for the TACTICS manuscript.
-% Times body + math (renders the equations cleanly), a Helvetica-like
+% Times body (TeX Gyre Termes), a Helvetica-like
 % sans for accent-coloured headings, a ruled accent title block, and
 % slightly looser line spacing. The target journal (RSC Digital
 % Discovery) requires no template at initial submission, so this is a
@@ -9,15 +9,21 @@
 % Rendered with LuaLaTeX (see _quarto.yml: pdf-engine: lualatex).
 % ==================================================================
 
-% --- Fonts: Times body+math; Helvetica-like sans for headings ------
-\usepackage{mathptmx}
-\usepackage[scaled=0.92]{helvet}
+% --- Fonts: Times body; Helvetica-like sans for headings -----------
+% Quarto's LuaLaTeX template loads unicode-math (and so fontspec, TU
+% encoding). The Type 1 packages mathptmx/helvet define no TU shapes,
+% so under LuaLaTeX every ptm/phv request fell back SILENTLY to Latin
+% Modern Regular: no Times, no sans headings, and no bold or italic
+% anywhere (verified in the PDFs of 2026-08-02 to 09-06). Load the TeX Gyre
+% clones through fontspec instead. Math stays Latin Modern Math.
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}[Scale=0.92]
 
 % --- Render literal Unicode used in the prose ----------------------
-% mathptmx has no Unicode text glyphs for Greek / math symbols, so a
-% bare μ / σ / β / √ / ⁹ in TEXT mode (not inside $...$) is silently
-% dropped under LuaLaTeX. Map each to its proper LaTeX form so the PDF
-% prose matches the HTML. (Display equations use $...$ and are fine.)
+% Written for mathptmx, which had no Unicode text glyphs, so a bare
+% μ / σ / β / √ / ⁹ in TEXT mode was silently dropped. Kept under
+% Termes: mapping each to its math form keeps these symbols in the math
+% font, matching the $...$ equations. (Display equations are fine.)
 \usepackage{newunicodechar}
 \newunicodechar{α}{\ensuremath{\alpha}}
 \newunicodechar{β}{\ensuremath{\beta}}
@@ -60,7 +66,7 @@
 \titleformat{\subsection}
   {\sffamily\normalsize\bfseries\color{accent}}{}{0em}{}
 \titleformat{\subsubsection}
-  {\sffamily\normalsize\itshape\color{accentsoft}}{}{0em}{}
+  {\sffamily\normalsize\bfseries\itshape\color{accentsoft}}{}{0em}{}
 \titlespacing*{\section}{0pt}{1.5\baselineskip}{0.45\baselineskip}
 \titlespacing*{\subsection}{0pt}{1.1\baselineskip}{0.3\baselineskip}
 
@@ -80,7 +86,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{black!60}Adaptive Thompson Sampling for Ligand-Based Methods}
+\fancyhead[L]{\footnotesize\sffamily\color{black!60}TACTICS: Adaptive Thompson Sampling for Ligand-Based Methods}
 \fancyhead[R]{\footnotesize\sffamily\color{black!60}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}

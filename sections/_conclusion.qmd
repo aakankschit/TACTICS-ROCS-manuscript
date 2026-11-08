@@ -1,4 +1,4 @@
-# Conclusion
+# Conclusions and Future Prospects
 
 We introduced TACTICS, a TS framework for ligand-based combinatorial screening whose two adaptive selection methods, TACTICS RWS and TACTICS TT-TS, decide where to explore from the evidence a search has accumulated rather than from a fixed rule, measuring how well the reagents of each reaction component can already be told apart and directing exploration toward the components that remain unresolved.
 Across 20 one-million-product ROCS libraries screened against 109 queries each, both methods recovered more top compounds than Legacy Greedy [@klarich2024] and Legacy RWS [@zhao2025] on every library at the top-250 window, and neither was ever significantly worse than a legacy method on any library.
@@ -9,3 +9,5 @@ On two-component libraries that pairing effect alone is worth 5.1% more recovery
 On similarity scoring the two selection methods proved interchangeable.
 With ligand-based screening either of the selection strategies can be run on any library, without the dilemma of having to select a particular strategy for a prospective search.
 We showed that the TACTICS methods can be relied on to recover more top compounds than the legacy methods, consistently across wider top-$N$ windows, across greater reagent diversity among a query's hits, and across every library in the panel.
+
+The main direction for future work is to test these methods on structure-based scoring such as docking, where a reagent's mean score, the signal that both GMIC and the Boltzmann-weighted update depend on, carries far less information about the reagent's products than it does under shape-based similarity [@riley2024].

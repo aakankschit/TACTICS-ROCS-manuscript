@@ -4,13 +4,15 @@ The TACTICS Python package is available on PyPI as [`chem-TACTICS`](https://pypi
 The repository that holds all of the code and data needed to replicate the results of this study can be found at <https://github.com/aakankschit/TACTICS-ROCS-manuscript>.
 The repository also holds the derived benchmark outputs from which every figure and table in this work is regenerated, together with the manuscript source in Quarto.
 The 20 ROCS libraries and the exhaustive-search scores that define the ground truth were adopted unchanged from Zhao et al., who release them with their publication [@zhao2025].
-Because the benchmark replays those precomputed scores, every result reported here can be reproduced from that data with the scripts provided; generating scores for a new library instead requires ROCS and OMEGA, which are licensed from OpenEye Scientific Software.
+Because the benchmark reuses those precomputed scores, every result reported here can be reproduced from that data with the scripts provided; generating scores for a new library instead requires ROCS and OMEGA, which are licensed from OpenEye Scientific Software.
 The Supporting Information is provided as a separate document.
 
 # Acknowledgements
 
 The authors appreciate computing support from the UCI Research Cyberinfrastructure Center, supported in part by NSF Grant CNS-1828779.
-DLM appreciates financial support from the National Institutes of Health (R35GM148236).
+D.L.M. appreciates financial support from the National Institutes of Health (R35GM148236).
+This work is part of the project Novel Oncological Targets − Inhibiting Cancer via Mutated G Proteins with file number VI.Veni.232.243 (partly) financed by the Dutch Research Council (NWO).
+W.J. is grateful for the opportunities and support afforded by the Sector Plan Pharmaceutical Sciences, implemented in the overarching Sector Plan Beta II and put into action by the Ministry of Education, Culture, and Science (OCW) of The Netherlands.
 Research reported in this publication was supported by Oncode Accelerator, a Dutch National Growth Fund project under grant number NGFOP2201 (R.L.v.d.B., G.J.P.v.W.).
 
 # References

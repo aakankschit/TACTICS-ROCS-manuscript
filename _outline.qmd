@@ -1,5 +1,5 @@
 ---
-title: "Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries"
+title: "TACTICS: An Adaptive Thompson Sampling Approach That Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries"
 subtitle: "Paragraph-level argument map for the ligand-based (ROCS) Paper 1. Refactored from the combined mega-paper outline"
 date: today
 author:

@@ -1,5 +1,5 @@
 ---
-title: "Supporting Information: Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries"
+title: "Supporting Information for TACTICS: An Adaptive Thompson Sampling Approach That Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries"
 author:
   - name: Aakankschit Nandkeolyar
     email: anandkeo@uci.edu
@@ -43,7 +43,7 @@ Figure and table numbers here carry an "S" prefix (Figure S1, Table S1) and are 
 
 # S1. Derivation of the reagent belief update
 
-Each reagent $r_{c,i}$ carries a Gaussian belief $\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)$ over its latent quality, updated as the products containing it are scored (§2.1).
+Each reagent $r_{c,i}$ carries a Gaussian belief $\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)$ over its latent quality, updated as the products containing it are scored (Sec. 2.1).
 The belief has two components governed by different rules: the variance follows a Normal--Normal conjugate update, while the mean is a Boltzmann-weighted running average, the "rich-get-richer" weighting of Zhao et al. [@zhao2025].
 We give the model and both updates here; reagent subscripts are dropped and $t$ indexes the observations folded into a reagent's belief.
 
@@ -51,7 +51,7 @@ We give the model and both updates here; reagent subscripts are dropped and $t$ 
 The warmup phase scores a set of products and pools their scores across all reagents, giving a global mean $m_{\mathrm{glob}}$ and variance $v_{\mathrm{glob}}$, with $s_{\mathrm{glob}}=\sqrt{v_{\mathrm{glob}}}$.
 Every reagent is initialized from these same global moments,
 $$ \mu^{(0)} = m_{\mathrm{glob}}, \qquad \sigma^{2(0)} = \sigma_0^2 = v_{\mathrm{glob}}, $$
-with fixed observation variance $\sigma_0^2 = v_{\mathrm{glob}}$ and Boltzmann scale $\sigma_s = s_{\mathrm{glob}}$.
+with fixed observation variance $\sigma_0^2 = v_{\mathrm{glob}}$ and Boltzmann temperature $T_{\mathrm{glob}} = s_{\mathrm{glob}}$.
 Each reagent's own warmup scores are then folded in through the updates below, so the per-reagent beliefs differentiate from a common starting point using the reagent's own data rather than the prior.
 
 **Variance: Normal--Normal conjugate update.**
@@ -62,27 +62,27 @@ $$ \sigma^{2(N)} = \frac{\sigma_0^2}{N+1} = \frac{v_{\mathrm{glob}}}{N+1} \longr
 The variance thus depends only on how many products a reagent has appeared in, not on their scores: a more-sampled reagent carries a narrower belief.
 
 **Mean: Boltzmann-weighted moving average.**
-The mean is a running weighted average in which each observation $x$ receives weight $w=\exp(x/\sigma_s)$, so higher-scoring products contribute more,
-$$ w = \exp(x/\sigma_s), \qquad W^{(t+1)} = W^{(t)} + w, \qquad \mu^{(t+1)} = \mu^{(t)} + \frac{w}{W^{(t+1)}}\big(x-\mu^{(t)}\big), $$
-with the running weight sum initialized at $W^{(0)}=\exp(\mu^{(0)}/\sigma_s)$ so the prior enters as one pseudo-observation at $m_{\mathrm{glob}}$.
+The mean is a running weighted average in which each observation $x$ receives the Boltzmann weight $w=\exp(-E/T_{\mathrm{glob}})=\exp(x/T_{\mathrm{glob}})$ at $E=-x$, so higher-scoring products contribute more,
+$$ w = \exp(x/T_{\mathrm{glob}}), \qquad W^{(t+1)} = W^{(t)} + w, \qquad \mu^{(t+1)} = \mu^{(t)} + \frac{w}{W^{(t+1)}}\big(x-\mu^{(t)}\big), $$
+with the running weight sum initialized at $W^{(0)}=\exp(\mu^{(0)}/T_{\mathrm{glob}})$ so the prior enters as one pseudo-observation at $m_{\mathrm{glob}}$.
 Unrolling the recursion gives the closed form
-$$ \mu^{(t)} = \frac{W^{(0)}\,m_{\mathrm{glob}} + \sum_{s=1}^{t}\exp(x_s/\sigma_s)\,x_s}{W^{(0)} + \sum_{s=1}^{t}\exp(x_s/\sigma_s)}, $$
+$$ \mu^{(t)} = \frac{W^{(0)}\,m_{\mathrm{glob}} + \sum_{s=1}^{t}\exp(x_s/T_{\mathrm{glob}})\,x_s}{W^{(0)} + \sum_{s=1}^{t}\exp(x_s/T_{\mathrm{glob}})}, $$
 a Boltzmann-weighted mean of the reagent's observed scores.
 When the weights are equal this reduces to the uniform posterior mean of Klarich et al. [@klarich2024]; the exponential weighting is the enhancement of Zhao et al. [@zhao2025], which pulls the estimate toward a reagent's high-scoring products.
-For a minimize objective the weight is $\exp(-x/\sigma_s)$.
+For a minimize objective the score is the energy itself, $E=x$, and the weight is $\exp(-x/T_{\mathrm{glob}})$.
 
 **Belief used by the selection strategies.**
 Each reagent therefore enters the search with a mean set by the Boltzmann-weighted average of its warmup scores and a variance $v_{\mathrm{glob}}/(N+1)$ fixed by its warmup count.
-Because the variance update is conjugate and independent of the score weighting, the posterior variance stays calibrated across reagents, the property the GMIC criticality signal (§2.1) relies on.
+Because the variance update is conjugate and independent of the score weighting, the posterior variance stays calibrated across reagents, the property the GMIC criticality signal (Sec. 2.1) relies on.
 
 # S2. Aggregate recovery gains across the top-N range
 
-The main text reports that the TACTICS advantage widens with top-N (§3.1).
+The main text reports that the TACTICS advantage widens with top-N (Sec. 3.1).
 @fig-perlib shows the aggregate difference in recovery between TACTICS TT-TS and each legacy method across the full top-N range, resolving the same trend the main text summarizes at single windows.
 
 ![Aggregate Δ recovery (TACTICS TT-TS minus Legacy Greedy, and minus Legacy RWS) against the top-N threshold, for **(a)** two-component and **(b)** three-component libraries (20 ROCS libraries, mean ± SE across libraries; stars mark a one-sample t-test, \*\*\* *p* < 0.001, \*\* *p* < 0.01): the TACTICS advantage holds across the whole top-N range and grows with it against Legacy RWS.](figures/rocs_barplots_stats_recovery.png){#fig-perlib}
 
-@fig-improve-greedy places all three later methods on a common Legacy Greedy baseline, the increase-in-recovery view discussed in §3.2.
+@fig-improve-greedy places all three later methods on a common Legacy Greedy baseline, the increase-in-recovery view discussed in Sec. 3.2.
 
 ![**Increase in recovery over Legacy Greedy across the top-N range.** Recovery gain over Legacy Greedy (%) against top-N for Legacy RWS, TACTICS TT-TS, and TACTICS RWS on a common greedy baseline (two-component | three-component). On two-component libraries both TACTICS methods hold a lead of about +5% over Legacy Greedy while Legacy RWS falls below it at wider top-N, so the TACTICS margin over Legacy RWS is large across the window; on three-component libraries all three methods improve over Legacy Greedy and the TACTICS advantage over Legacy RWS emerges mainly at the wider top-N thresholds.](figures/rocs_improvement_over_greedy.png){#fig-improve-greedy}
 
@@ -116,7 +116,7 @@ The budget-tightening trend also holds at top-100: the TACTICS-versus-Legacy-RWS
 
 # S6. Per-library recovery at the 2% budget
 
-@tbl-perlib-recovery gives the full per-library recovery table underlying the aggregate results of §3.1.
+@tbl-perlib-recovery gives the full per-library recovery table underlying the aggregate results of Sec. 3.1.
 Recovery is the mean over 109 queries × 20 replicates at the canonical 2% budget.
 The Δ column is the best-TACTICS method minus the best-Legacy method for each library, with within-library Tukey HSD significance on that pair; the top-100 Δ column repeats the comparison at the narrower window.
 
@@ -180,7 +180,7 @@ The panel comprises 10 two-component and 10 three-component ROCS similarity libr
 
 # S8. Batch-size robustness of the adaptive methods
 
-The two adaptive methods (TACTICS RWS and TACTICS TT-TS) draw a batch of products from the selected component each cycle before updating their beliefs and the criticality signal (§2.1).
+The two adaptive methods (TACTICS RWS and TACTICS TT-TS) draw a batch of products from the selected component each cycle before updating their beliefs and the criticality signal (Sec. 2.1).
 To confirm that this batch size is not a hidden tuning lever, we re-ran the full benchmark at batch sizes of 5, 10, 25, and 50 products per cycle and compared them to the 100 used throughout the main text, on the same 20 ROCS libraries (109 queries, 20 replicates) at the canonical 2% evaluation budget.
 
 Recovery is flat across the tested range (@tbl-batch).
@@ -196,11 +196,11 @@ Batch size is therefore a compute-efficiency choice, since larger batches parall
 | 50 | 83.2 ± 2.0 | 84.0 ± 1.8 |
 | 100 | 83.4 ± 1.9 | 84.1 ± 1.8 |
 
-: Top-250 recovery (%, mean ± 95% CI across the 20 ROCS libraries, matching the error convention of the main-text figures) for the two adaptive methods at five batch sizes, at the 2% evaluation budget. The batch-size means span ≤ 0.4% and lie within each other's confidence intervals, so batch size is not a tuning lever; 100 products per cycle is the value used throughout the main text. Legacy Greedy is intrinsically batch-1, and Legacy RWS uses a fixed 100 products per thermal cycle, so their batch sizes were not varied. {#tbl-batch}
+: Top-250 recovery (%, mean ± 95% CI across the 20 ROCS libraries, matching the error convention of the main-text figures) for the two adaptive methods at five batch sizes, at the 2% evaluation budget. The batch-size means span $\le$ 0.4% and lie within each other's confidence intervals, so batch size is not a tuning lever; 100 products per cycle is the value used throughout the main text. Legacy Greedy is intrinsically batch-1, and Legacy RWS uses a fixed 100 products per thermal cycle, so their batch sizes were not varied. {#tbl-batch}
 
 # S9. Reagent-level mechanism: supporting figures
 
-The main text (§3.5) shows that TACTICS recovers more top compounds by targeting the enriched reagents and building them with strong partners.
+The main text (Sec. 3.5) shows that TACTICS recovers more top compounds by targeting the enriched reagents and building them with strong partners.
 This section collects the supporting figures: the enrichment structure of the two library types, the two-component budget allocation, the per-product recovery rate by enrichment tier for both library types, the recovery gain by pair asymmetry, and the tier-by-tier recovery gain on three-component libraries.
 
 @fig-mech-arity reports how strongly a reagent's mean score reflects its enrichment.
@@ -219,7 +219,7 @@ The three-component panel (@fig-si-recovery-rate, panel b) shows the same per-ti
 
 ![**Recovery by pair asymmetry, two-component libraries.** Each top-250 compound is grouped by the mean-score percentile of the weaker of its two reagents; bars show the difference between each TACTICS method's recovery rate and a legacy method's, averaged over ten libraries (mean ± SD). The gain of TACTICS over Legacy Greedy runs from 17.6% on the most asymmetric high-mean × low-mean pairs down to about zero on the strong--strong pairs Greedy already builds, while the gain over Legacy RWS stays positive throughout. This is the recovery counterpart of the main-text pairing-budget figure.](figures/mechanism/pairing_by_asymmetry.png){#fig-mech-pairing}
 
-@fig-mech-recovery through @fig-mech-recovery-three are the reagent-level mechanism figures behind §3.5.
+@fig-mech-recovery through @fig-mech-recovery-three are the reagent-level mechanism figures behind Sec. 3.5.
 On two-component libraries, TACTICS recovers more of each enrichment tier's products than Legacy Greedy at nearly identical budget (@fig-mech-recovery) because it builds different reagent pairs (@fig-mech-pairmatrix).
 On three-component libraries, TACTICS out-funds both legacy methods on the value-carrying reagents (@fig-mech-budget-3comp), and the resulting recovery gain concentrates on the most-enriched tier (@fig-mech-recovery-three).
 
@@ -233,7 +233,7 @@ On three-component libraries, TACTICS out-funds both legacy methods on the value
 
 # S10. Per-library recovery curves
 
-For readers who want the individual-library data behind the aggregate curves of §3.1 and the per-library recovery of @tbl-perlib-recovery, @fig-perlib-2comp and @fig-perlib-3comp give each library's mean recovery against the top-N threshold for all four methods.
+For readers who want the individual-library data behind the aggregate curves of Sec. 3.1 and the per-library recovery of @tbl-perlib-recovery, @fig-perlib-2comp and @fig-perlib-3comp give each library's mean recovery against the top-N threshold for all four methods.
 Recovery is the mean over the library's 109 queries and 20 replicates; the top-250 endpoints reproduce the values in @tbl-perlib-recovery.
 
 ![**Per-library recovery against the top-N threshold, two-component libraries.** For each of the ten two-component libraries, the mean recovery (%) over its 109 queries and 20 replicates against the top-N threshold, for all four methods. Both TACTICS methods (red, blue) sit above both legacy methods on every library, and Legacy RWS (purple) decays fastest as the window widens.](figures/perlib_recovery_2comp.png){#fig-perlib-2comp}

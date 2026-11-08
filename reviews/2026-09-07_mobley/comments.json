@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "round": {
   "prefix": "DM2",
   "reviewer": "David L. Mobley",
@@ -18,7 +18,9 @@
   },
   "sent": "71659af",
   "created": "2026-10-24",
-  "tool": "manuscript-kit 0.1.0"
+  "tool": "manuscript-kit 0.1.0",
+  "source": "pdf",
+  "send_id": null
  },
  "comments": [
   {
@@ -84,7 +86,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 732
   },
   {
    "id": "DM2.02",
@@ -149,7 +152,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 743
   },
   {
    "id": "DM2.03",
@@ -214,7 +218,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 751
   },
   {
    "id": "DM2.04",
@@ -279,7 +284,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 775
   },
   {
    "id": "DM2.05",
@@ -344,7 +350,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 762
   },
   {
    "id": "DM2.06",
@@ -409,7 +416,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 782
   },
   {
    "id": "DM2.07",
@@ -474,7 +482,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 795
   },
   {
    "id": "DM2.08",
@@ -539,7 +548,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 793
   },
   {
    "id": "DM2.09",
@@ -604,7 +614,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 797
   },
   {
    "id": "DM2.10",
@@ -669,7 +680,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 839
   },
   {
    "id": "DM2.11",
@@ -734,7 +746,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 840
   },
   {
    "id": "DM2.12",
@@ -799,7 +812,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 862
   },
   {
    "id": "DM2.13",
@@ -864,7 +878,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 885
   },
   {
    "id": "DM2.14",
@@ -929,7 +944,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 897
   },
   {
    "id": "DM2.15",
@@ -994,7 +1010,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 911
   },
   {
    "id": "DM2.16",
@@ -1041,7 +1058,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 910
   },
   {
    "id": "DM2.17",
@@ -1092,7 +1110,8 @@
    "flags": [
     "off_page",
     "no_text"
-   ]
+   ],
+   "source_ref": 912
   },
   {
    "id": "DM2.18",
@@ -1157,7 +1176,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 936
   },
   {
    "id": "DM2.19",
@@ -1248,7 +1268,8 @@
    },
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-11-01"
+   "updated": "2026-11-01",
+   "source_ref": 949
   },
   {
    "id": "DM2.20",
@@ -1313,7 +1334,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 947
   },
   {
    "id": "DM2.21",
@@ -1378,7 +1400,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 974
   },
   {
    "id": "DM2.22",
@@ -1443,7 +1466,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 973
   },
   {
    "id": "DM2.23",
@@ -1508,7 +1532,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 990
   },
   {
    "id": "DM2.24",
@@ -1573,7 +1598,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 994
   },
   {
    "id": "DM2.25",
@@ -1638,7 +1664,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 998
   },
   {
    "id": "DM2.26",
@@ -1703,7 +1730,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1026
   },
   {
    "id": "DM2.27",
@@ -1768,7 +1796,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1038
   },
   {
    "id": "DM2.28",
@@ -1833,7 +1862,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1050
   },
   {
    "id": "DM2.29",
@@ -1898,7 +1928,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1146
   },
   {
    "id": "DM2.30",
@@ -1963,7 +1994,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1062
   },
   {
    "id": "DM2.31",
@@ -2028,7 +2060,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1076
   },
   {
    "id": "DM2.32",
@@ -2093,7 +2126,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1086
   },
   {
    "id": "DM2.33",
@@ -2158,7 +2192,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1091
   },
   {
    "id": "DM2.34",
@@ -2223,7 +2258,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1110
   },
   {
    "id": "DM2.35",
@@ -2288,7 +2324,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1122
   },
   {
    "id": "DM2.36",
@@ -2353,7 +2390,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1134
   },
   {
    "id": "DM2.37",
@@ -2418,7 +2456,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1152
   },
   {
    "id": "DM2.38",
@@ -2483,7 +2522,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1153
   },
   {
    "id": "DM2.39",
@@ -2548,7 +2588,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1183
   },
   {
    "id": "DM2.40",
@@ -2613,7 +2654,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1178
   },
   {
    "id": "DM2.41",
@@ -2678,7 +2720,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1184
   },
   {
    "id": "DM2.42",
@@ -2742,7 +2785,8 @@
    "group": null,
    "proposal": null,
    "resolved_in": null,
-   "flags": []
+   "flags": [],
+   "source_ref": 1212
   },
   {
    "id": "DM2.43",
@@ -2807,7 +2851,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1225
   },
   {
    "id": "DM2.44",
@@ -2872,7 +2917,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1237
   },
   {
    "id": "DM2.45",
@@ -2937,7 +2983,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1238
   },
   {
    "id": "DM2.46",
@@ -3002,7 +3049,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1243
   },
   {
    "id": "DM2.47",
@@ -3067,7 +3115,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1273
   },
   {
    "id": "DM2.48",
@@ -3132,7 +3181,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1285
   },
   {
    "id": "DM2.49",
@@ -3197,7 +3247,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1299
   },
   {
    "id": "DM2.50",
@@ -3262,7 +3313,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1302
   },
   {
    "id": "DM2.51",
@@ -3327,7 +3379,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1316
   },
   {
    "id": "DM2.52",
@@ -3392,7 +3445,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1329
   },
   {
    "id": "DM2.53",
@@ -3457,7 +3511,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1341
   },
   {
    "id": "DM2.54",
@@ -3522,7 +3577,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1354
   },
   {
    "id": "DM2.55",
@@ -3587,7 +3643,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1365
   },
   {
    "id": "DM2.56",
@@ -3652,7 +3709,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1372
   },
   {
    "id": "DM2.57",
@@ -3717,7 +3775,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1383
   },
   {
    "id": "DM2.58",
@@ -3782,7 +3841,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1398
   },
   {
    "id": "DM2.59",
@@ -3847,7 +3907,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1413
   },
   {
    "id": "DM2.60",
@@ -3912,7 +3973,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1425
   },
   {
    "id": "DM2.61",
@@ -3977,7 +4039,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1429
   },
   {
    "id": "DM2.62",
@@ -4042,7 +4105,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1451
   },
   {
    "id": "DM2.63",
@@ -4157,7 +4221,8 @@
    },
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-11-01"
+   "updated": "2026-11-01",
+   "source_ref": 1455
   },
   {
    "id": "DM2.64",
@@ -4222,7 +4287,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1459
   },
   {
    "id": "DM2.65",
@@ -4291,7 +4357,8 @@
    "flags": [
     "off_page",
     "duplicate"
-   ]
+   ],
+   "source_ref": 1495
   },
   {
    "id": "DM2.66",
@@ -4356,7 +4423,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1497
   },
   {
    "id": "DM2.67",
@@ -4407,7 +4475,8 @@
    "flags": [
     "off_page",
     "no_text"
-   ]
+   ],
+   "source_ref": 1518
   },
   {
    "id": "DM2.68",
@@ -4454,7 +4523,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24"
+   "updated": "2026-10-24",
+   "source_ref": 1514
   },
   {
    "id": "DM2.69",
@@ -4539,7 +4609,8 @@
    },
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-11-01"
+   "updated": "2026-11-01",
+   "source_ref": 1534
   }
  ]
 }

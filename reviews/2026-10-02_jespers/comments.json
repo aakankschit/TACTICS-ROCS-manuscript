@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "round": {
   "prefix": "WJ3",
   "reviewer": "Willem Jespers",
@@ -17,7 +17,9 @@
    "describe": "the working tree at `71659af` (with uncommitted edits)"
   },
   "created": "2026-10-14",
-  "tool": "manuscript-kit 0.1.0"
+  "tool": "manuscript-kit 0.1.0",
+  "source": "pdf",
+  "send_id": null
  },
  "comments": [
   {
@@ -87,7 +89,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.02",
@@ -157,7 +160,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.03",
@@ -225,7 +229,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.04",
@@ -294,7 +299,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.05",
@@ -363,7 +369,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.06",
@@ -427,7 +434,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.07",
@@ -496,7 +504,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-15"
+   "updated": "2026-10-15",
+   "source_ref": null
   },
   {
    "id": "WJ3.08",
@@ -564,7 +573,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.09",
@@ -628,7 +638,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   },
   {
    "id": "WJ3.10",
@@ -692,7 +703,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-15"
+   "updated": "2026-10-15",
+   "source_ref": null
   },
   {
    "id": "WJ3.11",
@@ -764,7 +776,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-15"
+   "updated": "2026-10-15",
+   "source_ref": null
   },
   {
    "id": "WJ3.12",
@@ -834,7 +847,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-15"
+   "updated": "2026-10-15",
+   "source_ref": null
   },
   {
    "id": "WJ3.13",
@@ -906,7 +920,8 @@
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-15"
+   "updated": "2026-10-15",
+   "source_ref": null
   },
   {
    "id": "WJ3.14",
@@ -970,7 +985,8 @@
    "proposal": "{\"file\": \"sections/_backmatter.qmd\", \"line\": 13, \"old\": \"DLM appreciates\", \"new\": \"D.L.M. appreciates\"}",
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-14"
+   "updated": "2026-10-14",
+   "source_ref": null
   }
  ]
 }

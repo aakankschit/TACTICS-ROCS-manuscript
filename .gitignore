@@ -76,3 +76,6 @@ _afftest.pdf
 
 # Local agent config (holds API keys): never commit
 .codex/
+
+# Scriptorium caches (diff builds, renders)
+.scriptorium/

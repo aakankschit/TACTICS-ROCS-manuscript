@@ -14,7 +14,6 @@ A selection algorithm of the kind studied here searches one such library at a ti
 Virtual screening (VS) is widely used to identify candidate hit compounds in drug discovery campaigns, and prospective screens of hundreds of millions of molecules have delivered experimentally confirmed ligands [@sadybekov2023; @lyu2019].
 Screening at that scale is achievable but expensive, because even a cheap scoring function becomes costly when it has to be applied to every product, and the number of products a VS pipeline can afford to score therefore limits a campaign [@warr2022; @hoffmann2019].
 The computing resources for an exhaustive screen can be rented for a single campaign, but the expense becomes impractical once such libraries have to be screened repeatedly across many projects.
-Exhaustively docking a billion molecules on cloud resources costs about \$10,000 to \$12,000, and at fifty billion molecules the cost reaches about \$600,000, more than the VS budget of most organizations [@klarich2024; @zhao2025].
 
 Ligand-based screening costs less per compound than docking does, but it is not exempt from the same arithmetic.
 An exhaustive ROCS search of one 234-million-product library consumed 110,208 CPU hours, which is equivalent to 12.5 CPU years [@klarich2024], and generating the multiconformer ensembles that such a search depends on required 457,600 CPU hours and more than 10 TB of storage for a collection of 1.56 billion molecules [@sivula2023].
@@ -85,7 +84,7 @@ Whether adapting exploration in this way makes a difference depends on the opera
 At a generous evaluation budget and a narrow recovery window, the products being sought are the closest analogues of the query.
 They are built from the reagents that any method identifies first, so the methods are difficult to tell apart.
 The differences between them emerge at the operating points that make screening hard, which are the wider recovery windows described above and the tighter budgets that an ultra-large library imposes.
-Because prior work reports recovery at a single narrow window and a single budget, we resolve it across windows from top-25 to top-250 and across evaluation budgets ranging from 1 to 5% of the library.
+The benchmark therefore varies both the recovery window and the evaluation budget (Sec. 2.2).
 
 Comparing methods across a whole benchmark also requires care with statistics, because each significance test carries a small chance of a false positive, and across many tests some differences will appear significant by chance alone.
 Klarich et al. used t-tests with a Bonferroni correction, which divides the significance threshold by the number of tests, applied across the comparisons made within a single figure, and Zhao et al. used paired t-tests within each library without any correction across libraries or methods [@klarich2024; @zhao2025].

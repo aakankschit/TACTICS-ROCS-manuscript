@@ -20,7 +20,42 @@
   "created": "2026-10-24",
   "tool": "manuscript-kit 0.1.0",
   "source": "pdf",
-  "send_id": null
+  "send_id": null,
+  "diff": {
+   "pdf": "diff.pdf",
+   "base": "71659af615",
+   "new": "c11e1109a5+dirty",
+   "built": "2026-11-17T19:35:46",
+   "added": 232,
+   "deleted": 218,
+   "documents": {
+    "manuscript": [
+     1,
+     32
+    ],
+    "SI": [
+     33,
+     53
+    ]
+   },
+   "sources": "1220b26a8e18804c",
+   "key": "dd632b55a51bb8fb",
+   "marked": "585be3a5e82b"
+  },
+  "publish": {
+   "diff": {
+    "id": "13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX",
+    "url": "https://drive.google.com/file/d/13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX/view?usp=drivesdk",
+    "stamp": "7276352-1794962328463254385"
+   },
+   "doc": {
+    "id": "1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg",
+    "url": "https://docs.google.com/document/d/1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg/edit?usp=drivesdk"
+   },
+   "published": "2026-11-17T19:38:55",
+   "commit": "c11e1109a5",
+   "key": "2b199b68a8680cdd"
+  }
  },
  "comments": [
   {
@@ -87,7 +122,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 732
+   "source_ref": 732,
+   "diff": {
+    "page": 2,
+    "line": 4,
+    "view": "now",
+    "y": 133.4
+   }
   },
   {
    "id": "DM2.02",
@@ -153,7 +194,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 743
+   "source_ref": 743,
+   "diff": {
+    "page": 2,
+    "line": 12,
+    "view": "now",
+    "y": 257.3
+   }
   },
   {
    "id": "DM2.03",
@@ -219,7 +266,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 751
+   "source_ref": 751,
+   "diff": {
+    "page": 2,
+    "line": 19,
+    "view": "removed",
+    "y": 366.5
+   }
   },
   {
    "id": "DM2.04",
@@ -274,18 +327,24 @@
     "file": "sections/_introduction.qmd",
     "line": 17,
     "state": "edited",
-    "checked": "2026-11-08"
+    "checked": "2026-11-15"
    },
    "kind": null,
-   "status": "partial",
-   "response": "Condensed the two author-by-author docking-cost sentences into one, citing Klarich and Zhao together. The ligand-based cost paragraph is unique to this paper and unchanged. Whether to cut further is part of the Introduction-length decision (Jespers W8); please confirm the condensed sentence.",
+   "status": "applied",
+   "response": "Cut the docking cost sentence, which the docking paper already gives; the cost argument here now rests on the ligand-based (ROCS) figures, which are specific to this paper.",
    "links": {},
    "group": null,
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-10-24",
-   "source_ref": 775
+   "updated": "2026-11-15",
+   "source_ref": 775,
+   "diff": {
+    "page": 2,
+    "line": 26,
+    "view": "removed",
+    "y": 468.9
+   }
   },
   {
    "id": "DM2.05",
@@ -351,7 +410,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 762
+   "source_ref": 762,
+   "diff": {
+    "page": 2,
+    "line": 39,
+    "view": "now",
+    "y": 665.9
+   }
   },
   {
    "id": "DM2.06",
@@ -417,7 +482,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 782
+   "source_ref": 782,
+   "diff": {
+    "page": 3,
+    "line": 27,
+    "view": "now",
+    "y": 487.9
+   }
   },
   {
    "id": "DM2.07",
@@ -483,7 +554,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 795
+   "source_ref": 795,
+   "diff": {
+    "page": 3,
+    "line": 35,
+    "view": "now",
+    "y": 605.0
+   }
   },
   {
    "id": "DM2.08",
@@ -549,7 +626,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 793
+   "source_ref": 793,
+   "diff": {
+    "page": 4,
+    "line": 1,
+    "view": "now",
+    "y": 89.5
+   }
   },
   {
    "id": "DM2.09",
@@ -615,7 +698,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 797
+   "source_ref": 797,
+   "diff": {
+    "page": 4,
+    "line": 4,
+    "view": "now",
+    "y": 133.4
+   }
   },
   {
    "id": "DM2.10",
@@ -681,7 +770,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 839
+   "source_ref": 839,
+   "diff": {
+    "page": 4,
+    "line": 14,
+    "view": "now",
+    "y": 286.5
+   }
   },
   {
    "id": "DM2.11",
@@ -747,7 +842,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 840
+   "source_ref": 840,
+   "diff": {
+    "page": 4,
+    "line": 17,
+    "view": "now",
+    "y": 337.2
+   }
   },
   {
    "id": "DM2.12",
@@ -813,7 +914,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 862
+   "source_ref": 862,
+   "diff": {
+    "page": 4,
+    "line": 23,
+    "view": "now",
+    "y": 425.0
+   }
   },
   {
    "id": "DM2.13",
@@ -879,7 +986,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 885
+   "source_ref": 885,
+   "diff": {
+    "page": 4,
+    "line": 39,
+    "view": "now",
+    "y": 665.9
+   }
   },
   {
    "id": "DM2.14",
@@ -945,7 +1058,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 897
+   "source_ref": 897,
+   "diff": {
+    "page": 5,
+    "line": 10,
+    "view": "removed",
+    "y": 228.0
+   }
   },
   {
    "id": "DM2.15",
@@ -1011,7 +1130,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 911
+   "source_ref": 911,
+   "diff": {
+    "page": 5,
+    "line": 16,
+    "view": "now",
+    "y": 315.8
+   }
   },
   {
    "id": "DM2.16",
@@ -1059,7 +1184,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 910
+   "source_ref": 910,
+   "diff": {
+    "page": 5,
+    "line": 29,
+    "view": "now",
+    "y": 526.5
+   }
   },
   {
    "id": "DM2.17",
@@ -1111,7 +1242,13 @@
     "off_page",
     "no_text"
    ],
-   "source_ref": 912
+   "source_ref": 912,
+   "diff": {
+    "page": 5,
+    "line": 29,
+    "view": "now",
+    "y": 526.5
+   }
   },
   {
    "id": "DM2.18",
@@ -1177,7 +1314,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 936
+   "source_ref": 936,
+   "diff": {
+    "page": 6,
+    "line": 1,
+    "view": "now",
+    "y": 89.5
+   }
   },
   {
    "id": "DM2.19",
@@ -1232,11 +1375,11 @@
     "file": "sections/_introduction.qmd",
     "line": 88,
     "state": "moved",
-    "checked": "2026-11-08"
+    "checked": "2026-11-09"
    },
    "kind": null,
-   "status": "open",
-   "response": "",
+   "status": "applied",
+   "response": "Trimmed the intro to one sentence saying the benchmark varies both the recovery window and the evaluation budget, with a pointer to Methods 2.2. The specific ranges and the comparison with prior work's single window and single budget are gone from the introduction; the window and budget trends are reported in Results 3.1 and 3.4, where the numbers are. The scaffold-hopping rationale for looking at wider windows is unchanged.",
    "links": {},
    "group": null,
    "proposal": {
@@ -1268,8 +1411,14 @@
    },
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-11-01",
-   "source_ref": 949
+   "updated": "2026-11-09",
+   "source_ref": 949,
+   "diff": {
+    "page": 6,
+    "line": 4,
+    "view": "removed",
+    "y": 133.4
+   }
   },
   {
    "id": "DM2.20",
@@ -1335,7 +1484,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 947
+   "source_ref": 947,
+   "diff": {
+    "page": 6,
+    "line": 8,
+    "view": "now",
+    "y": 198.7
+   }
   },
   {
    "id": "DM2.21",
@@ -1401,7 +1556,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 974
+   "source_ref": 974,
+   "diff": {
+    "page": 6,
+    "line": 13,
+    "view": "now",
+    "y": 271.9
+   }
   },
   {
    "id": "DM2.22",
@@ -1467,7 +1628,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 973
+   "source_ref": 973,
+   "diff": {
+    "page": 6,
+    "line": 16,
+    "view": "now",
+    "y": 315.8
+   }
   },
   {
    "id": "DM2.23",
@@ -1533,7 +1700,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 990
+   "source_ref": 990,
+   "diff": {
+    "page": 6,
+    "line": 32,
+    "view": "now",
+    "y": 577.2
+   }
   },
   {
    "id": "DM2.24",
@@ -1599,7 +1772,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 994
+   "source_ref": 994,
+   "diff": {
+    "page": 6,
+    "line": 39,
+    "view": "now",
+    "y": 686.4
+   }
   },
   {
    "id": "DM2.25",
@@ -1665,7 +1844,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 998
+   "source_ref": 998,
+   "diff": {
+    "page": 6,
+    "line": 39,
+    "view": "now",
+    "y": 686.4
+   }
   },
   {
    "id": "DM2.26",
@@ -1731,7 +1916,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1026
+   "source_ref": 1026,
+   "diff": {
+    "page": 7,
+    "line": 19,
+    "view": "now",
+    "y": 421.9
+   }
   },
   {
    "id": "DM2.27",
@@ -1797,7 +1988,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1038
+   "source_ref": 1038,
+   "diff": {
+    "page": 7,
+    "line": 33,
+    "view": "now",
+    "y": 680.2
+   }
   },
   {
    "id": "DM2.28",
@@ -1863,7 +2060,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1050
+   "source_ref": 1050,
+   "diff": {
+    "page": 8,
+    "line": 8,
+    "view": "now",
+    "y": 217.7
+   }
   },
   {
    "id": "DM2.29",
@@ -1929,7 +2132,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1146
+   "source_ref": 1146,
+   "diff": {
+    "page": 8,
+    "line": 28,
+    "view": "now",
+    "y": 622.0
+   }
   },
   {
    "id": "DM2.30",
@@ -1995,7 +2204,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1062
+   "source_ref": 1062,
+   "diff": {
+    "page": 9,
+    "line": 13,
+    "view": "now",
+    "y": 705.0
+   }
   },
   {
    "id": "DM2.31",
@@ -2061,7 +2276,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1076
+   "source_ref": 1076,
+   "diff": {
+    "page": 10,
+    "line": 24,
+    "view": "now",
+    "y": 554.1
+   }
   },
   {
    "id": "DM2.32",
@@ -2127,7 +2348,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1086
+   "source_ref": 1086,
+   "diff": {
+    "page": 11,
+    "line": 2,
+    "view": "removed",
+    "y": 104.2
+   }
   },
   {
    "id": "DM2.33",
@@ -2193,7 +2420,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1091
+   "source_ref": 1091,
+   "diff": {
+    "page": 11,
+    "line": 10,
+    "view": "now",
+    "y": 236.2
+   }
   },
   {
    "id": "DM2.34",
@@ -2259,7 +2492,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1110
+   "source_ref": 1110,
+   "diff": {
+    "page": 11,
+    "line": 14,
+    "view": "now",
+    "y": 344.8
+   }
   },
   {
    "id": "DM2.35",
@@ -2325,7 +2564,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1122
+   "source_ref": 1122,
+   "diff": {
+    "page": 11,
+    "line": 31,
+    "view": "now",
+    "y": 616.4
+   }
   },
   {
    "id": "DM2.36",
@@ -2391,7 +2636,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1134
+   "source_ref": 1134,
+   "diff": {
+    "page": 6,
+    "line": 23,
+    "view": "now",
+    "y": 438.7
+   }
   },
   {
    "id": "DM2.37",
@@ -2457,7 +2708,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1152
+   "source_ref": 1152,
+   "diff": {
+    "page": 13,
+    "line": null,
+    "view": "now",
+    "y": 409.7
+   }
   },
   {
    "id": "DM2.38",
@@ -2523,7 +2780,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1153
+   "source_ref": 1153,
+   "diff": {
+    "page": 13,
+    "line": 1,
+    "view": "now",
+    "y": 518.1
+   }
   },
   {
    "id": "DM2.39",
@@ -2589,7 +2852,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1183
+   "source_ref": 1183,
+   "diff": {
+    "page": 14,
+    "line": 6,
+    "view": "now",
+    "y": 170.1
+   }
   },
   {
    "id": "DM2.40",
@@ -2655,7 +2924,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1178
+   "source_ref": 1178,
+   "diff": {
+    "page": 14,
+    "line": 9,
+    "view": "removed",
+    "y": 214.0
+   }
   },
   {
    "id": "DM2.41",
@@ -2721,7 +2996,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1184
+   "source_ref": 1184,
+   "diff": {
+    "page": 14,
+    "line": 13,
+    "view": "removed",
+    "y": 272.5
+   }
   },
   {
    "id": "DM2.42",
@@ -2776,17 +3057,24 @@
     "file": "sections/_methods.qmd",
     "line": 150,
     "state": "moved",
-    "checked": "2026-11-08"
+    "checked": "2026-11-15"
    },
    "kind": null,
-   "status": "open",
-   "response": "",
+   "status": "applied",
+   "response": "The 0.1 threshold is a heuristic setting chosen by inspection, not tuned; the text now says so.",
    "links": {},
    "group": null,
    "proposal": null,
    "resolved_in": null,
    "flags": [],
-   "source_ref": 1212
+   "source_ref": 1212,
+   "updated": "2026-11-15",
+   "diff": {
+    "page": 14,
+    "line": 28,
+    "view": "now",
+    "y": 565.8
+   }
   },
   {
    "id": "DM2.43",
@@ -2852,7 +3140,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1225
+   "source_ref": 1225,
+   "diff": {
+    "page": 15,
+    "line": 6,
+    "view": "now",
+    "y": 622.2
+   }
   },
   {
    "id": "DM2.44",
@@ -2918,7 +3212,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1237
+   "source_ref": 1237,
+   "diff": {
+    "page": 16,
+    "line": 20,
+    "view": "now",
+    "y": 447.3
+   }
   },
   {
    "id": "DM2.45",
@@ -2984,7 +3284,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1238
+   "source_ref": 1238,
+   "diff": {
+    "page": 16,
+    "line": 24,
+    "view": "now",
+    "y": 512.6
+   }
   },
   {
    "id": "DM2.46",
@@ -3050,7 +3356,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1243
+   "source_ref": 1243,
+   "diff": {
+    "page": 17,
+    "line": 9,
+    "view": "now",
+    "y": 698.9
+   }
   },
   {
    "id": "DM2.47",
@@ -3116,7 +3428,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1273
+   "source_ref": 1273,
+   "diff": {
+    "page": 18,
+    "line": 6,
+    "view": "removed",
+    "y": 186.0
+   }
   },
   {
    "id": "DM2.48",
@@ -3182,7 +3500,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1285
+   "source_ref": 1285,
+   "diff": {
+    "page": 18,
+    "line": 35,
+    "view": "now",
+    "y": 670.6
+   }
   },
   {
    "id": "DM2.49",
@@ -3248,7 +3572,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1299
+   "source_ref": 1299,
+   "diff": {
+    "page": 20,
+    "line": 3,
+    "view": "now",
+    "y": 123.2
+   }
   },
   {
    "id": "DM2.50",
@@ -3314,7 +3644,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1302
+   "source_ref": 1302,
+   "diff": {
+    "page": 20,
+    "line": 3,
+    "view": "now",
+    "y": 123.2
+   }
   },
   {
    "id": "DM2.51",
@@ -3380,7 +3716,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1316
+   "source_ref": 1316,
+   "diff": {
+    "page": 20,
+    "line": 22,
+    "view": "now",
+    "y": 408.0
+   }
   },
   {
    "id": "DM2.52",
@@ -3446,7 +3788,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1329
+   "source_ref": 1329,
+   "diff": {
+    "page": 20,
+    "line": 32,
+    "view": "now",
+    "y": 583.3
+   }
   },
   {
    "id": "DM2.53",
@@ -3512,7 +3860,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1341
+   "source_ref": 1341,
+   "diff": {
+    "page": 20,
+    "line": 32,
+    "view": "now",
+    "y": 583.3
+   }
   },
   {
    "id": "DM2.54",
@@ -3578,7 +3932,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1354
+   "source_ref": 1354,
+   "diff": {
+    "page": 21,
+    "line": 14,
+    "view": "now",
+    "y": 293.3
+   }
   },
   {
    "id": "DM2.55",
@@ -3644,7 +4004,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1365
+   "source_ref": 1365,
+   "diff": {
+    "page": 22,
+    "line": 17,
+    "view": "now",
+    "y": 360.9
+   }
   },
   {
    "id": "DM2.56",
@@ -3710,7 +4076,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1372
+   "source_ref": 1372,
+   "diff": {
+    "page": 22,
+    "line": 20,
+    "view": "now",
+    "y": 404.8
+   }
   },
   {
    "id": "DM2.57",
@@ -3776,7 +4148,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1383
+   "source_ref": 1383,
+   "diff": {
+    "page": 23,
+    "line": 4,
+    "view": "now",
+    "y": 133.4
+   }
   },
   {
    "id": "DM2.58",
@@ -3842,7 +4220,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1398
+   "source_ref": 1398,
+   "diff": {
+    "page": 24,
+    "line": null,
+    "view": "now",
+    "y": 497.7
+   }
   },
   {
    "id": "DM2.59",
@@ -3908,7 +4292,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1413
+   "source_ref": 1413,
+   "diff": {
+    "page": 26,
+    "line": 2,
+    "view": "now",
+    "y": 104.2
+   }
   },
   {
    "id": "DM2.60",
@@ -3974,7 +4364,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1425
+   "source_ref": 1425,
+   "diff": {
+    "page": 26,
+    "line": 6,
+    "view": "now",
+    "y": 169.5
+   }
   },
   {
    "id": "DM2.61",
@@ -4040,7 +4436,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1429
+   "source_ref": 1429,
+   "diff": {
+    "page": 26,
+    "line": 6,
+    "view": "now",
+    "y": 169.5
+   }
   },
   {
    "id": "DM2.62",
@@ -4106,7 +4508,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1451
+   "source_ref": 1451,
+   "diff": {
+    "page": 27,
+    "line": 5,
+    "view": "now",
+    "y": 154.8
+   }
   },
   {
    "id": "DM2.63",
@@ -4161,11 +4569,11 @@
     "file": "sections/_results.qmd",
     "line": 121,
     "state": "moved",
-    "checked": "2026-11-08"
+    "checked": "2026-11-15"
    },
    "kind": null,
-   "status": "open",
-   "response": "",
+   "status": "applied",
+   "response": "Removed the per-tier recovery-rate statistics and condensed the paragraph to its point: Legacy RWS already recovers about 90% of the enriched tier, leaving little room for improvement there, yet that tier still supplies about half the advantage. The per-tier breakdown remains in SI Fig. S13.",
    "links": {},
    "group": null,
    "proposal": {
@@ -4221,8 +4629,14 @@
    },
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-11-01",
-   "source_ref": 1455
+   "updated": "2026-11-15",
+   "source_ref": 1455,
+   "diff": {
+    "page": 27,
+    "line": 38,
+    "view": "now",
+    "y": 674.6
+   }
   },
   {
    "id": "DM2.64",
@@ -4288,7 +4702,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1459
+   "source_ref": 1459,
+   "diff": {
+    "page": 28,
+    "line": 26,
+    "view": "now",
+    "y": 489.4
+   }
   },
   {
    "id": "DM2.65",
@@ -4358,7 +4778,13 @@
     "off_page",
     "duplicate"
    ],
-   "source_ref": 1495
+   "source_ref": 1495,
+   "diff": {
+    "page": 29,
+    "line": 2,
+    "view": "now",
+    "y": 104.2
+   }
   },
   {
    "id": "DM2.66",
@@ -4424,7 +4850,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1497
+   "source_ref": 1497,
+   "diff": {
+    "page": 29,
+    "line": 2,
+    "view": "now",
+    "y": 104.2
+   }
   },
   {
    "id": "DM2.67",
@@ -4476,7 +4908,13 @@
     "off_page",
     "no_text"
    ],
-   "source_ref": 1518
+   "source_ref": 1518,
+   "diff": {
+    "page": 29,
+    "line": 13,
+    "view": "now",
+    "y": 271.9
+   }
   },
   {
    "id": "DM2.68",
@@ -4524,7 +4962,13 @@
    "resolved_in": null,
    "flags": [],
    "updated": "2026-10-24",
-   "source_ref": 1514
+   "source_ref": 1514,
+   "diff": {
+    "page": 29,
+    "line": 13,
+    "view": "now",
+    "y": 271.9
+   }
   },
   {
    "id": "DM2.69",
@@ -4579,11 +5023,11 @@
     "file": "sections/_conclusion.qmd",
     "line": 4,
     "state": "same",
-    "checked": "2026-11-08"
+    "checked": "2026-11-15"
    },
    "kind": null,
-   "status": "open",
-   "response": "",
+   "status": "applied",
+   "response": "I have removed most of the references to the statistics and have shortened the conclusion to convey the main points.",
    "links": {},
    "group": null,
    "proposal": {
@@ -4609,8 +5053,14 @@
    },
    "resolved_in": null,
    "flags": [],
-   "updated": "2026-11-01",
-   "source_ref": 1534
+   "updated": "2026-11-17",
+   "source_ref": 1534,
+   "diff": {
+    "page": 30,
+    "line": 6,
+    "view": "now",
+    "y": 162.7
+   }
   }
  ]
 }

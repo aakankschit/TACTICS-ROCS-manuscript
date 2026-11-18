@@ -147,7 +147,7 @@ This replaces Zhao's duplicate-feedback $\alpha$-ratchet with a signal-driven mu
 
 A divergence gate holds the multiplier neutral until the per-component signal is trustworthy.
 Immediately after warmup the GMIC is unstable, because few products have been scored per reagent, so a Kullback--Leibler divergence check decides when the signal can be trusted.
-We set $m_c=1$ until a component's posteriors stabilize, measured by a mean Gaussian KL between successive snapshots below $0.1$, so temperature is shaped only once the per-component signal is reliable.
+We set $m_c=1$ until a component's posteriors stabilize, measured by a mean Gaussian KL between successive snapshots below $0.1$, a heuristic value chosen by inspection rather than being fine tuned so temperature is shaped only once the per-component signal is reliable.
 
 Both TACTICS RWS levers are driven by GMIC (@fig-rws-overview): the weighted rotation of @eq-flex sets which component is heated, and the EMA-smoothed temperature scale of @eq-tempscale sets how hard it is heated or cooled.
 Each replaces a signal-blind choice in Legacy RWS, the round-robin rotation and the duplicate-feedback $\alpha$-ratchet respectively.

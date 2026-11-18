@@ -117,16 +117,17 @@ Legacy RWS targets no component in particular, but because it spreads its sampli
 TACTICS finds those reagents through GMIC criticality instead of the mean score and concentrates its budget on them, giving the 16-or-more tier 4.9% more of its budget than Legacy RWS does and 5.4% more than Legacy Greedy, drawn off the lower tiers (SI Fig. S12).
 Unlike the two-component case, then, the first of our two mechanisms does hold here: TACTICS reallocates its budget toward the reagents that carry the top compounds.
 
-That reallocation accounts for about half of the 2.8% advantage over the higher-recovering Legacy RWS baseline, and the per-tier view shows why the other half is harder to see.
-The per-product recovery rate of TACTICS TT-TS exceeds Legacy RWS's by a roughly uniform 5.4 to 5.5% across the low tiers but falls to 1.9% at the 16-or-more tier (SI Fig. S13, panel a), which appears to say that TACTICS helps the low-enrichment reagents most.
-It does not: the enriched reagents are sampled so heavily that Legacy RWS already recovers about 90% of them, leaving very little for TACTICS to add there.
-Weighting each tier's advantage by its share of the top-250 corrects the impression, since the 16-or-more tier supplies just over half of the total advantage while the least-enriched tiers contribute only a few percent each (SI Fig. S13, panel b), simply because that tier carries 57% of the value.
+That reallocation accounts for about half of the 2.8% advantage over the higher-recovering Legacy RWS baseline.
+Because Legacy RWS already recovers about 90% of the top compounds built from the most-enriched reagents, it leaves little room for TACTICS TT-TS to improve on that tier.
+That tier still supplies just over half of the total advantage, because it carries 57% of the top-250 value (SI Fig. S13).
 In absolute terms it contributes 1.4% of the 2.8% advantage (TACTICS TT-TS 85.6%, Legacy RWS 82.8%; the lead over Legacy Greedy is 5.5%).
 
-The rest of the advantage comes from the lower-enrichment tiers, where its origin is less direct.
-There TACTICS recovers about 5% more of each tier's top compounds even though it spends slightly less of its budget on those reagents than Legacy RWS does (SI Fig. S12), so the advantage cannot come from sampling them more often.
-Recovering more while sampling less means the evaluations that are spent must land on more productive reagent combinations, and we anticipate that this is the same pairing effect demonstrated on two-component libraries, now acting on the less-enriched reagents; the three-reagent structure of these libraries makes it harder to isolate directly than the two-component pairing of Sec. 3.5.1.
-Both of the mechanisms we proposed therefore appear to contribute on three-component libraries, in contrast with the two-component case, where pairing carries the advantage on its own.
+The rest of the advantage comes from recovering top compounds built from less-enriched reagents.
+In these tiers, TACTICS recovers about 5% more of the top compounds than Legacy RWS despite spending slightly less of its budget on those reagents (SI Fig. S12).
+This gain therefore cannot be explained by sampling those reagents more often; the evaluations must instead reach more productive reagent combinations.
+We anticipate that this reflects the pairing effect demonstrated on two-component libraries, although the three-reagent structure makes that effect harder to isolate directly here (Sec. 3.5.1).
+Both proposed mechanisms therefore appear to contribute on three-component libraries: budget reallocation toward the most-enriched reagents and productive pairing involving less-enriched reagents.
+
 The per-product recovery rates behind these comparisons (SI Fig. S10, SI Fig. S13 panel a) are averages over all 109 queries and the ten libraries of each type, with small across-library error bars, so the tier-by-tier pattern holds broadly rather than resting on a few libraries.
 
 ## 3.6 TACTICS makes screening ultra-large libraries more efficient by optimizing the search

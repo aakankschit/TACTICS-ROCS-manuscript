@@ -24,8 +24,8 @@
   "diff": {
    "pdf": "diff.pdf",
    "base": "71659af615",
-   "new": "e54a7cc5a9+dirty",
-   "built": "2026-11-17T19:42:50",
+   "new": "c042d1a042",
+   "built": "2026-11-17T19:46:02",
    "added": 232,
    "deleted": 218,
    "documents": {
@@ -39,22 +39,29 @@
     ]
    },
    "sources": "1220b26a8e18804c",
-   "key": "752cb1f15d26cac4",
+   "key": "e64f8c0910166eba",
    "marked": "585be3a5e82b"
   },
   "publish": {
    "diff": {
     "id": "13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX",
     "url": "https://drive.google.com/file/d/13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX/view?usp=drivesdk",
-    "stamp": "7276589-1794962571961065522"
+    "stamp": "7276016-1794962763719969462"
    },
    "doc": {
     "id": "1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg",
     "url": "https://docs.google.com/document/d/1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg/edit?usp=drivesdk"
    },
-   "published": "2026-11-17T19:42:58",
-   "commit": "e54a7cc5a9",
-   "key": "2b199b68a8680cdd"
+   "published": "2026-11-17T19:46:15",
+   "commit": "c042d1a042",
+   "key": "2b199b68a8680cdd",
+   "shared": {
+    "DM": {
+     "email": "dmobley@uci.edu",
+     "role": "commenter",
+     "date": "2026-11-17"
+    }
+   }
   }
  },
  "comments": [

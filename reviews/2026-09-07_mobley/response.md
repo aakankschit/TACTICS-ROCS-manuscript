@@ -2,7 +2,7 @@
 
 *TACTICS: An Adaptive Thompson Sampling Approach That Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries*
 
-Your comments on the version built from commit `71659af`, received 2026-09-07. Responses as of 2026-11-17 (commit `e54a7cc5a9`, with edits not yet committed).
+Your comments on the version built from commit `71659af`, received 2026-09-07. Responses as of 2026-11-17 (commit `c042d1a042`, with edits not yet committed).
 
 66 comments: 64 applied, 2 noted (and 3 repeated notes, folded in).
 

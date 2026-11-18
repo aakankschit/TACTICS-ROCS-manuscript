@@ -24,8 +24,8 @@
   "diff": {
    "pdf": "diff.pdf",
    "base": "71659af615",
-   "new": "c11e1109a5+dirty",
-   "built": "2026-11-17T19:35:46",
+   "new": "e54a7cc5a9+dirty",
+   "built": "2026-11-17T19:42:50",
    "added": 232,
    "deleted": 218,
    "documents": {
@@ -39,21 +39,21 @@
     ]
    },
    "sources": "1220b26a8e18804c",
-   "key": "dd632b55a51bb8fb",
+   "key": "752cb1f15d26cac4",
    "marked": "585be3a5e82b"
   },
   "publish": {
    "diff": {
     "id": "13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX",
     "url": "https://drive.google.com/file/d/13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX/view?usp=drivesdk",
-    "stamp": "7276352-1794962328463254385"
+    "stamp": "7276589-1794962571961065522"
    },
    "doc": {
     "id": "1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg",
     "url": "https://docs.google.com/document/d/1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg/edit?usp=drivesdk"
    },
-   "published": "2026-11-17T19:38:55",
-   "commit": "c11e1109a5",
+   "published": "2026-11-17T19:42:58",
+   "commit": "e54a7cc5a9",
    "key": "2b199b68a8680cdd"
   }
  },

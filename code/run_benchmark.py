@@ -397,7 +397,9 @@ def main():
     np.random.default_rng(seed=0).shuffle(trial_args)
 
     logging.disable(logging.INFO)
-    mp_ctx = multiprocessing.get_context("forkserver")
+    mp_ctx = multiprocessing.get_context(
+        "spawn" if sys.platform in {"darwin", "win32"} else "forkserver"
+    )
 
     buffers = {
         "search": defaultdict(list),

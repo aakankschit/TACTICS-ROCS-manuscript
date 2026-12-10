@@ -1,5 +1,5 @@
 ---
-title: "Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries"
+title: "TACTICS: An Adaptive Thompson Sampling Approach That Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries"
 author:
   - name: Aakankschit Nandkeolyar
     email: anandkeo@uci.edu
@@ -42,10 +42,13 @@ abstract: |
   These ultra-large libraries contain $10^{9}$--$10^{13}$ products that are enumerated from a few chemical reactions and a catalogue of reagents.
   While it is feasible to virtually screen these libraries by scoring every product, doing so is expensive in time and computing resources, and impractical to repeat across multiple discovery campaigns.
   Thompson Sampling (TS) can recover hit compounds by scoring only a small fraction of the products of the library.
-  TS does this by searching over reagents rather than products, learning each reagent's value from the scores of the products containing it, but existing implementations either select greedily, committing to the reagents that currently look best, or explore blindly on a fixed schedule that ignores what the search has learned (Legacy Roulette-Wheel selection).
-  We introduce TACTICS, an open Python package with two adaptive selection methods that instead decide where to explore from evidence gathered during the search, measuring how well the reagents of each reaction component can already be told apart and exploring those still unresolved, one from a reagent's estimated score and the other from the uncertainty in that estimate.
-  We evaluate its performance across 20 one-million-product libraries scored by shape and pharmacophore similarity (OpenEye ROCS), each screened against 109 queries at a 2% evaluation budget, and both methods recover more of a query's top-scoring products than either prior method on all 20 libraries.
-  Their lead over Legacy Roulette-Wheel selection grows as the recovery window widens, from +2.2% over a query's 25 best-scoring products to +5.1% over its best 250, and the advantage over the better prior method on each library grows as fewer compounds are evaluated, reaching +7.0% at a 1% budget.
+  It does this by searching over reagents rather than products, learning each reagent's value from the scores of the products containing it.
+  Existing implementations, however, either select greedily, committing to the reagents that currently look best, or explore blindly on a fixed schedule that ignores what the search has learned.
+  We introduce TACTICS (Thompson Sampling-Assisted Chemical Targeting and Iterative Compound Selection), an open Python package with two adaptive selection methods that instead decide where to explore from evidence gathered during the search.
+  Both measure how well the reagents of each reaction component can already be told apart and explore those still unresolved: TACTICS Roulette Wheel Selection (RWS) acts on a reagent's estimated score through a per-component criticality signal (GMIC), and TACTICS Top-Two Thompson Sampling (TT-TS) acts on the uncertainty in that estimate.
+  We evaluate their performance across 20 one-million-product libraries scored by shape and pharmacophore similarity (OpenEye ROCS), each screened against 109 queries at a fixed evaluation budget, and both methods recover more of a query's top-scoring products than these legacy methods on all 20 libraries.
+  Their lead grows as the recovery window widens, from +2.2% over a query's 25 best-scoring products to +5.1% over its best 250, and grows again as fewer compounds are evaluated, reaching +7.0% at a 1% budget.
+  The TACTICS methods can therefore be relied on to recover more top compounds than the legacy methods, consistently across wider recovery windows, across greater reagent diversity among a query's hits, and across every library in the panel.
 ---
 
 {{< include sections/_introduction.qmd >}}
@@ -53,8 +56,6 @@ abstract: |
 {{< include sections/_methods.qmd >}}
 
 {{< include sections/_results.qmd >}}
-
-{{< include sections/_limitations.qmd >}}
 
 {{< include sections/_conclusion.qmd >}}
 

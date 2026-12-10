@@ -71,3 +71,11 @@ _diff/
 code/__marimo__/
 __marimo__/
 _afftest.pdf
+
+/.luarc.json
+
+# Local agent config (holds API keys): never commit
+.codex/
+
+# Scriptorium caches (diff builds, renders)
+.scriptorium/

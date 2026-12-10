@@ -1,0 +1,42 @@
+# Scriptorium settings for this paper. See scriptorium/config.py for every key.
+
+root = "manuscript.qmd"
+reviews_dir = "reviews"
+python = "conda:TACTICS"
+journal = "rsc"
+
+[figures]
+dir = "figures"
+formats = ["pdf", "png"]
+data_dirs = []
+lib = "code/figlib.py"
+max_cell_seconds = 10
+
+[journal_profile]
+name = "Royal Society of Chemistry"
+csl = "royal-society-of-chemistry.csl"
+checked = false
+
+[journal_profile.figure]
+single_column_cm = 8.3
+double_column_cm = 17.1
+dpi = 600
+submission_format = "tiff"
+font_size_pt = 7
+
+[journal_profile.graphical_abstract]
+width_cm = 8.0
+height_cm = 4.0
+text_max_chars = 250
+
+[coauthors.RB]
+github = "rlvandenbroek"
+
+[coauthors.DM]
+github = "davidlmobley"
+
+[coauthors.WJ]
+github = "jesperswillem"
+
+[coauthors.AN]
+github = "aakankschit"

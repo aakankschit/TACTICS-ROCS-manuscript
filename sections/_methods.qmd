@@ -17,28 +17,35 @@ A reagent is never scored on its own; its score distribution is built from the s
 This framework makes TS agnostic to the scoring function used.
 
 Each reagent $r_{c,i}$ (the $i$-th reagent of reaction component $c$) carries a Gaussian belief $\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)$ [@gelman2013] approximating its contribution to the scores of the products that contain it.
-The mean $\mu_{c,i}^{(t)}$ is the current estimate of that contribution and the variance $\sigma_{c,i}^{2(t)}$ its uncertainty, both after $t$ scored products containing the reagent (warmup and search combined).
+The mean $\mu_{c,i}^{(t)}$ is the current estimate of that contribution and the variance $\sigma_{c,i}^{2(t)}$ its uncertainty, both computed after $t$ products containing the reagent have been scored (warmup and search combined).
 Giving every reagent its own belief is what turns the $\prod_c n_c$-product search into a structured bandit over $\sum_c n_c$ reagent-arms [@klarich2024; @zhao2025].
 
 The four strategies differ in how that mean is estimated.
 Following Klarich et al. 2024 [@klarich2024], the simplest estimate is the plain arithmetic running mean over every product containing the reagent,
 $$ \mu_{c,i} = \frac{1}{N_{c,i}}\sum_{p,\,r_{c,i}\in p} f(p), $$ {#eq-additive}
 where $N_{c,i}$ is the total number of products containing reagent $r_{c,i}$.
-Equation @eq-additive is used by Legacy Greedy alone; Legacy RWS and both TACTICS methods replace it with the Boltzmann-weighted mean of @eq-mean-update below [@zhao2025].
+@eq-additive is used by Legacy Greedy alone; Legacy RWS and both TACTICS methods replace it with the Boltzmann-weighted mean of @eq-mean-update below [@zhao2025].
 
 TS updates these beliefs by Bayesian inference, so every reagent needs a prior.
-The warmup routine scores a set of randomly assembled products to establish a baseline score distribution, and each reagent is initialized from the moments of that distribution: the global mean $m_{\mathrm{glob}}$, the global variance $v_{\mathrm{glob}}$, and the global standard deviation $s_{\mathrm{glob}} = \sqrt{v_{\mathrm{glob}}}$, all pooled over every product scored during warmup.
-Two quantities derived from these moments stay fixed for the rest of the search: the observation variance $\sigma_0^2 = v_{\mathrm{glob}}$, which is identical across reagents, and the Boltzmann scale $\sigma_s = s_{\mathrm{glob}}$, which sets how sharply high-scoring products are weighted.
-$$\mu_{c,i}^{(0)} = m_{\mathrm{glob}}, \qquad \sigma_{c,i}^{2(0)} = \sigma_0^2 = v_{\mathrm{glob}}, \qquad W_{c,i}^{(0)} = \exp\big(\mu_{c,i}^{(0)}/\sigma_s\big)$$ {#eq-priors}
+The warmup routine establishes a baseline score distribution by scoring products built from randomly paired reagents, on a schedule that places every reagent in several products rather than sampling products from the enumerated library (see Enhanced warmup below).
+Each reagent is then initialized from the moments of that distribution: the global mean $m_{\mathrm{glob}}$, the global variance $v_{\mathrm{glob}}$, and the global standard deviation $s_{\mathrm{glob}} = \sqrt{v_{\mathrm{glob}}}$, all pooled over every product scored during warmup.
+Two quantities derived from these moments stay fixed for the rest of the search: the observation variance $\sigma_0^2 = v_{\mathrm{glob}}$, which is identical across reagents, and the Boltzmann temperature $T_{\mathrm{glob}} = s_{\mathrm{glob}}$, which sets how sharply high-scoring products are weighted.
+$$\mu_{c,i}^{(0)} = m_{\mathrm{glob}}, \qquad \sigma_{c,i}^{2(0)} = \sigma_0^2 = v_{\mathrm{glob}}, \qquad W_{c,i}^{(0)} = \exp\big(\mu_{c,i}^{(0)}/T_{\mathrm{glob}}\big)$$ {#eq-priors}
 
 Each reagent's belief is then refined from the scores of the individual products containing it.
 When such a product is evaluated, its score $x$ enters as an observation carrying Boltzmann weight $w$, and $W_{c,i}^{(t)}$ accumulates those weights to form the denominator of the weighted moving average.
-$$w = \exp\big(x/\sigma_s\big), \qquad W_{c,i}^{(t+1)} = W_{c,i}^{(t)} + w$$ {#eq-weights}
+The weight is the Boltzmann factor $\exp(-E/T_{\mathrm{glob}})$ evaluated at $E = -x$, so a product's score acts as a negative energy and $T_{\mathrm{glob}}$ as the temperature.
+A lower temperature concentrates the weight on a reagent's highest-scoring products, while a higher one spreads it toward a plain average.
+$T_{\mathrm{glob}}$ is computed once, at the end of warmup, as the standard deviation of every warmup score pooled across all reagents, and it is never recomputed.
+The temperature is therefore a single constant of the search: what changes from one product to the next is the weight $w$, through that product's score $x$.
+This is what separates $T_{\mathrm{glob}}$ from the thermal-cycling temperature $T_c$ of @eq-boltzmann, which is deliberately raised and lowered while the search runs.
+Scores are not energies, so $T_{\mathrm{glob}}$ carries the units of a score and no separate Boltzmann constant appears.
+$$w = \exp\big(-E/T_{\mathrm{glob}}\big) = \exp\big(x/T_{\mathrm{glob}}\big), \qquad W_{c,i}^{(t+1)} = W_{c,i}^{(t)} + w, \qquad T_{\mathrm{glob}} = s_{\mathrm{glob}}$$ {#eq-weights}
 The mean is updated as a Boltzmann-weighted moving average, so higher-scoring products pull it further than lower-scoring ones.
 $$\mu_{c,i}^{(t+1)} = \mu_{c,i}^{(t)} + \frac{w}{W_{c,i}^{(t+1)}}\big(x - \mu_{c,i}^{(t)}\big)$$ {#eq-mean-update}
 The variance follows a conjugate update under the fixed observation variance $\sigma_0^2$, shrinking to $v_{\mathrm{glob}}/(N_{c,i}+1)$ once the reagent has appeared in $N_{c,i}$ scored products.
 $$\sigma_{c,i}^{2(t+1)} = \frac{\sigma_{c,i}^{2(t)}\,\sigma_0^2}{\sigma_{c,i}^{2(t)} + \sigma_0^2}$$ {#eq-std-update}
-The variance therefore depends only on how many products a reagent has appeared in, not on their scores, which keeps it comparable across reagents; this is the property the GMIC criticality signal below relies on (SI §S1 gives the full derivation).
+The variance therefore depends only on how many products a reagent has appeared in, not on their scores, which keeps it comparable across reagents; GMIC, the per-component signal defined below, relies on this property (SI Sec. S1 gives the full derivation).
 These beliefs are what the selection strategies below draw from, and they are why a reagent observed in more products carries a narrower belief.
 
 ![**The score distributions for each reagent are generated from scoring products that contain it.** Each enumerated product is overlaid on the query molecule and scored by ROCS [@rush2005]. Compounds C1 and C2 share the building block R1-BB1 (purple) but carry different partners, so both of their scores are observations of R1-BB1's score distribution. The scores of every product containing R1-BB1 form the distribution; each time a new product containing R1-BB1 is evaluated, that distribution is updated through @eq-mean-update and @eq-std-update. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TS-ROCS-setup.png){#fig-ts-setup}
@@ -46,15 +53,15 @@ These beliefs are what the selection strategies below draw from, and they are wh
 All four strategies run the same per-iteration loop: (i) draw one or more posterior samples per component; (ii) apply a selection step to pick a reagent in each component; (iii) enumerate and score the resulting product(s); and (iv) update the participating reagents' score distributions through @eq-mean-update and @eq-std-update.
 They differ in only three places: the selection step (ii), the warmup that seeds the priors of @eq-priors, and the batch size at steps (iii)--(iv).
 Legacy Greedy updates after each product (batch 1), while the roulette- and disagreement-based strategies (Legacy RWS, TACTICS RWS, TACTICS TT-TS) draw a batch of 100 products per cycle.
-Batch size is only an efficiency choice: the total evaluation budget is equalized across strategies and recovery is insensitive to it over the tested range (SI §S8), so the selection step and warmup carry the real differences between strategies.
+Batch size is only an efficiency choice: the total evaluation budget is equalized across strategies and recovery is insensitive to it over the tested range (SI Sec. S8), so the selection step and warmup carry the real differences between strategies.
 
 ### Enhanced warmup
 
-The warmup procedure was taken unchanged from Zhao 2025 [@zhao2025], which builds its trials by stochastic parallel pairing.
+The warmup procedure was taken unchanged from Zhao et al. [@zhao2025], who build their trials by stochastic parallel pairing.
 Write $n_c$ for the number of reagents in component $c$, $r_{\max}=\max_c n_c$ for the reagent count of the largest component, and $k$ for the number of warmup cycles.
-Each cycle shuffles every component's reagent list independently and tiles the shorter lists up to length $r_{\max}$, repeating component $c$'s list
+Each cycle shuffles every component's reagent list independently and tiles the shorter lists up to length $r_{\max}$, repeating component $c$'s list a number of times
 $$ \mathrm{rep}_c = \left\lceil r_{\max}/n_c \right\rceil $$ {#eq-repeat}
-times before truncating; transposing the $C$ tiled lists then gives $r_{\max}$ trials per cycle, each drawing one reagent from every component and enumerating a single product.
+before truncating; transposing the $C$ tiled lists then gives $r_{\max}$ trials per cycle, each drawing one reagent from every component and enumerating a single product.
 Because one trial observes a reagent from every component at once, over $k$ cycles a reagent of the largest component is observed $k$ times while a reagent of a smaller component is observed $k\,\mathrm{rep}_c$ times,
 $$ N_{c,i} = \begin{cases} k, & n_c = r_{\max},\\ k\,\mathrm{rep}_c, & n_c < r_{\max}. \end{cases} $$ {#eq-warmupobs}
 
@@ -64,25 +71,24 @@ $$ E_{\text{standard}} = k\sum_{c=1}^{C} n_c \quad\longrightarrow\quad E_{\text{
 
 On this panel that $C$-fold saving takes the warmup from about 10,000 evaluations to 5,000 on the two-component libraries and from about 1,500 to 500 on the three-component ones (@tbl-budget).
 The Enhanced warmup also keeps the number of warmup cycles $k$ small (five by default), so that warmup consumes a small fraction of the total budget and most evaluations land in the search phase.
-On the balanced libraries of this panel, where every component of a library holds the same number of reagents (1000 per component on the two-component libraries and 100 on the three-component ones), the Enhanced warmup leaves every component with comparable observation density, so the post-warmup posterior state is roughly symmetric across components, the regime in which the selection strategies below do their work.
+On the balanced libraries of this panel, where every component of a library holds the same number of reagents (1000 per component on the two-component libraries and 100 on the three-component ones), the Enhanced warmup gives every component the same observation density, so the post-warmup posterior state is symmetric across components, the regime in which the selection strategies below do their work.
 
 ### Legacy selection strategies
 
-TS selects reagents from sampled scores rather than from the belief means directly.
-At each iteration one score is drawn at random from every reagent's current belief: for reagent $r_{c,i}$ with belief $\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)$
+TS chooses reagents by comparing values sampled from their beliefs rather than by comparing the belief means directly.
+At each iteration one value is drawn at random from every reagent's current belief: for reagent $r_{c,i}$ with belief $\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)$
 $$ \theta_{c,i} \sim \mathcal{N}(\mu_{c,i},\sigma_{c,i}^2). $$ {#eq-sample}
-Here $\theta_{c,i}$ is a randomly sampled score for reagent $r_{c,i}$, one plausible value of its quality under the current belief, and it is these samples, not the means $\mu_{c,i}$, that the selection strategies act on.
+Here $\theta_{c,i}$ is one plausible value of reagent $r_{c,i}$'s quality under its current belief, expressed in score units, and it is these samples, not the means $\mu_{c,i}$, that the selection strategies act on.
 Sampling from the belief is what lets an uncertain but promising reagent (high variance) occasionally draw a high $\theta$ and be explored.
 The strategies below differ only in how they turn the samples $\theta_{c,i}$ into a choice.
 
-The Legacy Greedy method implemented by Klarich et al. uses the per-component posterior argmax.
-It draws one sample per reagent and selects, in each component, the reagent with the largest sample [@klarich2024].
-This is a pure exploitation rule (@eq-greedy).
+Legacy Greedy, as implemented by Klarich et al., selects in each component the reagent whose sampled value $\theta_{c,i}$ is highest [@klarich2024].
+Beyond the randomness of the sampling itself it adds no exploration, which makes it a pure exploitation rule (@eq-greedy).
 $$ i_c^\star = \arg\max_{i}\,\theta_{c,i}. $$ {#eq-greedy}
 
 Zhao et al. introduced Legacy RWS, which replaces argmax selection with a Boltzmann roulette wheel under thermal cycling [@zhao2025].
 The samples are z-scored per component, $\tilde\theta_{c,i}=(\theta_{c,i}-\bar\theta_c)/\hat\sigma_c$, and reagent $r_{c,i}$ is then selected with the probability of @eq-boltzmann under a per-component temperature $T_c$ set by thermal cycling.
-The temperature is what balances exploration against exploitation: a higher temperature evens out the probabilities and lets mediocre reagents be selected, while a lower temperature concentrates them on the highest-scoring reagents.
+The temperature is what balances exploration against exploitation: a higher temperature evens out the probabilities and lets mediocre reagents be selected, while a lower temperature concentrates them on the best-scoring reagents.
 $$ P(r_{c,i}) = \frac{\exp(\tilde\theta_{c,i}/T_c)}{\sum_{j}\exp(\tilde\theta_{c,j}/T_c)}, $$ {#eq-boltzmann}
 
 Legacy RWS also changes how a reagent's belief mean is updated.
@@ -92,19 +98,20 @@ Legacy Greedy keeps the plain arithmetic mean, whereas both TACTICS methods inhe
 Thermal cycling heats (explores) exactly one component per cycle, setting $T_c=\alpha$ for the heated component $c_{\text{hot}}$ and $T_c=\beta$ for the rest.
 Legacy RWS initializes the two temperatures to the same value, $\alpha=\beta=0.1$, so at the start of the search the heated component is not in fact treated any differently from the others.
 Which component is heated is decided by stepping through them in a fixed cyclic order (round-robin selection), $c_{\text{hot}}\leftarrow(c_{\text{hot}}+1)\bmod C$, so the choice never depends on which component still carries unresolved signal.
-Whatever hot/cold asymmetry develops comes from a duplicate-rate ratchet: $\alpha$ is raised whenever a cycle returns too few unique compounds and $\beta$ only when a cycle returns none, so $\alpha$ grows faster than $\beta$ as the search proceeds.
+Whatever hot/cold asymmetry develops comes from a ratchet on the duplicate rate, the fraction of the products proposed in a cycle that repeat products already evaluated: $\alpha$ is raised whenever a cycle returns too few unique compounds and $\beta$ only when a cycle returns none, so $\alpha$ grows faster than $\beta$ as the search proceeds.
 Both choices (which component is heated and how hot) are therefore made without using the search's own signal, and these are the two gaps that TACTICS RWS closes.
 
 ### Gaussian Mutual Information Criticality (GMIC): choosing which component to explore
 
 The legacy methods explore and exploit every reaction component equally, even though some components need more exploration than others.
-GMIC addresses this by measuring how well a component's reagents can already be told apart, so that exploration can be routed to the components that still need it.
+GMIC addresses this with a single measurement: how well a component's reagents can already be told apart by score.
+A component whose reagents cannot yet be told apart is one that still needs exploration, so the same measurement identifies where exploration should go.
 Both TACTICS methods use GMIC for this purpose, and it is computed from the means and variances of all reagent score distributions in a component (@eq-gmic).
 It takes the Gaussian channel-capacity form $\tfrac{1}{2}\ln(1+\mathrm{SNR})$ [@cover2006], with the spread of the reagent means as signal and the mean within-reagent variance as noise.
 $$ \mathrm{GMIC}_c = \tfrac{1}{2}\ln\!\Big(1+\tfrac{\operatorname{Var}_i(\mu_{c,i})}{\operatorname{Mean}_i(\sigma_{c,i}^2)}\Big), $$ {#eq-gmic}
 
 Because the means in the numerator are the Boltzmann-weighted estimates of @eq-mean-update rather than the posterior means of a fully conjugate model, GMIC is a heuristic signal-to-noise ratio written in the channel-capacity form, not the exact mutual information of the reagent beliefs.
-We use it as a criticality score, not as an information-theoretic guarantee.
+We refer to GMIC as a component's criticality and use it as a heuristic score rather than an information-theoretic guarantee.
 
 A high GMIC means the reagents are clearly separated by score, so the component is "solved" and ready to exploit; a low GMIC means the reagents are not yet distinguishable by score, so the component is "unsolved" and needs more exploration.
 Note the direction of the term: a high criticality marks a component that is already resolved and needs no further exploration, rather than one demanding attention (@fig-gmic).
@@ -112,12 +119,12 @@ Both regimes are read off the shape of a component's reagent beliefs: separated,
 Legacy RWS explores every component equally through its round-robin rotation, so it keeps spending evaluations on components whose reagents are already distinguishable [@zhao2025].
 GMIC replaces that signal-blind schedule with a measured one, identifying which component still carries unresolved signal and therefore needs exploration.
 
-![**The GMIC shows how well the scores of reagents for a given reaction component can be distinguished.** Per-reagent ROCS score beliefs for the two reaction components of a two-component library. The three building blocks of component R-1 have well-separated means and narrow distributions, so between-reagent spread dominates within-reagent variance and @eq-gmic returns a high GMIC: the component is solved, and TACTICS exploits it. The two building blocks of component R-2 overlap under broad distributions, so the ratio collapses and GMIC is low: the component is unsolved, and TACTICS directs its exploration there. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TACTICS-GMIC.png){#fig-gmic}
+![**The GMIC shows how well the scores of reagents for a given reaction component can be distinguished.** A schematic overview of per-reagent ROCS score beliefs for the two reaction components of a hypothetical two-component library. The three building blocks of component R-1 have well-separated means and narrow distributions, so between-reagent spread dominates within-reagent variance and @eq-gmic returns a high GMIC: the component is solved, and TACTICS exploits it. The two building blocks of component R-2 overlap under broad distributions, so the ratio collapses and GMIC is low: the component is unsolved, and TACTICS directs its exploration there. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TACTICS-GMIC.png){#fig-gmic}
 
 GMIC-weighted rotation biases selection toward the unsolved component.
 We replace round-robin rotation with flexibility-weighted selection, choosing component $c$ in proportion to $\mathrm{flex}_c$, the inverse of its criticality (@eq-flex).
 The weighting relaxes to uniform rotation when GMIC is equilibrated across components.
-$$ \mathrm{flex}_c=\tfrac{1}{1+\mathrm{GMIC}_c}, \qquad P(c_{\text{explore}}=c)=\tfrac{\mathrm{flex}_c}{\sum_{c'}\mathrm{flex}_{c'}}, $$ {#eq-flex}
+$$ \mathrm{flex}_c=\tfrac{1}{1+\mathrm{GMIC}_c}, \qquad P(c_{\text{explore}}=c)=\tfrac{\mathrm{flex}_c}{\sum_{c'}\mathrm{flex}_{c'}} $$ {#eq-flex}
 
 The rule is information-driven when there is information and unbiased when there is not.
 Both TACTICS strategies use the GMIC to select reaction components to explore (@eq-flex); they differ only in what they do to the selected component $c_{\text{explore}}$, described below.
@@ -129,18 +136,18 @@ First, the heated component is chosen by round-robin rotation, so which componen
 Legacy RWS therefore keeps exploring components whose top-scoring reagents are already known, which spends search budget without gaining information.
 Second, the same $\alpha$ and $\beta$ are applied to every component whatever its state, and both are driven only by the duplicate rate rather than by any measure of how well a component's reagents are resolved.
 TACTICS RWS replaces both choices with signal-driven mechanisms: GMIC-weighted rotation (@eq-flex) governs which component is heated, and the temperature scale below governs how hard.
-TACTICS RWS also separates the two base temperatures from the outset, $\alpha=0.1$ and $\beta=0.05$, so a heated component is genuinely hotter than a cooled one before any adaptation is applied.
-A higher temperature explores a component more, while a lower temperature exploits it, since the highest-scoring reagents then take a larger share of the roulette wheel.
+Unlike Legacy RWS, which starts both temperatures at 0.1 so that heating a component initially changes nothing, TACTICS RWS starts them apart, with $\alpha=0.1$ for the heated component and $\beta=0.05$ for the others, so the heated component is explored more than the others from the first cycle.
+As in Legacy RWS, the higher temperature flattens the heated component's roulette wheel so that lower-ranked reagents are drawn more often, while the lower temperature sharpens the other components' wheels toward their best-scoring reagents.
 
 An exponential moving average (EMA)-smoothed temperature scale sets each component's temperature from the asymmetry in GMIC between components.
-With relative GMIC criticality $\bar g_c=\mathrm{GMIC}_c/\overline{\mathrm{GMIC}}$ smoothed by an exponential moving average (decay $0.1$), a directional multiplier amplifies heating on flexible components, amplifies cooling on critical ones, and is neutral otherwise,
+With relative GMIC criticality $\bar g_c=\mathrm{GMIC}_c/\overline{\mathrm{GMIC}}$ smoothed by an EMA (decay $0.1$), a directional multiplier amplifies heating on flexible components, amplifies cooling on critical ones, and is neutral otherwise,
 $$ m_c=\begin{cases} 1+(1-\bar g_c)(\tfrac{\alpha}{\beta}-1) & \text{heated},\ \bar g_c<1,\\ 1+\min(\bar g_c-1,\,1)(\tfrac{\beta}{\alpha}-1) & \text{cooled},\ \bar g_c>1,\\ 1 & \text{otherwise,} \end{cases} \qquad T_c=(\alpha\ \text{or}\ \beta)\,m_c, $$ {#eq-tempscale}
 bounded to $[\beta/\alpha,\ \alpha/\beta]=[0.5,\,2]$ and substituted for the bare temperature in @eq-boltzmann.
 This replaces Zhao's duplicate-feedback $\alpha$-ratchet with a signal-driven multiplier [@zhao2025].
 
 A divergence gate holds the multiplier neutral until the per-component signal is trustworthy.
 Immediately after warmup the GMIC is unstable, because few products have been scored per reagent, so a Kullback--Leibler divergence check decides when the signal can be trusted.
-We set $m_c=1$ until a component's posteriors stabilize, measured by a mean Gaussian KL between successive snapshots below $0.1$, so temperature is shaped only once the per-component signal is reliable.
+We set $m_c=1$ until a component's posteriors stabilize, measured by a mean Gaussian KL between successive snapshots below $0.1$, a heuristic value chosen by inspection rather than being fine tuned so temperature is shaped only once the per-component signal is reliable.
 
 Both TACTICS RWS levers are driven by GMIC (@fig-rws-overview): the weighted rotation of @eq-flex sets which component is heated, and the EMA-smoothed temperature scale of @eq-tempscale sets how hard it is heated or cooled.
 Each replaces a signal-blind choice in Legacy RWS, the round-robin rotation and the duplicate-feedback $\alpha$-ratchet respectively.
@@ -153,7 +160,8 @@ Because both levers switch themselves off in that regime, we expect TACTICS RWS 
 
 Legacy Greedy exploitation under-samples high-variance reagents.
 Legacy Greedy commits every draw to the reagent its single posterior sample ranks first, so a reagent with a mediocre posterior mean but high posterior variance (uncertain, and possibly a top reagent left under-observed by warmup) is rarely revisited.
-TACTICS TT-TS instead spends part of the evaluation budget on exactly these high-variance reagents, in the expectation that this recovers more top compounds per evaluation than committing every draw to the current leader; we treat it as a heuristic rather than a guarantee.
+TACTICS TT-TS instead spends part of the evaluation budget on exactly these high-variance reagents.
+We expect this to recover more top compounds per evaluation than committing every draw to the current leader, but that expectation is a heuristic we test empirically, not a guarantee.
 
 TT-TS is driven by a posterior disagreement selection scheme.
 For each reaction component $c$ we draw two independent sample sets, $\theta_{c,i}^{(1)}$ and $\theta_{c,i}^{(2)}$, each taking one draw from the belief of every reagent in that component, and we compare the best-scoring reagent of the two draws (@eq-tt).
@@ -164,13 +172,13 @@ The mechanism operates on posterior shape, not posterior value: wide posteriors 
 The two-sample disagreement rule is Russo's Top-Two TS [@russo2020]; we use it as a heuristic uncertainty primitive for combinatorial recovery and claim no optimality for the per-component, top-$N$ setting.
 
 TACTICS TT-TS explores by posterior-variance expansion rather than thermal heating: it does not heat a Boltzmann temperature, but instead scales posterior width per component differently for exploration and exploitation.
-The GMIC-selected component $c_{\text{explore}}$ of @eq-flex has its standard deviation expanded to generate more two-sample disagreement, and therefore more exploration, while the standard deviations of the reagent score distributions in the other components are contracted to favor exploitation, as shown in @eq-ttscale.
+The GMIC-selected component $c_{\text{explore}}$ of @eq-flex has the standard deviations of its reagents' beliefs multiplied by an expansion factor $s_{\text{expand}} > 1$, which widens them and generates more two-sample disagreement, and therefore more exploration, while those of the other components are multiplied by a contraction factor $s_{\text{contract}} = 0.75$, which narrows them to favor exploitation (@eq-ttscale).
 $$ \tilde\sigma_{c,i}=s_c\,\sigma_{c,i}, \qquad s_c=\begin{cases} s_{\text{expand}} & c=c_{\text{explore}},\\ s_{\text{contract}}=0.75 & \text{otherwise.} \end{cases} $$ {#eq-ttscale}
 This is the substantive departure from the RWS lineage: there is no exponentiation of scores and no temperature, only a rescaling of the posterior variance that feeds @eq-tt.
-The contraction factor is fixed, whereas the expansion factor $s_{\text{expand}}$ begins at 1.5 and adapts during the search through @eq-ttadapt.
+The contraction factor is fixed, whereas the expansion factor begins at 1.5 and adapts during the search through @eq-ttadapt.
 
-The variance scaling is tuned using an expansion factor that is derived from the disagreement rate.
-From its initial value of 1.5, $s_{\text{expand}}$ adapts per component from a two-sample disagreement EMA $d_c\leftarrow a\,\mathbf{1}[i^{(1)}\neq i^{(2)}]+(1-a)\,d_c$ (with $a=0.02$): it grows when disagreement is scarce ($d_c<0.3$), relaxes toward $1$ when disagreement saturates ($d_c>0.8$), and is clipped to $[1,5]$,
+The expansion factor adapts to how often the two draws disagree.
+$s_{\text{expand}}$ adapts per component from a two-sample disagreement EMA $d_c\leftarrow a\,\mathbf{1}[i^{(1)}\neq i^{(2)}]+(1-a)\,d_c$ (with $a=0.02$): it grows when disagreement is scarce ($d_c<0.3$), relaxes toward $1$ when disagreement saturates ($d_c>0.8$), and is clipped to $[1,5]$,
 $$ s_{\text{expand}}^{\,\text{new}}=\begin{cases} 1+(s_{\text{expand}}-1)/0.95 & d_c<0.3,\\ 1+(s_{\text{expand}}-1)\cdot0.95 & d_c>0.8,\\ s_{\text{expand}} & \text{otherwise.} \end{cases} $$ {#eq-ttadapt}
 
 ![**TACTICS TT-TS uses the GMIC to control two-sample agreement by scaling posterior width: it widens unresolved components so the two draws disagree and explore, and keeps resolved components narrow so the draws agree and exploit.** Two independent posterior samples are drawn per reagent and each draw's argmax is taken (@eq-tt). On a high-GMIC component (left, R-1) the concentrated beliefs make both draws pick the same reagent (R1-BB3): the samples agree and the leader is exploited. On a low-GMIC component (right, R-2) the overlapping beliefs make the two draws pick different reagents (R2-BB2 then R2-BB1): the samples disagree and the challenger is selected with challenger-probability $\rho=0.5$. Variance expansion (@eq-ttscale) widens the low-GMIC component's posteriors to generate that disagreement. The product is built from the selected reagents (the exploited leader on the resolved component and the challenger on the uncertain one) and scored by ROCS. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TT-TS-overview.png){#fig-tt-overview}
@@ -183,33 +191,31 @@ TACTICS RWS uses a mean-driven Boltzmann temperature (@eq-tempscale feeding @eq-
 ## 2.2 Benchmark design
 
 We benchmarked the two TACTICS strategies against the two legacy methods on 20 combinatorial libraries, each scored against 109 query molecules.
-Every product in each library was brute-force scored to define the ground truth, and for each query the $N$ highest-scoring products are the targets to be recovered.
+Every product in each library had already been brute-force scored by Zhao et al. to define the ground truth, and we reuse those scores rather than recomputing them; for each query the $N$ highest-scoring products are the targets to be recovered.
 Recovery is the percentage of those true top-$N$ products that a method evaluates during its search, and we report it at top-$N$ windows from $N = 25$ to $N = 250$.
 
 ### Libraries
 
-To benchmark TACTICS methods against legacy methods we used a benchmark dataset provided by Zhao et al. [@zhao2025], in which every product was scored by ROCS similarity to each query molecule [@rush2005; @hawkins2007].
-The panel varies one structural axis, the reaction component count, comprising 10 two-component and 10 three-component libraries.
-The libraries and their exhaustive-ROCS ground truth were adopted unchanged from Zhao 2025, and the full dataset-generation details (reaction definitions, reagent enumeration, conformer generation, and the 109 exhaustive ROCS searches per library) are given in Zhao et al. [@zhao2025].
+The panel, taken from the benchmark dataset of Zhao et al. [@zhao2025], varies one structural axis, the reaction component count, with 10 two-component and 10 three-component libraries.
+The full dataset-generation details (reaction definitions, reagent enumeration, conformer generation, and the 109 exhaustive ROCS searches per library) are given in that work.
 Reaction products were enumerated from the reagent sets with the RDKit cheminformatics toolkit [@rdkit].
 
 The 10 two-component libraries draw their chemistry and queries from published sources.
-They are `rxn101`--`rxn208` from the eMolecules combinatorial cookbook (Zhao 2025 Table S1 [@zhao2025]), spanning amide, urea and thiourea formation, the Buchwald--Hartwig, Sonogashira and Heck couplings, Mitsunobu etherification and alkylation, reductive amination and nucleophilic aromatic substitution, with 1000 reagents in each of the two components and 109 query molecules per library taken from the fragment-to-lead set of Woodhead et al. [@woodhead2024].
+They are `rxn101`--`rxn208` from the eMolecules combinatorial cookbook (Table S1 of Zhao et al. [@zhao2025]), spanning amide, urea and thiourea formation, the Buchwald--Hartwig, Sonogashira and Heck couplings, Mitsunobu etherification and alkylation, reductive amination and nucleophilic aromatic substitution, with 1000 reagents in each of the two components and 109 query molecules per library taken from the fragment-to-lead set of Woodhead et al. [@woodhead2024].
 
 The 10 three-component libraries are built from named multi-component reactions drawn from the review of Graziano et al. [@graziano2023]: the Betti, Doebner, Groebke--Blackburn--Bienaymé, Mannich, Niementowski, Orru, Passerini, Petasis and Povarov reactions, together with a sequential amide-coupling/Suzuki--Miyaura library, each with 100 reagents per component and 109 queries.
 Both library types therefore enumerate exactly 1,000,000 products per library ($1000^2$ and $100^3$), which is what makes the 2% budget identical across the panel (full per-library composition in SI Table S2).
 
 ### Scoring function
 
-The ground-truth scores were computed by Zhao et al., who scored every product in each library against each of the 109 queries with ROCS [@rush2005; @hawkins2007; @zhao2025].
+The ground-truth scores were computed by Zhao et al., who scored every product in each library against each of the 109 queries with ROCS (version 3.6.2.3) [@rush2005; @hawkins2007; @zhao2025].
 The score is the TanimotoCombo: shape plus color and pharmacophore overlap, each in the range 0--1, for a maximum of 2.0.
-Both the queries and the library products were represented as multiconformer ensembles generated with OMEGA [@hawkins2010].
-We use those scores unchanged, so no products were rescored in this work.
+Both the queries and the library products were represented as multiconformer ensembles generated with OMEGA [@hawkins2010]; Zhao et al. report OMEGA version 5.0.1.3.
 
 ### Methods compared
 
 The benchmark compares a four-method panel covering the prior-art baselines and the TACTICS contributions (@tbl-methods).
-Each method pairs the warmup regime native to it with its own selection rule, so the panel tests these coupled choices rather than every cell of a warmup $\times$ selection grid.
+Each method is run with the warmup it was designed with, the Standard warmup for Legacy Greedy and the Enhanced warmup for the other three, so the panel tests these coupled choices rather than every cell of a warmup $\times$ selection grid.
 
 | Method | Warmup regime | Selection rule | Batch size |
 |--------|---------------|----------------|:----------:|
@@ -218,14 +224,14 @@ Each method pairs the warmup regime native to it with its own selection rule, so
 | TACTICS RWS | Enhanced | Boltzmann roulette with GMIC-weighted rotation (@eq-flex) and an EMA-smoothed temperature scale (@eq-tempscale) | 100 |
 | TACTICS TT-TS | Enhanced | Two-sample disagreement (@eq-tt) with GMIC-weighted rotation and adaptive variance expansion (@eq-ttscale) | 100 |
 
-: The four-method benchmark panel. The Standard warmup gives every reagent its own dedicated trials, while the Enhanced warmup builds trials by stochastic parallel pairing (§2.1), which is what makes its warmup cost $C$-fold lower. Figures label each method by this pairing, combining the selection rule with its warmup regime: Legacy Greedy appears as Legacy Standard-Greedy, Legacy RWS as Legacy Enhanced-RWS, and the two TACTICS methods as TACTICS Enhanced-RWS (GMIC) and TACTICS Enhanced-TT-TS (GMIC). {#tbl-methods tbl-colwidths="[23,16,47,14]"}
+: The four-method benchmark panel. The Standard warmup gives every reagent its own dedicated trials, while the Enhanced warmup builds trials by stochastic parallel pairing (Sec. 2.1), which is what makes its warmup cost $C$-fold lower. Figures label each method by this pairing, combining the selection rule with its warmup regime: Legacy Greedy appears as Legacy Standard-Greedy, Legacy RWS as Legacy Enhanced-RWS, and the two TACTICS methods as TACTICS Enhanced-RWS (GMIC) and TACTICS Enhanced-TT-TS (GMIC). {#tbl-methods tbl-colwidths="[23,16,47,14]"}
 
 ### Evaluation budget
 
 All methods share the same per-library budget, set by a formula with a warmup floor.
 Per library, the total budget is `budget = max(2% × theoretical_library_size, warmup_cost + 10,000)`, where `theoretical_library_size` is the product of the reagent counts and the `+10,000` floor guarantees at least 10,000 search evaluations after warmup.
 All twenty ROCS libraries hold 1,000,000 products, so the 2% fraction binds and every library receives a 20,000-evaluation budget, identical across all four methods, with only the warmup/search split varying by warmup strategy.
-The 2% point is the canonical operating budget; §3.4 reports the 1--5% sweep that motivates it.
+The 2% point is the canonical operating budget; Sec. 3.4 reports the 1--5% sweep that motivates it.
 
 | Library class       | Products  | Warmup evals | Search evals | Total budget (2%) |
 |---------------------|-----------|--------------|--------------|-------------------|
@@ -236,12 +242,13 @@ The 2% point is the canonical operating budget; §3.4 reports the 1--5% sweep th
 
 ## 2.3 Statistical analysis
 
-Zhao et al. used uncorrected paired t-tests to compare differences in recovery between Legacy RWS and Legacy Greedy (from Klarich et al.) [@zhao2025].
-With four methods there are six pairwise comparisons per library, so separate paired t-tests would inflate the family-wise error rate; following Ash et al. [@ash2025] we instead use an omnibus repeated-measures ANOVA with Tukey HSD correction, which controls it.
+Zhao et al. used uncorrected paired t-tests to compare the recovery of Legacy RWS and Legacy Greedy (from Klarich et al.) [@zhao2025].
+With four methods there are six pairwise comparisons per library, and running a separate paired t-test for each would inflate the family-wise error rate: at a significance threshold of 0.05, the chance that at least one of six independent comparisons appears significant by chance alone is about 26%.
+We instead follow the guidelines of Ash et al. for comparing methods in small-molecule drug discovery, which include worked examples [@ash2025], and use a repeated-measures analysis of variance (ANOVA) followed by Tukey's honestly significant difference (HSD) test [@tukey1949].
 
-For each library and top-$N$ window, we compare the four methods with a single repeated-measures ANOVA.
+For each library and top-$N$ window, we compare the four methods with a single repeated-measures ANOVA, which tests whether mean recovery differs among the methods at all by comparing how much recovery varies between methods with how much it varies within each.
 The same 109 query molecules are run through every method, so the methods are compared query by query; because queries differ widely in difficulty, comparing within a query removes that variation and isolates the difference between the methods.
 Each method is also rerun 20 times per query with different random seeds, since the search is stochastic: these replicates sharpen each method's recovery estimate and capture its run-to-run variability.
 All $109 \times 20 = 2{,}180$ recovery values per method therefore enter one ANOVA per library and top-$N$ window, not one test per replicate.
-The ANOVA asks whether the four methods differ at all, and when they do, Tukey HSD [@tukey1949] identifies which pairs differ while holding the false-positive rate at 0.05 across the six comparisons.
-Both are computed with the statsmodels package [@seabold2010].
+When the ANOVA finds a difference, Tukey HSD compares every pair of methods and identifies which pairs differ, while holding the family-wise error rate at 0.05 across the six comparisons.
+Both tests are computed with the statsmodels package [@seabold2010].

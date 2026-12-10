@@ -1,91 +1,18 @@
-# Reproducibility code for TACTICS Paper 1
+# Reproducing the ROCS benchmark
 
-This directory contains everything needed to reproduce the benchmark, statistical
-analysis, and figures in the TACTICS Paper 1 manuscript (`../manuscript.qmd`).
+Start with the [repository quickstart](../README.md) for environment setup, one Orru query and the full four-method comparison. Run the documented commands from the repository root.
 
-## Quickstart
+| Script | Purpose |
+| --- | --- |
+| `config.py` | Declares the 20 ROCS libraries, five available methods and evaluation budget |
+| `run_benchmark.py` | Runs selected trials and writes search trajectories and a trial manifest |
+| `run_posthoc.py` | Compares search trajectories to the exhaustive ranking and computes recovery statistics |
+| `budget_sensitivity.py` | Compares the available budget runs |
+| `manuscript_plots_ROCS.py` | Marimo notebook for exploring manuscript figures |
+| `tests/test_library_resolution.py` | Checks configuration and resolves downloaded score tables against the reagent files |
 
-```bash
-# 1. Create the environment (one-time)
-conda env create -f environment.yml
-conda activate tactics-paper1
-# — or, with pip in your own venv —
-pip install -r requirements.txt
+`--queries-per-lib 1` selects the first query. `--replicates 1` runs each selected method once. For the full benchmark the defaults are all queries and 20 replicates. Use `--workers` to match the cores available on one machine and `--estimate` to inspect the planned trial count. Store each budget or independent experiment in its own output directory.
 
-# 2. Verify the library configuration resolves correctly
-pytest tests/ -v
+The paper also reports a 1–5% budget sweep. At low nominal fractions the warmup floor in `config.compute_budget` can set the actual evaluation count. See the Methods for how the budget is calculated.
 
-# 3. Fetch the benchmark scoring data (~few GB; one-time)
-python ../data/download_scores.py        # populates ../data/scores/
-
-# 4. Run the benchmark (single-node multiprocess)
-python run_benchmark.py --workers 32 --output-dir ../outputs/run1
-#   - Use --workers up to your node's core count.
-#   - Resumable: re-running with --skip-existing picks up where it left off.
-#   - 1% budget option: --budget-fraction 0.01.
-
-# 5. Post-hoc statistical analysis
-python run_posthoc.py --output-dir ../outputs/run1
-
-# 6. Half-budget union-recovery analysis (optional — Paper 1 Discussion §X)
-python run_union_recovery.py \
-    --benchmark-1pct ../outputs/run1pct \
-    --benchmark-2pct ../outputs/run1
-
-# 7. Regenerate every figure in the manuscript
-python make_figures.py --output-dir ../outputs/run1 --figures-dir ../figures
-```
-
-## Hardware sizing
-
-The full 5-method × 28-library × 20-replicate benchmark at the canonical 2% budget
-is ~1,200 CPU-hours; at 1% budget ~780 CPU-hours.
-
-| Cores  | Wall time at 2% | Wall time at 1% |
-|--------|-----------------|-----------------|
-| 16     | ~78 h           | ~50 h           |
-| 32     | ~38 h           | ~25 h           |
-| 48     | ~25 h           | ~16 h           |
-
-The runner is multiprocess-only and resumable, so single-node runs that exceed
-your scheduler's wall-time limit can be split across multiple submissions using
-`--skip-existing`. No cluster-specific scheduler scripts are provided — submit
-`run_benchmark.py` however your cluster requires.
-
-## What's in this directory
-
-| File                       | Purpose                                                                  |
-|----------------------------|--------------------------------------------------------------------------|
-| `config.py`                | **Single source of truth** for libraries, methods, naming conventions    |
-| `run_benchmark.py`         | Single-node multiprocess benchmark runner                                |
-| `run_posthoc.py`           | Recovery + ANOVA/Tukey/Welch/Friedman pipeline                           |
-| `run_union_recovery.py`    | Half-budget union-recovery analysis (TT-TS ∪ TACTICS RWS at 1%)          |
-| `make_figures.py`          | Regenerates every numbered figure in `../manuscript.qmd`                 |
-| `manuscript_plots_ROCS.py` | marimo notebook — ROCS manuscript figures (recovery, Zhao Fig 5, Tukey)  |
-| `diagnostic_plots_ROCS.py` | marimo notebook — GMIC mechanism / layer diagnostics                     |
-| `manuscript_sar_plots_ROCS.py` | marimo notebook — reagent SAR posterior-separation scatters (Riley-style) |
-| `tests/`                   | Smoke tests (library resolution, statistical pipeline integrity)         |
-| `requirements.txt`         | Pip dependencies, pinning `chem-tactics==1.1.0`                          |
-| `environment.yml`          | Conda equivalent of `requirements.txt`                                   |
-
-## Configuration
-
-All library metadata — names, MAXIMIZE/MINIMIZE mode, reagent-folder mapping,
-file-prefix rule — lives in `config.py`. The runners import it; there are no
-duplicate config sets to keep in sync. To add a new library, edit `config.py`
-in one place.
-
-## Citing
-
-If you use this reproducibility package, please cite both the paper and the
-Zenodo deposit:
-
-> Nandkeolyar, A., van den Broek, R. L., Jespers, W., Mobley, D. (in prep.).
-> *TACTICS: Thompson-Sampling-Assisted Chemical Targeting and Iterative
-> Compound Selection.* RSC Digital Discovery.
->
-> Reproducibility archive: Zenodo DOI 10.XXXX/zenodo.XXXXXXX
-
-## License
-
-Same as the parent manuscript repository.
+Scores, run outputs and environment dependencies must be available before regenerating analyses. Historical plotting scripts cover several stages of manuscript development. The current Quarto figure references are in `sections/` and `SI.qmd`.

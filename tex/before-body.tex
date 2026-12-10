@@ -22,8 +22,8 @@ $if(by-affiliation)$
 $for(by-affiliation)$\textsuperscript{$by-affiliation.number$}$by-affiliation.name$$sep$;\enspace $endfor$\par}
 $endif$
 \vskip 0.35em
-{\small\textsuperscript{*}\,Correspondence:\ %
-$for(by-author)$$if(by-author.attributes.corresponding)$\href{mailto:$by-author.email$}{$by-author.email$}\quad $endif$$endfor$\par}
+{\small\def\corrsep{}\textsuperscript{*}\,Correspondence:\ %
+$for(by-author)$$if(by-author.attributes.corresponding)$\corrsep\href{mailto:$by-author.email$}{$by-author.email$}\def\corrsep{;\ }$endif$$endfor$\par}
 \vskip 0.25em
 {\small\color{black!55}$date$\par}
 \end{center}

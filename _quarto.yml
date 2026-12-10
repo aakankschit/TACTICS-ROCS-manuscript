@@ -22,7 +22,7 @@ format:
     pdf-engine: lualatex
     geometry:
       - margin=1.15in
-    # Headings carry manual numbers (1.1, 2.1, …) matching the "§" cross-
+    # Headings carry manual numbers (1.1, 2.1, …) matching the "Sec." cross-
     # references, so leave Quarto auto-numbering off to avoid doubling.
     number-sections: false
     toc: false

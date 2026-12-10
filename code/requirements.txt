@@ -7,6 +7,8 @@ polars>=0.20,<2.0
 numpy>=1.26,<3.0
 pandas>=2.0,<3.0
 scipy>=1.11,<2.0
+pyarrow
+scikit-posthocs
 statsmodels>=0.14,<1.0
 scikit-learn>=1.3,<2.0
 
@@ -17,6 +19,9 @@ seaborn>=0.13,<1.0
 # Cheminformatics (transitively required by chem-tactics, pinned for hermetic install).
 rdkit>=2023.9
 useful_rdkit_utils>=0.5
+
+# Configuration tests.
+pytest>=7
 
 # Misc.
 tqdm>=4.65

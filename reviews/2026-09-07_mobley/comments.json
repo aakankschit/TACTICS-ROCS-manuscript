@@ -1,0 +1,5073 @@
+{
+ "schema": 2,
+ "round": {
+  "prefix": "DM2",
+  "reviewer": "David L. Mobley",
+  "initials": "DM",
+  "round": 2,
+  "received": "2026-09-07",
+  "pdf": "annotated.pdf",
+  "original": "reviews/2026-09-07_mobley_annotated.pdf",
+  "pdf_sha256": "d8cc291556513d569d928161e7559a6c2eaf860f074da35695b5753925680a8d",
+  "pages": 44,
+  "diff_pdf": true,
+  "matched_against": {
+   "commit": "71659af",
+   "dirty": false,
+   "describe": "the sources at commit `71659af`"
+  },
+  "sent": "71659af",
+  "created": "2026-10-24",
+  "tool": "manuscript-kit 0.1.0",
+  "source": "pdf",
+  "send_id": null,
+  "diff": {
+   "pdf": "diff.pdf",
+   "base": "71659af615",
+   "new": "c042d1a042",
+   "built": "2026-11-17T19:46:02",
+   "added": 232,
+   "deleted": 218,
+   "documents": {
+    "manuscript": [
+     1,
+     32
+    ],
+    "SI": [
+     33,
+     53
+    ]
+   },
+   "sources": "1220b26a8e18804c",
+   "key": "e64f8c0910166eba",
+   "marked": "585be3a5e82b"
+  },
+  "publish": {
+   "diff": {
+    "id": "13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX",
+    "url": "https://drive.google.com/file/d/13EZ70x9Ow9M99Wp_fkJP-jpUGaAK6GBX/view?usp=drivesdk",
+    "stamp": "7276016-1794962763719969462"
+   },
+   "doc": {
+    "id": "1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg",
+    "url": "https://docs.google.com/document/d/1CENsjndczmxQ2UFai5TNgVyVxeZlfYPtTLSLg446Gcg/edit?usp=drivesdk"
+   },
+   "published": "2026-11-17T19:46:15",
+   "commit": "c042d1a042",
+   "key": "2b199b68a8680cdd",
+   "shared": {
+    "DM": {
+     "email": "dmobley@uci.edu",
+     "role": "commenter",
+     "date": "2026-11-17"
+    }
+   }
+  }
+ },
+ "comments": [
+  {
+   "id": "DM2.01",
+   "seq": 1,
+   "page": 2,
+   "type": "Text+Highlight",
+   "xref": 732,
+   "author": "David Mobley",
+   "created": "2026-08-18T23:56",
+   "comment": "“their products” — which “their”? The libraries’? The vendors? The reactions?",
+   "quote": "their products",
+   "quote_kind": "highlight",
+   "context": "Contract research organizations:such as Enamine, WuXi AppTec and eMolecules supply libraries of this kind at scale, and advances in automated synthesis and the growing catalogue of procurable reagents have made their products not only enumerable in silico but orderable and testable3–5.",
+   "replies": [],
+   "rect": [
+    545.8,
+    241.1,
+    569.8,
+    265.1
+   ],
+   "crop": "crops/DM2.01.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 7,
+    "end_line": null,
+    "text": "Contract research organizations such as Enamine, WuXi AppTec and eMolecules supply libraries of this kind at scale, and advances in automated synthesis and the growing catalogue of procurable reagents have made their products not only enumerable in silico but orderable and testable [@coley2019; @tom2024; @warr2022].",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 7,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 36,
+      "score": 62.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 28,
+      "score": 59.6
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 7,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to “the products of these libraries”, so “their” now clearly refers to the libraries.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 732,
+   "diff": {
+    "page": 2,
+    "line": 4,
+    "view": "now",
+    "y": 133.4
+   }
+  },
+  {
+   "id": "DM2.02",
+   "seq": 2,
+   "page": 2,
+   "type": "Text",
+   "xref": 743,
+   "author": "David Mobley",
+   "created": "2026-08-18T23:59",
+   "comment": "“the unit that matters… is a single reaction scheme” is unclear to me; in what sense is “a single reaction scheme” a “unit” and why is this singled out? Are you saying that a selection algorithm works only with a single reaction scheme at once?",
+   "quote": "at",
+   "quote_kind": "line",
+   "context": "The unit that matters to a selection algorithm is a single reaction scheme together with the reagents available for it, and even at that level a two- or three-component library can span thousands to hundreds of millions of products, depending on the size of the reagent sets and the filters applied2. :",
+   "replies": [],
+   "rect": [
+    534.0,
+    421.0,
+    558.0,
+    445.0
+   ],
+   "crop": "crops/DM2.02.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 12,
+    "end_line": null,
+    "text": "The unit that matters to a selection algorithm is a single reaction scheme together with the reagents available for it, and even at that level a two- or three-component library can span thousands to hundreds of millions of products, depending on the size of the reagent sets and the filters applied [@grygorenko2020].",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 12,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 10,
+      "score": 58.5
+     },
+     {
+      "file": "manuscript.qmd",
+      "line": 49,
+      "score": 58.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 12,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Yes, that is the point. The sentence now says that a selection algorithm searches one such library at a time: a single reaction scheme together with the reagents available for it.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 743,
+   "diff": {
+    "page": 2,
+    "line": 12,
+    "view": "now",
+    "y": 257.3
+   }
+  },
+  {
+   "id": "DM2.03",
+   "seq": 3,
+   "page": 2,
+   "type": "Text+Highlight",
+   "xref": 751,
+   "author": "David Mobley",
+   "created": "2026-08-19T00:00",
+   "comment": "I am confused about whether this is trying to say something profound, or trying to say something simple in a lot of unnecessary words. Aren’t you just saying “screening ultra-large libraries is expensive because even cheap scoring functions are costly when applied to so many compounds”?",
+   "quote": "Screens on scale are demanding but achievable, so the difficulty presented by an ultra-large library is that scoring every product is impossible. It is that the scoring function, however cheap, has be applied to every one of them, which makes the:number of products a virtual-screening pipeline can score VS pipeline can afford",
+   "quote_kind": "highlight",
+   "context": "Screens on that scale are demanding but achievable, so the difficulty presented by an ultra-large library is not that scoring every product is impossible. It is that the scoring function, however cheap, has to be applied to every one of them, which makes the:number of products a VS pipeline can afford to score the limiting factor in a campaign4–7 5,8.",
+   "replies": [],
+   "rect": [
+    542.6,
+    543.0,
+    566.6,
+    567.0
+   ],
+   "crop": "crops/DM2.03.png",
+   "crop_size": [
+    1440,
+    323
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 15,
+    "end_line": 16,
+    "text": "Screens on that scale are demanding but achievable, so the difficulty presented by an ultra-large library is not that scoring every product is impossible.",
+    "score": 98.5,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 15,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 16,
+      "score": 99.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 26,
+      "score": 78.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 15,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The two sentences are replaced by the simpler point you read them as: screening at that scale is achievable but expensive, because even a cheap scoring function becomes costly when applied to every product.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 751,
+   "diff": {
+    "page": 2,
+    "line": 19,
+    "view": "removed",
+    "y": 366.5
+   }
+  },
+  {
+   "id": "DM2.04",
+   "seq": 4,
+   "page": 2,
+   "type": "Text",
+   "xref": 775,
+   "author": "David Mobley",
+   "created": "2026-08-19T00:06",
+   "comment": "This almost duplicates TACTICS-docking manuscript.",
+   "quote": "approximately",
+   "quote_kind": "line",
+   "context": "Klarich et al. estimate that exhaustively docking a billion molecules on cloud resources costs approximately $12,000, and that carrying the same calculation out over fifty billion molecules would cost approximately $600,000, which exceeds the VS budget of most organizations10.",
+   "replies": [],
+   "rect": [
+    538.0,
+    632.0,
+    562.0,
+    656.0
+   ],
+   "crop": "crops/DM2.04.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 18,
+    "end_line": null,
+    "text": "Klarich et al. estimate that exhaustively docking a billion molecules on cloud resources costs approximately \\$12,000, and that carrying the same calculation out over fifty billion molecules would cost approximately \\$600,000, which exceeds the VS budget of most organizations [@klarich2024].",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 18,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 19,
+      "score": 66.5
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 30,
+      "score": 54.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 17,
+    "state": "edited",
+    "checked": "2026-11-15"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Cut the docking cost sentence, which the docking paper already gives; the cost argument here now rests on the ligand-based (ROCS) figures, which are specific to this paper.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-11-15",
+   "source_ref": 775,
+   "diff": {
+    "page": 2,
+    "line": 26,
+    "view": "removed",
+    "y": 468.9
+   }
+  },
+  {
+   "id": "DM2.05",
+   "seq": 5,
+   "page": 3,
+   "type": "Text+Highlight",
+   "xref": 762,
+   "author": "David Mobley",
+   "created": "2026-08-19T00:02",
+   "comment": "One wouldn’t have to do conformer generation again",
+   "quote": "new target, costs",
+   "quote_kind": "highlight",
+   "context": "Because a fresh search has to be run for every new query molecule and every new target, these costs are incurred again repeatedly with each campaign rather than being paid once.",
+   "replies": [],
+   "rect": [
+    536.2,
+    247.7,
+    560.2,
+    271.7
+   ],
+   "crop": "crops/DM2.05.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 23,
+    "end_line": null,
+    "text": "Because a fresh search has to be run for every new query molecule and every new target, these costs are incurred again repeatedly with each campaign rather than being paid once.",
+    "score": 96.2,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 23,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 46,
+      "score": 58.3
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 58,
+      "score": 57.8
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 21,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Agreed: the conformer ensembles need to be generated only once. Only the search recurs for each new query molecule, and the sentence now says so.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 762,
+   "diff": {
+    "page": 2,
+    "line": 39,
+    "view": "now",
+    "y": 665.9
+   }
+  },
+  {
+   "id": "DM2.06",
+   "seq": 6,
+   "page": 4,
+   "type": "Text+Highlight",
+   "xref": 782,
+   "author": "David Mobley",
+   "created": "2026-08-19T00:08",
+   "comment": "“estimate of the arm” seems not correct; “estimate of the reward of the arm”?",
+   "quote": "the agent’s estimate arm that was pulled, so",
+   "quote_kind": "highlight",
+   "context": "Every pull serves two purposes at once, because it both collects a reward and sharpens the agent’s estimate of the arm that was pulled, so the agent has to weigh pulling the arm that currently looks best against pulling one whose value is still uncertain.",
+   "replies": [],
+   "rect": [
+    542.8,
+    249.0,
+    566.8,
+    273.0
+   ],
+   "crop": "crops/DM2.06.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 40,
+    "end_line": null,
+    "text": "Every pull serves two purposes at once, because it both collects a reward and sharpens the agent's estimate of the arm that was pulled, so the agent has to weigh pulling the arm that currently looks best against pulling one whose value is still uncertain.",
+    "score": 91.9,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 40,
+      "score": 97.9
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 12,
+      "score": 59.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 30,
+      "score": 57.9
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 38,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to “estimate of that arm’s average payout”.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 782,
+   "diff": {
+    "page": 3,
+    "line": 27,
+    "view": "now",
+    "y": 487.9
+   }
+  },
+  {
+   "id": "DM2.07",
+   "seq": 7,
+   "page": 4,
+   "type": "Text+Highlight",
+   "xref": 795,
+   "author": "David Mobley",
+   "created": "2026-08-19T00:09",
+   "comment": "“… one sample… EACH ROUND…”??? It’s not only one sample ever, maybe rephrase/make more clear?",
+   "quote": "value, drawing one sample from every distribution,",
+   "quote_kind": "highlight",
+   "context": "TS addresses the bandit :problem by maintaining a probability distribution over:each arm’s unknown value, drawing one sample from every distribution, and pulling the arm whose sampled value is highest, so that arms which look consistently good are pulled most often while arms whose value remains uncertain continue to be pulled from time to time.: Because the choice is made among reagents, the library never has to be enumerated, and because no surrogate model is involved, nothing has to be retrained when the target or the scoring function changes.",
+   "replies": [],
+   "rect": [
+    548.0,
+    532.2,
+    572.0,
+    556.2
+   ],
+   "crop": "crops/DM2.07.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 44,
+    "end_line": null,
+    "text": "TS addresses the bandit problem by maintaining a probability distribution over each arm's unknown value, drawing one sample from every distribution, and pulling the arm whose sampled value is highest, so that arms which look consistently good are pulled most often while arms whose value remains uncertain continue to be pulled from time to time.",
+    "score": 98.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 44,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 46,
+      "score": 71.5
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 58,
+      "score": 59.7
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 42,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The sentence now says that, in each round, one sample is drawn from every distribution, so it is not one sample in total.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 795,
+   "diff": {
+    "page": 3,
+    "line": 35,
+    "view": "now",
+    "y": 605.0
+   }
+  },
+  {
+   "id": "DM2.08",
+   "seq": 8,
+   "page": 4,
+   "type": "Text+Highlight",
+   "xref": 793,
+   "author": "David Mobley",
+   "created": "2026-08-19T00:10",
+   "comment": "“nothing has to be retrained” is confusing because it sounds like you’re saying the results are transferable across targets or scoring functions, which isn’t the case. I think you mean just that you can reuse the same framework when the target or scoring function changes, right?",
+   "quote": "model is involved, nothing has to be retrained when the target or the scoring function changes.",
+   "quote_kind": "highlight",
+   "context": "TS addresses the bandit :problem by maintaining a probability distribution over:each arm’s unknown value, drawing one sample from every distribution, and pulling the arm whose sampled value is highest, so that arms which look consistently good are pulled most often while arms whose value remains uncertain continue to be pulled from time to time.: Because the choice is made among reagents, the library never has to be enumerated, and because no surrogate model is involved, nothing has to be retrained when the target or the scoring function changes.",
+   "replies": [],
+   "rect": [
+    545.0,
+    607.1,
+    569.0,
+    631.1
+   ],
+   "crop": "crops/DM2.08.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 46,
+    "end_line": null,
+    "text": "Because the choice is made among reagents, the library never has to be enumerated, and because no surrogate model is involved, nothing has to be retrained when the target or the scoring function changes.",
+    "score": 90.5,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 46,
+      "score": 96.5
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 44,
+      "score": 78.2
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 202,
+      "score": 68.8
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 44,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Replaced with “there is no model to train before a new target or scoring function can be searched”, which is the point you describe.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 793,
+   "diff": {
+    "page": 4,
+    "line": 1,
+    "view": "now",
+    "y": 89.5
+   }
+  },
+  {
+   "id": "DM2.09",
+   "seq": 9,
+   "page": 4,
+   "type": "Text+Highlight",
+   "xref": 797,
+   "author": "David Mobley",
+   "created": "2026-08-19T00:11",
+   "comment": "what are “the expensive scoring calls”? Maybe you mean “other methods with expensive scoring calls…”?",
+   "quote": "the expensive scoring calls can run concurrently. These",
+   "quote_kind": "highlight",
+   "context": "TS also accepts scores from any evaluator that returns a single number per product and selects a batch of products in each cycle, so that the expensive scoring calls can be run concurrently. These properties together make it the most viable of the three approaches for budget-limited combinatorial screening, and we:therefore extend the TS family rather than replacing it, .:",
+   "replies": [],
+   "rect": [
+    538.9,
+    641.3,
+    562.9,
+    665.3
+   ],
+   "crop": "crops/DM2.09.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 47,
+    "end_line": 48,
+    "text": "TS also accepts scores from any evaluator that returns a single number per product and selects a batch of products in each cycle, so that the expensive scoring calls can be run concurrently.",
+    "score": 95.7,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 47,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 48,
+      "score": 78.2
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 43,
+      "score": 56.8
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 45,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The sentence now says that the products in a batch can be scored in parallel, which matters when each score is expensive to compute.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 797,
+   "diff": {
+    "page": 4,
+    "line": 4,
+    "view": "now",
+    "y": 133.4
+   }
+  },
+  {
+   "id": "DM2.10",
+   "seq": 10,
+   "page": 5,
+   "type": "Text+Highlight",
+   "xref": 839,
+   "author": "David Mobley",
+   "created": "2026-08-19T23:41",
+   "comment": "“with”",
+   "quote": "work in it",
+   "quote_kind": "line",
+   "context": "Similarity scoring of this kind is the setting in which reagent-space TS has been most thoroughly characterized, and it is the setting in which an exhaustively scored ground truth is available, which is why we work in it here. :",
+   "replies": [],
+   "rect": [
+    549.4,
+    239.0,
+    573.4,
+    263.0
+   ],
+   "crop": "crops/DM2.10.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 54,
+    "end_line": null,
+    "text": "Similarity scoring of this kind is the setting in which reagent-space TS has been most thoroughly characterized, and it is the setting in which an exhaustively scored ground truth is available, which is why we work in it here.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 54,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 60,
+      "score": 50.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 28,
+      "score": 49.7
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 52,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to “which is why we use it here”.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 839,
+   "diff": {
+    "page": 4,
+    "line": 14,
+    "view": "now",
+    "y": 286.5
+   }
+  },
+  {
+   "id": "DM2.11",
+   "seq": 11,
+   "page": 5,
+   "type": "Text+Highlight",
+   "xref": 840,
+   "author": "David Mobley",
+   "created": "2026-08-19T23:41",
+   "comment": "To be clear, the uncertainty is the belief, so a larger belief means a larger uncertainty?\n\nHold on, maybe you mean the belief is the running estimate of each reagent’s quality? Rephrase “a quantity” to be clear which it’;s referring to.",
+   "quote": ":a quantity we refer as the belief.",
+   "quote_kind": "highlight",
+   "context": "Their method maintains a running estimate of each reagent’s quality together with the uncertainty in that estimate, :a quantity we refer to as the reagent’s belief.",
+   "replies": [],
+   "rect": [
+    531.9,
+    323.3,
+    555.9,
+    347.3
+   ],
+   "crop": "crops/DM2.11.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 57,
+    "end_line": null,
+    "text": "Their method maintains a running estimate of each reagent's quality together with the uncertainty in that estimate, a quantity we refer to as the reagent's belief.",
+    "score": 97.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 57,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 76,
+      "score": 56.9
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 32,
+      "score": 56.7
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 57,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The belief is now defined as a probability distribution over the reagent’s quality, whose mean is the running estimate and whose width is the uncertainty.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 840,
+   "diff": {
+    "page": 4,
+    "line": 17,
+    "view": "now",
+    "y": 337.2
+   }
+  },
+  {
+   "id": "DM2.12",
+   "seq": 12,
+   "page": 5,
+   "type": "Text+Highlight",
+   "xref": 862,
+   "author": "David Mobley",
+   "created": "2026-08-19T23:56",
+   "comment": "What does it mean to draw a score from the belief? \n\nThe way you just explained belief, it sounds like an estimate of how good a reagent is, NOT something that contains scores.",
+   "quote": "score belief",
+   "quote_kind": "highlight",
+   "context": "At each iteration it draws a single sampled score from every reagent’s belief and selects the reagent whose sampled score is highest in each component.",
+   "replies": [],
+   "rect": [
+    534.9,
+    350.7,
+    558.9,
+    374.7
+   ],
+   "crop": "crops/DM2.12.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 58,
+    "end_line": null,
+    "text": "At each iteration it draws a single sampled score from every reagent's belief and selects the reagent whose sampled score is highest in each component.",
+    "score": 93.3,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 58,
+      "score": 99.3
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 82,
+      "score": 67.5
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 44,
+      "score": 63.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 56,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The text now says the method draws one plausible value of quality from every reagent’s belief and selects the reagent whose drawn value is highest, consistent with the Methods wording.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 862,
+   "diff": {
+    "page": 4,
+    "line": 23,
+    "view": "now",
+    "y": 425.0
+   }
+  },
+  {
+   "id": "DM2.13",
+   "seq": 13,
+   "page": 5,
+   "type": "Text+Highlight",
+   "xref": 885,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:04",
+   "comment": "It seems odd to say this is called “round-robin selection” and then call it roulette wheel selection. Maybe “known as round-robin or roulette-wheel selection” (??).",
+   "quote": "known as selection11. We refer to their method as Legacy Roulette-Wheel Selection (Legacy Across",
+   "quote_kind": "highlight",
+   "context": "Zhao et al. addressed this by replacing the greedy choice with a weighted random draw, so that lower-ranked reagents retain some chance of being selected, and by cycling which reaction component is searched more broadly, one component per cycle in a fixed repeating order known as round-robin selection11. We refer to their method as Legacy Roulette-Wheel Selection (Legacy RWS). Across 109 queries run against twenty",
+   "replies": [],
+   "rect": [
+    535.5,
+    676.9,
+    559.5,
+    700.9
+   ],
+   "crop": "crops/DM2.13.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 66,
+    "end_line": 67,
+    "text": "We refer to their method as Legacy Roulette-Wheel Selection (Legacy RWS).",
+    "score": 98.6,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 66,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 59,
+      "score": 80.4
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 65,
+      "score": 78.9
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 64,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Not as suggested: the two names describe different mechanisms (roulette wheel is the weighted reagent draw; round-robin is the fixed component rotation), so each is now named where it is described.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 885,
+   "diff": {
+    "page": 4,
+    "line": 39,
+    "view": "now",
+    "y": 665.9
+   }
+  },
+  {
+   "id": "DM2.14",
+   "seq": 14,
+   "page": 6,
+   "type": "Text+Highlight",
+   "xref": 897,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:08",
+   "comment": "Don’t say what the question is not, just say what it is.",
+   "quote": "Both legacy methods already recover most the top 100 products while evaluating only :a small percentage of a library, the open question is consequently no longer whether searching in reagent space works. The question that remains is how much further recovery can be raised fixed evaluation budget, the objective of this work.",
+   "quote_kind": "highlight",
+   "context": "Both legacy methods already recover most of the top 100 products while evaluating only :a small percentage of a library, and the open question is consequently no longer whether searching in reagent space works. The question that remains is how much further recovery can be raised at a fixed evaluation budget, and that is the objective of this work.",
+   "replies": [],
+   "rect": [
+    550.7,
+    267.6,
+    574.7,
+    291.6
+   ],
+   "crop": "crops/DM2.14.png",
+   "crop_size": [
+    1440,
+    323
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 73,
+    "end_line": null,
+    "text": "The question that remains is how much further recovery can be raised at a fixed evaluation budget, and that is the objective of this work.",
+    "score": 96.7,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 73,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 72,
+      "score": 99.9
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 223,
+      "score": 71.6
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 73,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The paragraph now states the question directly: how much further recovery can be raised at a fixed evaluation budget.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 897,
+   "diff": {
+    "page": 5,
+    "line": 10,
+    "view": "removed",
+    "y": 228.0
+   }
+  },
+  {
+   "id": "DM2.15",
+   "seq": 15,
+   "page": 6,
+   "type": "Text",
+   "xref": 911,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:09",
+   "comment": "Seems like you could shorten this a lot and just say something like “Here, we consider shape-based screens focused not only on finding the most similar compounds, but on scaffold hopping, so we consider a range of top-N windows…”. That said, it’s not totally clear to me why considering a range of top-N windows has anything to do with scaffold hopping.",
+   "quote": "that",
+   "quote_kind": "line",
+   "context": "Prior work reports recovery over the top 100 products of :a query, whereas the purpose of a shape-based screen is to reach chemically distinct scaffolds that share the query’s shape and pharmacophore rather than to enumerate its close analogues20.",
+   "replies": [],
+   "rect": [
+    544.7,
+    346.6,
+    568.7,
+    370.6
+   ],
+   "crop": "crops/DM2.15.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 75,
+    "end_line": null,
+    "text": "Prior work reports recovery over the top 100 products of a query, whereas the purpose of a shape-based screen is to reach chemically distinct scaffolds that share the query's shape and pharmacophore rather than to enumerate its close analogues [@rush2005].",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 75,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 5,
+      "score": 59.7
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 60,
+      "score": 59.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 72,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Shortened from four sentences to three, and the missing causal step is now stated: scaffold hops rank below close analogues, so a narrow top-N window mainly rewards finding analogues.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 911,
+   "diff": {
+    "page": 5,
+    "line": 16,
+    "view": "now",
+    "y": 315.8
+   }
+  },
+  {
+   "id": "DM2.16",
+   "seq": 16,
+   "page": 6,
+   "type": "Text+Highlight",
+   "xref": 910,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:12",
+   "comment": "I feel it’s essentially always better to say things positively (focusing on what you did/what you want to do) then negatively (critiquing something). Here you could just say “An ideal search method would initially explore reagents broadly, and only narrow the search as evidence becomes compelling about the quality of a given reagent. However, legacy methods…”",
+   "quote": "Exploration is fixed rather than learned Neither legacy method changes how it explores as the search accumulates evidence.",
+   "quote_kind": "highlight",
+   "context": "1.3 Exploration is fixed rather than learned Neither legacy method changes how it explores as the search accumulates evidence.",
+   "replies": [],
+   "rect": [
+    541.9,
+    681.1,
+    565.9,
+    705.1
+   ],
+   "crop": "crops/DM2.16.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 80,
+    "text": "Neither legacy method adapts its exploration in this way.",
+    "score": null,
+    "method": "agent"
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 80,
+    "state": "same",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The section now opens on what an ideal search would do, then says neither legacy method does this; the closing sentence is folded into the opener.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 910,
+   "diff": {
+    "page": 5,
+    "line": 29,
+    "view": "now",
+    "y": 526.5
+   }
+  },
+  {
+   "id": "DM2.17",
+   "seq": 17,
+   "page": 6,
+   "type": "Text",
+   "xref": 912,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:11",
+   "comment": "I feel it’s essentially always better/clearer to say things positively than negatively. For example, you coudl say “An ideal search method would explore reagents until it finds the most promising ones, and only then narrow the search to focus on the best regions of chemical space. However, neither legacy method does this, instead ….”",
+   "quote": "",
+   "quote_kind": "none",
+   "context": "",
+   "replies": [],
+   "rect": [
+    294.0,
+    893.4,
+    318.0,
+    917.4
+   ],
+   "crop": "crops/DM2.17.png",
+   "crop_size": [
+    1440,
+    54
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 80,
+    "text": "Neither legacy method adapts its exploration in this way.",
+    "score": null,
+    "method": "manual"
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 80,
+    "state": "same",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "duplicate",
+   "response": "",
+   "links": {
+    "duplicate_of": "DM2.16"
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [
+    "off_page",
+    "no_text"
+   ],
+   "source_ref": 912,
+   "diff": {
+    "page": 5,
+    "line": 29,
+    "view": "now",
+    "y": 526.5
+   }
+  },
+  {
+   "id": "DM2.18",
+   "seq": 18,
+   "page": 7,
+   "type": "Text+Highlight",
+   "xref": 936,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:19",
+   "comment": "Awkwardly long sentence",
+   "quote": "At :a generous evaluation budget and :a narrow recovery window, the products being sought are the closest analogues the query, they are built from the reagents that any identifies first, and the methods are consequently difficult to tell apart. The",
+   "quote_kind": "highlight",
+   "context": "At :a generous evaluation budget and :a narrow recovery window, the products being sought are the closest analogues of the query, they are built from the reagents that any method identifies first, and the methods are consequently difficult to tell apart. The differences between them emerge at the operating points that make screening hard, which are the wider recovery windows described above and the tighter budgets that an ultra-large library imposes.",
+   "replies": [],
+   "rect": [
+    532.3,
+    329.6,
+    556.3,
+    353.6
+   ],
+   "crop": "crops/DM2.18.png",
+   "crop_size": [
+    1440,
+    324
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 88,
+    "end_line": 89,
+    "text": "At a generous evaluation budget and a narrow recovery window, the products being sought are the closest analogues of the query, they are built from the reagents that any method identifies first, and the methods are consequently difficult to tell apart.",
+    "score": 97.9,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 88,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 89,
+      "score": 78.5
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 223,
+      "score": 70.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 85,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Split into two sentences.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 936,
+   "diff": {
+    "page": 6,
+    "line": 1,
+    "view": "now",
+    "y": 89.5
+   }
+  },
+  {
+   "id": "DM2.19",
+   "seq": 19,
+   "page": 7,
+   "type": "Text+Highlight",
+   "xref": 949,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:20",
+   "comment": "This doesn’t need to be a major point here (or above!) unless it is going to end up being important. As I recall it does end up being somewhat important sometimes, but it’s not clear that means you need toc all it out in the intro. Probably just give those results/comment on them later.",
+   "quote": "an ultra-large library imposes. Because prior :work reports recovery mainly at a single narrow top-N; this work resolves recovery across the top-N range (§3.2, §3.3, §3.4) window and :a single budget, we resolve it across windows from top-25 to top-250 and across evaluation budgets ranging from 5% of the library.",
+   "quote_kind": "highlight",
+   "context": "The differences between them emerge at the operating points that make screening hard, which are the wider recovery windows described above and the tighter budgets that an ultra-large library imposes. Because prior :work reports recovery at a single narrow §3.4) window and :a single budget, we resolve it across windows from top-25 to top-250 and across evaluation budgets ranging from :1 to 5% of the library.",
+   "replies": [],
+   "rect": [
+    530.8,
+    405.0,
+    554.8,
+    429.0
+   ],
+   "crop": "crops/DM2.19.png",
+   "crop_size": [
+    1440,
+    324
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 90,
+    "end_line": null,
+    "text": "Because prior work reports recovery at a single narrow window and a single budget, we resolve it across windows from top-25 to top-250 and across evaluation budgets ranging from 1 to 5% of the library.",
+    "score": 97.9,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 90,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 89,
+      "score": 79.2
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 223,
+      "score": 70.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 88,
+    "state": "moved",
+    "checked": "2026-11-09"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Trimmed the intro to one sentence saying the benchmark varies both the recovery window and the evaluation budget, with a pointer to Methods 2.2. The specific ranges and the comparison with prior work's single window and single budget are gone from the introduction; the window and budget trends are reported in Results 3.1 and 3.4, where the numbers are. The scaffold-hopping rationale for looking at wider windows is unchanged.",
+   "links": {},
+   "group": null,
+   "proposal": {
+    "summary": "Make the window-and-budget setup once, at the end of Sec. 1.2, and delete the Sec. 1.3 paragraph that previewed where the methods differ.",
+    "edits": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 74,
+      "old": "We therefore report recovery over a range of top-$N$ windows, where a window is the set of the $N$ best-scoring products of a query, up to $N = 250$, and treat the wider windows as the more demanding and more relevant measure.\nThe ceiling of 250 reflects practice as well as chemistry: a campaign purchases and tests only as many compounds as its budget allows.",
+      "new": "We therefore report recovery over top-$N$ windows from $N = 25$ to $N = 250$, where a window is the set of the $N$ best-scoring products of a query, and treat the wider windows as the more demanding and more relevant measure.\nThe ceiling of 250 reflects practice as well as chemistry: a campaign purchases and tests only as many compounds as its budget allows.\nPrior work also reports recovery at a single evaluation budget, and because the budget is what limits a screen, we repeat the benchmark at budgets from 1 to 5% of the library."
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 83,
+      "old": "\nWhether adapting exploration in this way makes a difference depends on the operating point at which a method is measured.\nAt a generous evaluation budget and a narrow recovery window, the products being sought are the closest analogues of the query.\nThey are built from the reagents that any method identifies first, so the methods are difficult to tell apart.\nThe differences between them emerge at the operating points that make screening hard, which are the wider recovery windows described above and the tighter budgets that an ultra-large library imposes.\nBecause prior work reports recovery at a single narrow window and a single budget, we resolve it across windows from top-25 to top-250 and across evaluation budgets ranging from 1 to 5% of the library.",
+      "new": ""
+     }
+    ],
+    "reply": "Agreed. The Introduction now says once, briefly, at the end of Sec. 1.2, why we measure recovery across top-$N$ windows and evaluation budgets; the paragraph that previewed where the methods differ is gone, and those trends are reported and discussed only in Results (Secs. 3.1, 3.2 and 3.4).",
+    "caveats": [
+     "The new sentence keeps the old claim that prior work used a single evaluation budget. Confirm that neither Zhao et al. nor Klarich et al. varied it, or drop the clause.",
+     "The cut removes the forward claim that the methods are hard to tell apart at generous budgets and narrow windows; it now appears only as a result (Secs. 3.1 and 3.4, the abstract).",
+     "\"budget\" appears in consecutive sentences with two meanings (purchase budget, then evaluation budget).",
+     "DM2.18's reply (\"Split into two sentences\") described sentences this edit deletes; update it if you accept."
+    ],
+    "by": "drafter",
+    "state": "pending",
+    "created": "2026-11-01T21:14"
+   },
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-11-09",
+   "source_ref": 949,
+   "diff": {
+    "page": 6,
+    "line": 4,
+    "view": "removed",
+    "y": 133.4
+   }
+  },
+  {
+   "id": "DM2.20",
+   "seq": 20,
+   "page": 7,
+   "type": "Text+Highlight",
+   "xref": 947,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:21",
+   "comment": "Maybe say WHY this is important to control? (I think it’s because otherwie you’ll get lots of false positives easily if you do too many comparisons?)",
+   "quote": "framework Comparing methods whole benchmark also requires controlling how many statistical comparisons are made. used",
+   "quote_kind": "highlight",
+   "context": "framework Comparing methods across a whole benchmark also requires controlling how many statistical comparisons are made. Klarich et al. used :t-tests with :a Bonferroni correction applied across the comparisons made:within a single figure, and Zhao et al. used :paired t-tests within each library without any correction across libraries or methods10,11.",
+   "replies": [],
+   "rect": [
+    533.3,
+    489.7,
+    557.3,
+    513.7
+   ],
+   "crop": "crops/DM2.20.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 92,
+    "end_line": 93,
+    "text": "Comparing methods across a whole benchmark also requires controlling how many statistical comparisons are made.",
+    "score": 96.8,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 92,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 93,
+      "score": 79.6
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 95,
+      "score": 59.8
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 92,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Now states why: each significance test carries a small chance of a false positive, and across many tests some differences will appear significant by chance alone.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 947,
+   "diff": {
+    "page": 6,
+    "line": 8,
+    "view": "now",
+    "y": 198.7
+   }
+  },
+  {
+   "id": "DM2.21",
+   "seq": 21,
+   "page": 7,
+   "type": "Text",
+   "xref": 974,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:22",
+   "comment": "I’m not totally clear in this paragraph what we’re comparing with what. You’re clearly trying to avoid some type of statistical error (and I have a hunch what it is) but you haven’t explained, and I don’t know what a Bonferroni correction is.",
+   "quote": "libraries or",
+   "quote_kind": "line",
+   "context": "Klarich et al. used :t-tests with :a Bonferroni correction applied across the comparisons made:within a single figure, and Zhao et al. used :paired t-tests within each library without any correction across libraries or methods10,11.",
+   "replies": [],
+   "rect": [
+    543.3,
+    545.2,
+    567.3,
+    569.2
+   ],
+   "crop": "crops/DM2.21.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 93,
+    "end_line": null,
+    "text": "Klarich et al. used t-tests with a Bonferroni correction applied across the comparisons made within a single figure, and Zhao et al. used paired t-tests within each library without any correction across libraries or methods [@klarich2024; @zhao2025].",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 93,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 94,
+      "score": 61.8
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 67,
+      "score": 61.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 91,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Bonferroni is now defined inline as dividing the significance threshold by the number of tests.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 974,
+   "diff": {
+    "page": 6,
+    "line": 13,
+    "view": "now",
+    "y": 271.9
+   }
+  },
+  {
+   "id": "DM2.22",
+   "seq": 22,
+   "page": 7,
+   "type": "Text+Highlight",
+   "xref": 973,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:23",
+   "comment": "What’s a family-wise error rate?",
+   "quote": "the family-wise error rate.",
+   "quote_kind": "highlight",
+   "context": "With four methods there are six pairwise comparisons in each library and twenty libraries in the panel, so testing every pair separately would inflate the family-wise error rate.",
+   "replies": [],
+   "rect": [
+    539.7,
+    580.5,
+    563.7,
+    604.5
+   ],
+   "crop": "crops/DM2.22.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 94,
+    "end_line": null,
+    "text": "With four methods there are six pairwise comparisons in each library and twenty libraries in the panel, so testing every pair separately would inflate the family-wise error rate.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 94,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 240,
+      "score": 70.9
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 95,
+      "score": 62.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 92,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Defined inline as the probability that at least one comparison appears significant by chance alone.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 973,
+   "diff": {
+    "page": 6,
+    "line": 16,
+    "view": "now",
+    "y": 315.8
+   }
+  },
+  {
+   "id": "DM2.23",
+   "seq": 23,
+   "page": 8,
+   "type": "Text+Highlight",
+   "xref": 990,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:24",
+   "comment": "“values”? Does this mean “reagents” or something else?",
+   "quote": "values",
+   "quote_kind": "highlight",
+   "context": "TACTICS TT-TS explores on a different principle: it draws two plausible values for each component rather than one and reads disagreement between them as evidence that the component is unresolved, so exploration is directed at the reagents whose quality is least certain.",
+   "replies": [],
+   "rect": [
+    539.1,
+    419.4,
+    563.1,
+    443.4
+   ],
+   "crop": "crops/DM2.23.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 104,
+    "end_line": null,
+    "text": "TACTICS TT-TS explores on a different principle: it draws two plausible values for each component rather than one and reads disagreement between them as evidence that the component is unresolved, so exploration is directed at the reagents whose quality is least certain.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 104,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 85,
+      "score": 53.4
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 100,
+      "score": 53.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 102,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Replaced “values” with “samples”: TT-TS draws two samples from each reagent’s belief rather than one, and when the two draws favor different reagents in a component, the method compares them.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 990,
+   "diff": {
+    "page": 6,
+    "line": 32,
+    "view": "now",
+    "y": 577.2
+   }
+  },
+  {
+   "id": "DM2.24",
+   "seq": 24,
+   "page": 9,
+   "type": "Text+Highlight",
+   "xref": 994,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:26",
+   "comment": "What do you mean “call on the same mechanisms”? This sounds like you’re talking about a function call or something, but I THINK what you mean is just that you want to know whether methods do well/badly on the two library types for the same reasons?",
+   "quote": "types call the same mechanisms, because",
+   "quote_kind": "highlight",
+   "context": "We also ask whether the two library types call on the same mechanisms, because they differ in how well a reagent’s average score predicts the quality of the products built from it.",
+   "replies": [],
+   "rect": [
+    550.5,
+    388.8,
+    574.5,
+    412.8
+   ],
+   "crop": "crops/DM2.24.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 109,
+    "end_line": null,
+    "text": "We also ask whether the two library types call on the same mechanisms, since they differ in how well a reagent's average score predicts the quality of the products built from it.",
+    "score": 94.6,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 109,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 16,
+      "score": 59.8
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 105,
+      "score": 59.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 107,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Rewritten to say that we ask whether the advantage arises for the same reasons on both library types.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 994,
+   "diff": {
+    "page": 6,
+    "line": 39,
+    "view": "now",
+    "y": 686.4
+   }
+  },
+  {
+   "id": "DM2.25",
+   "seq": 25,
+   "page": 9,
+   "type": "Text+Highlight",
+   "xref": 998,
+   "author": "David Mobley",
+   "created": "2026-08-20T00:26",
+   "comment": "the “they” and “it” in the latter part of this sentence are unclear",
+   "quote": "from it.",
+   "quote_kind": "line",
+   "context": "We also ask whether the two library types call on the same mechanisms, because they differ in how well a reagent’s average score predicts the quality of the products built from it.",
+   "replies": [],
+   "rect": [
+    546.9,
+    416.3,
+    570.9,
+    440.3
+   ],
+   "crop": "crops/DM2.25.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_introduction.qmd",
+    "line": 109,
+    "end_line": null,
+    "text": "We also ask whether the two library types call on the same mechanisms, since they differ in how well a reagent's average score predicts the quality of the products built from it.",
+    "score": 97.4,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 109,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 16,
+      "score": 57.1
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 105,
+      "score": 53.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 107,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Rewritten in the same sentence: “the two types differ” and “the products built from that reagent” replace the unclear pronouns.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 998,
+   "diff": {
+    "page": 6,
+    "line": 39,
+    "view": "now",
+    "y": 686.4
+   }
+  },
+  {
+   "id": "DM2.26",
+   "seq": 26,
+   "page": 10,
+   "type": "Text+Highlight",
+   "xref": 1026,
+   "author": "David Mobley",
+   "created": "2026-08-26T21:54",
+   "comment": "“both after scoring of t products…”?",
+   "quote": "𝑐,𝑖 its uncertainty, scored products containing the",
+   "quote_kind": "highlight",
+   "context": "𝑐,𝑖 its uncertainty, both after:𝑡 scored products containing the reagent (warmup and search combined).",
+   "replies": [],
+   "rect": [
+    535.4,
+    292.9,
+    559.4,
+    316.9
+   ],
+   "crop": "crops/DM2.26.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 20,
+    "end_line": null,
+    "text": "The mean $\\mu_{c,i}^{(t)}$ is the current estimate of that contribution and the variance $\\sigma_{c,i}^{2(t)}$ its uncertainty, both after $t$ scored products containing the reagent (warmup and search combined).",
+    "score": 87.2,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 20,
+      "score": 93.2
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 26,
+      "score": 72.5
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 24,
+      "score": 68.6
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 20,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Now reads “both computed after $t$ products containing the reagent have been scored”.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1026,
+   "diff": {
+    "page": 7,
+    "line": 19,
+    "view": "now",
+    "y": 421.9
+   }
+  },
+  {
+   "id": "DM2.27",
+   "seq": 27,
+   "page": 10,
+   "type": "Text+Highlight",
+   "xref": 1038,
+   "author": "David Mobley",
+   "created": "2026-08-26T21:57",
+   "comment": "Is it “randomly assembled” or “randomly selected”? (Is there a difference? It seems like there would be an important one, but I’m not sure.)",
+   "quote": "of randomly assembled products to",
+   "quote_kind": "highlight",
+   "context": "The warmup routine scores a set of randomly assembled products to establish a baseline score distribution, and each reagent is initialized from the moments of that distribution the global mean 𝑚glob, the global variance 𝑣glob, and :the global standard deviation 𝑠glob = √𝑣glob, all pooled over every product scored during warmup.",
+   "replies": [],
+   "rect": [
+    532.5,
+    561.4,
+    556.5,
+    585.4
+   ],
+   "crop": "crops/DM2.27.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 30,
+    "end_line": null,
+    "text": "The warmup routine scores a set of randomly assembled products to establish a baseline score distribution, and each reagent is initialized from the moments of that distribution: the global mean $m_{\\mathrm{glob}}$, the global variance $v_{\\mathrm{glob}}$, and the global standard deviation $s_{\\mathrm{glob}} = \\sqrt{v_{\\mathrm{glob}}}$, all pooled over every product scored during warmup.",
+    "score": 99.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 30,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 31,
+      "score": 56.3
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 41,
+      "score": 56.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 31,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "There is a difference: the warmup builds products from randomly paired reagents on a schedule that places every reagent in several products, which random selection from the enumerated library would not guarantee. The sentence now says so.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1038,
+   "diff": {
+    "page": 7,
+    "line": 33,
+    "view": "now",
+    "y": 680.2
+   }
+  },
+  {
+   "id": "DM2.28",
+   "seq": 28,
+   "page": 11,
+   "type": "Text+Highlight",
+   "xref": 1050,
+   "author": "David Mobley",
+   "created": "2026-08-27T00:06",
+   "comment": "In what way is this a Boltzmann weight? And above why is this the Boltzmann scale?",
+   "quote": "carrying Boltzmann weight 𝑤, and",
+   "quote_kind": "highlight",
+   "context": "When such a product is evaluated, its score :𝑥 enters as an observation carrying Boltzmann weight 𝑤, and 𝑊(𝑡)",
+   "replies": [],
+   "rect": [
+    536.5,
+    198.2,
+    560.5,
+    222.2
+   ],
+   "crop": "crops/DM2.28.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 35,
+    "end_line": null,
+    "text": "When such a product is evaluated, its score $x$ enters as an observation carrying Boltzmann weight $w$, and $W_{c,i}^{(t)}$ accumulates those weights to form the denominator of the weighted moving average.",
+    "score": 99.6,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 35,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 37,
+      "score": 59.3
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 27,
+      "score": 58.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 36,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Already addressed by the 2026-09-09 Boltzmann correction: $T_{\\mathrm{glob}}$ is shown as the temperature and the Boltzmann form is stated.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1050,
+   "diff": {
+    "page": 8,
+    "line": 8,
+    "view": "now",
+    "y": 217.7
+   }
+  },
+  {
+   "id": "DM2.29",
+   "seq": 29,
+   "page": 11,
+   "type": "Text+Highlight",
+   "xref": 1146,
+   "author": "David Mobley",
+   "created": "2026-09-01T22:31",
+   "comment": "This seems to be first reference to “criticality” so it needs explanation",
+   "quote": "criticality",
+   "quote_kind": "highlight",
+   "context": "The variance therefore depends only on how many products a reagent has appeared in, not on their scores, which keeps it comparable across reagents; this is the property the GMIC criticality signal below relies on (SI §S1 gives the full derivation).",
+   "replies": [],
+   "rect": [
+    545.1,
+    472.3,
+    569.1,
+    496.3
+   ],
+   "crop": "crops/DM2.29.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 41,
+    "end_line": null,
+    "text": "The variance therefore depends only on how many products a reagent has appeared in, not on their scores, which keeps it comparable across reagents; this is the property the GMIC criticality signal below relies on (SI §S1 gives the full derivation).",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 41,
+      "score": 100.0
+     },
+     {
+      "file": "SI.qmd",
+      "line": 62,
+      "score": 55.8
+     },
+     {
+      "file": "SI.qmd",
+      "line": 76,
+      "score": 55.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 48,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The forward use of “criticality” is removed; the text now refers to GMIC, the per-component signal defined below.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1146,
+   "diff": {
+    "page": 8,
+    "line": 28,
+    "view": "now",
+    "y": 622.0
+   }
+  },
+  {
+   "id": "DM2.30",
+   "seq": 30,
+   "page": 13,
+   "type": "Text+Highlight",
+   "xref": 1062,
+   "author": "David Mobley",
+   "created": "2026-08-31T20:28",
+   "comment": "insert “a number …” after “c’s list” to make it more clear that this is a number of times.",
+   "quote": "𝑐’s list",
+   "quote_kind": "highlight",
+   "context": "Each cycle shuffles every component’s reagent list independently and tiles the shorter lists up to length 𝑟max, repeating component 𝑐’s list",
+   "replies": [],
+   "rect": [
+    294.0,
+    341.2,
+    318.0,
+    365.2
+   ],
+   "crop": "crops/DM2.30.png",
+   "crop_size": [
+    1440,
+    311
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 55,
+    "end_line": null,
+    "text": "Each cycle shuffles every component's reagent list independently and tiles the shorter lists up to length $r_{\\max}$, repeating component $c$'s list",
+    "score": 98.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 55,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 67,
+      "score": 53.9
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 84,
+      "score": 53.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 62,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Inserted “a number …” after “c’s list”, as suggested.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1062,
+   "diff": {
+    "page": 9,
+    "line": 13,
+    "view": "now",
+    "y": 705.0
+   }
+  },
+  {
+   "id": "DM2.31",
+   "seq": 31,
+   "page": 14,
+   "type": "Text+Highlight",
+   "xref": 1076,
+   "author": "David Mobley",
+   "created": "2026-08-31T20:33",
+   "comment": "It is confusing to say a reagent is selected from a sampled score. A score is a number. It doesn’t contain reagents. Probably you mean it selects reagents from the pool of reagents (?) whose scores have already been sampled?",
+   "quote": "TS selects reagents from scores",
+   "quote_kind": "highlight",
+   "context": "TS selects reagents from sampled scores rather than from the belief means directly.",
+   "replies": [],
+   "rect": [
+    543.5,
+    495.7,
+    567.5,
+    519.7
+   ],
+   "crop": "crops/DM2.31.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 71,
+    "end_line": null,
+    "text": "TS selects reagents from sampled scores rather than from the belief means directly.",
+    "score": 98.2,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 71,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 58,
+      "score": 61.5
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 62,
+      "score": 61.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 78,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Now reads that TS chooses reagents by comparing values sampled from their beliefs. Theta is one plausible value of the reagent’s quality under its current belief, expressed in score units.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1076,
+   "diff": {
+    "page": 10,
+    "line": 24,
+    "view": "now",
+    "y": 554.1
+   }
+  },
+  {
+   "id": "DM2.32",
+   "seq": 32,
+   "page": 15,
+   "type": "Text+Highlight",
+   "xref": 1086,
+   "author": "David Mobley",
+   "created": "2026-08-31T21:05",
+   "comment": "What do you mean by the reagent with the “largest sample”? I think that means something more like “most promising likelihood” or “largest likelihood”?\n\nRight now you’re saying that “it draws one sample … by sampling … with the largest sample” which sounds circular.",
+   "quote": "each component, the reagent with the largest sample10.",
+   "quote_kind": "highlight",
+   "context": "selects, in each component, the reagent with the largest sample10.",
+   "replies": [],
+   "rect": [
+    531.8,
+    111.2,
+    555.8,
+    135.2
+   ],
+   "crop": "crops/DM2.32.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 79,
+    "end_line": null,
+    "text": "It draws one sample per reagent and selects, in each component, the reagent with the largest sample [@klarich2024].",
+    "score": 98.2,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 79,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 67,
+      "score": 73.2
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 54,
+      "score": 72.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 79,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Legacy Greedy now selects in each component the reagent whose sampled value is highest, and the text states that beyond the randomness of sampling it adds no exploration.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1086,
+   "diff": {
+    "page": 11,
+    "line": 2,
+    "view": "removed",
+    "y": 104.2
+   }
+  },
+  {
+   "id": "DM2.33",
+   "seq": 33,
+   "page": 15,
+   "type": "Text+Highlight",
+   "xref": 1091,
+   "author": "David Mobley",
+   "created": "2026-08-31T21:07",
+   "comment": "Would be more general and clear if you said “best scoring” rather than “highest scoring” I think",
+   "quote": "highest-scoring",
+   "quote_kind": "highlight",
+   "context": "The temperature is what balances exploration against exploitation a higher temperature evens out the probabilities and lets mediocre reagents be selected, while a lower temperature concentrates them on the highest-scoring reagents.:",
+   "replies": [],
+   "rect": [
+    48.6,
+    317.3,
+    72.6,
+    341.3
+   ],
+   "crop": "crops/DM2.33.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 85,
+    "end_line": null,
+    "text": "The temperature is what balances exploration against exploitation: a higher temperature evens out the probabilities and lets mediocre reagents be selected, while a lower temperature concentrates them on the highest-scoring reagents.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 85,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 89,
+      "score": 60.4
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 74,
+      "score": 56.2
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 91,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to “best scoring” here and in the parallel TACTICS RWS sentence.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1091,
+   "diff": {
+    "page": 11,
+    "line": 10,
+    "view": "now",
+    "y": 236.2
+   }
+  },
+  {
+   "id": "DM2.34",
+   "seq": 34,
+   "page": 15,
+   "type": "Text+Highlight",
+   "xref": 1110,
+   "author": "David Mobley",
+   "created": "2026-08-31T21:08",
+   "comment": "Part of why it’s confusing to call this “Boltzmann-weighted” is that Eq 4 doesn’t have temperature in it and that’s a critical aspect of what it means for something to be Boltzmann-weighted",
+   "quote": "Boltzmann-weighted moving average of Equation 4,",
+   "quote_kind": "highlight",
+   "context": "Because the roulette often pairs a high-scoring reagent with low-scoring partners, updating the mean as the plain arithmetic average of Equation 1 would pull it down; Legacy RWS instead updates the mean as the Boltzmann-weighted moving average of Equation 4, which up-weights a reagent’s high-scoring products.",
+   "replies": [],
+   "rect": [
+    529.1,
+    421.1,
+    553.1,
+    445.1
+   ],
+   "crop": "crops/DM2.34.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 89,
+    "end_line": null,
+    "text": "Because the roulette often pairs a high-scoring reagent with low-scoring partners, updating the mean as the plain arithmetic average of @eq-additive would pull it down; Legacy RWS instead updates the mean as the Boltzmann-weighted moving average of @eq-mean-update, which up-weights a reagent's high-scoring products.",
+    "score": 87.6,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 89,
+      "score": 93.6
+     },
+     {
+      "file": "SI.qmd",
+      "line": 64,
+      "score": 65.4
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 106,
+      "score": 61.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 95,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Already addressed by the 2026-09-09 Boltzmann correction: the temperature $T_{\\mathrm{glob}}$ now appears in the weight equation.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1110,
+   "diff": {
+    "page": 11,
+    "line": 14,
+    "view": "now",
+    "y": 344.8
+   }
+  },
+  {
+   "id": "DM2.35",
+   "seq": 35,
+   "page": 15,
+   "type": "Text+Highlight",
+   "xref": 1122,
+   "author": "David Mobley",
+   "created": "2026-08-31T21:28",
+   "comment": "Is this a header? It looks like it should be one but the formatting doesn’t seem to reflect that?",
+   "quote": "GMIC: per-component criticality Gaussian Mutual Information Criticality :(shared by both TACTICS strategies GMIC) choosing which component to explore",
+   "quote_kind": "highlight",
+   "context": "Gaussian Mutual Information Criticality GMIC) choosing which component to explore",
+   "replies": [],
+   "rect": [
+    532.4,
+    663.4,
+    556.4,
+    687.4
+   ],
+   "crop": "crops/DM2.35.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 98,
+    "end_line": null,
+    "text": "### Gaussian Mutual Information Criticality (GMIC): choosing which component to explore",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 98,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 118,
+      "score": 61.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 128,
+      "score": 61.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 104,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "It was a header. The root cause was a font bug: the PDFs embedded only the Regular weight of Latin Modern, so headings, bold and italic text silently rendered as body text. Loading TeX Gyre Termes and Heros through fontspec fixes this; the ### headings now render as bold italic sans.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1122,
+   "diff": {
+    "page": 11,
+    "line": 31,
+    "view": "now",
+    "y": 616.4
+   }
+  },
+  {
+   "id": "DM2.36",
+   "seq": 36,
+   "page": 16,
+   "type": "Text+Highlight",
+   "xref": 1134,
+   "author": "David Mobley",
+   "created": "2026-08-31T21:30",
+   "comment": "This is saying two different things:\n1) which components can be distinguished\n2) which components need further exploration\n\nIt sounds like you are saying “it fixes the problem with how well they can be told apart by exploring those that need more exploration”, mixing both issues together. Which is it, or does it address both?",
+   "quote": "GMIC addresses this by measuring how well a component’s reagents can already be told apart, so that exploration can be routed to the components that need it.",
+   "quote_kind": "highlight",
+   "context": "GMIC addresses this by measuring how well a component’s reagents can already be told apart, so that exploration can be routed to the components that still need it.",
+   "replies": [],
+   "rect": [
+    533.6,
+    189.2,
+    557.6,
+    213.2
+   ],
+   "crop": "crops/DM2.36.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 101,
+    "end_line": null,
+    "text": "GMIC addresses this by measuring how well a component's reagents can already be told apart, so that exploration can be routed to the components that still need it.",
+    "score": 98.9,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 101,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 100,
+      "score": 62.2
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 110,
+      "score": 60.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_introduction.qmd",
+    "line": 98,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Both: GMIC measures which components can be distinguished, and a component that fails this is the one that needs further exploration. The link is now explicit.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1134,
+   "diff": {
+    "page": 6,
+    "line": 23,
+    "view": "now",
+    "y": 438.7
+   }
+  },
+  {
+   "id": "DM2.37",
+   "seq": 37,
+   "page": 17,
+   "type": "Text",
+   "xref": 1152,
+   "author": "David Mobley",
+   "created": "2026-09-01T22:29",
+   "comment": "Make clear whether this is a cartoon or actual data; is it actual data/actual distributions from a library?",
+   "quote": "Figure 2.",
+   "quote_kind": "line",
+   "context": "Figure 2. The GMIC shows how well the scores of reagents for a given reaction component can be distinguished.",
+   "replies": [],
+   "rect": [
+    525.6,
+    285.4,
+    549.6,
+    309.4
+   ],
+   "crop": "crops/DM2.37.png",
+   "crop_size": [
+    1440,
+    499
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 115,
+    "end_line": null,
+    "text": "![**The GMIC shows how well the scores of reagents for a given reaction component can be distinguished.** Per-reagent ROCS score beliefs for the two reaction components of a two-component library. The three building blocks of component R-1 have well-separated means and narrow distributions, so between-reagent spread dominates within-reagent variance and @eq-gmic returns a high GMIC: the component is solved, and TACTICS exploits it. The two building blocks of component R-2 overlap under broad distributions, so the ratio collapses and GMIC is low: the component is unsolved, and TACTICS directs its exploration there. Created in BioRender. Nandkeolyar, A. (2026) <https://BioRender.com/478uzs2>](figures/biorender/TACTICS-GMIC.png){#fig-gmic}",
+    "score": 86.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 115,
+      "score": 92.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 100,
+      "score": 54.4
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 109,
+      "score": 53.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 122,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The caption now says this is a schematic of a hypothetical two-component library, not benchmark data.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1152,
+   "diff": {
+    "page": 13,
+    "line": null,
+    "view": "now",
+    "y": 409.7
+   }
+  },
+  {
+   "id": "DM2.38",
+   "seq": 38,
+   "page": 17,
+   "type": "Text+Highlight",
+   "xref": 1153,
+   "author": "David Mobley",
+   "created": "2026-09-01T22:31",
+   "comment": "You don’t seem to have said what “criticality” isyet, that I can find.",
+   "quote": "the inverse of its",
+   "quote_kind": "highlight",
+   "context": "flex𝑐, the inverse of its criticality (Equation 13).",
+   "replies": [],
+   "rect": [
+    538.5,
+    593.6,
+    562.5,
+    617.6
+   ],
+   "crop": "crops/DM2.38.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 118,
+    "end_line": null,
+    "text": "We replace round-robin rotation with flexibility-weighted selection, choosing component $c$ in proportion to $\\mathrm{flex}_c$, the inverse of its criticality (@eq-flex).",
+    "score": 87.8,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 118,
+      "score": 93.8
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 110,
+      "score": 66.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 107,
+      "score": 62.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 125,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Now says “We refer to GMIC as a component’s criticality”; the next paragraph already gives its direction.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1153,
+   "diff": {
+    "page": 13,
+    "line": 1,
+    "view": "now",
+    "y": 518.1
+   }
+  },
+  {
+   "id": "DM2.39",
+   "seq": 39,
+   "page": 18,
+   "type": "Text+Highlight",
+   "xref": 1183,
+   "author": "David Mobley",
+   "created": "2026-09-01T22:34",
+   "comment": "Have you said what “duplicate rate” is?",
+   "quote": "the duplicate",
+   "quote_kind": "highlight",
+   "context": "Legacy RWS therefore keeps exploring components whose top-scoring reagents are already known, which spends search budget without gaining information.:Second, the same and 𝛽 are applied to every component whatever its state, and both are driven only by the duplicate rate rather than by any measure of how well a component’s reagents are resolved.",
+   "replies": [],
+   "rect": [
+    535.8,
+    281.4,
+    559.8,
+    305.4
+   ],
+   "crop": "crops/DM2.39.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 130,
+    "end_line": null,
+    "text": "Second, the same $\\alpha$ and $\\beta$ are applied to every component whatever its state, and both are driven only by the duplicate rate rather than by any measure of how well a component's reagents are resolved.",
+    "score": 93.8,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 130,
+      "score": 99.8
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 129,
+      "score": 81.5
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 146,
+      "score": 58.2
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 137,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Defined at first use as the fraction of the products proposed in a cycle that repeat products already evaluated.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1183,
+   "diff": {
+    "page": 14,
+    "line": 6,
+    "view": "now",
+    "y": 170.1
+   }
+  },
+  {
+   "id": "DM2.40",
+   "seq": 40,
+   "page": 18,
+   "type": "Text+Highlight",
+   "xref": 1178,
+   "author": "David Mobley",
+   "created": "2026-09-01T22:34",
+   "comment": "This is not clear; I mean of course a heated thing is hotter than a cooled one. YOu must mean something more profound than this, maybe that it is heated more relative to default than the cooled one is cooled relative to default?",
+   "quote": "heated component is genuinely hotter cooled",
+   "quote_kind": "highlight",
+   "context": "TACTICS RWS also separates the two base temperatures from the outset, 𝛼= 0.1 and 𝛽= 0.05, so a heated component is genuinely hotter than a cooled one before any adaptation is applied. A higher temperature explores a component more, while a lower temperature exploits it, since the highest-scoring reagents then take :a larger share of the roulette wheel.: An exponential moving average (EMA)-smoothed temperature scale sets each component’s temperature from the asymmetry in GMIC between components.",
+   "replies": [],
+   "rect": [
+    545.7,
+    342.3,
+    569.7,
+    366.3
+   ],
+   "crop": "crops/DM2.40.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 132,
+    "end_line": null,
+    "text": "TACTICS RWS also separates the two base temperatures from the outset, $\\alpha=0.1$ and $\\beta=0.05$, so a heated component is genuinely hotter than a cooled one before any adaptation is applied.",
+    "score": 83.3,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 132,
+      "score": 89.3
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 135,
+      "score": 72.2
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 133,
+      "score": 71.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 132,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The real point is the contrast with Legacy RWS, which starts both temperatures at 0.1 so that heating a component initially changes nothing. This is now stated.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1178,
+   "diff": {
+    "page": 14,
+    "line": 9,
+    "view": "removed",
+    "y": 214.0
+   }
+  },
+  {
+   "id": "DM2.41",
+   "seq": 41,
+   "page": 18,
+   "type": "Text+Highlight",
+   "xref": 1184,
+   "author": "David Mobley",
+   "created": "2026-09-01T22:35",
+   "comment": "I don’t get this either.",
+   "quote": "applied. A higher temperature explores a component more, lower temperature exploits it, since the highest-scoring reagents take :a larger share of the roulette wheel.:",
+   "quote_kind": "highlight",
+   "context": "TACTICS RWS also separates the two base temperatures from the outset, 𝛼= 0.1 and 𝛽= 0.05, so a heated component is genuinely hotter than a cooled one before any adaptation is applied. A higher temperature explores a component more, while a lower temperature exploits it, since the highest-scoring reagents then take :a larger share of the roulette wheel.: An exponential moving average (EMA)-smoothed temperature scale sets each component’s temperature from the asymmetry in GMIC between components.",
+   "replies": [],
+   "rect": [
+    536.8,
+    374.5,
+    560.8,
+    398.5
+   ],
+   "crop": "crops/DM2.41.png",
+   "crop_size": [
+    1440,
+    287
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 133,
+    "end_line": null,
+    "text": "A higher temperature explores a component more, while a lower temperature exploits it, since the highest-scoring reagents then take a larger share of the roulette wheel.",
+    "score": 85.8,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 133,
+      "score": 91.8
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 135,
+      "score": 72.1
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 132,
+      "score": 68.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 133,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Rewritten in roulette-wheel terms: the higher temperature flattens the heated component’s wheel, and the lower one sharpens the others toward their best-scoring reagents.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1184,
+   "diff": {
+    "page": 14,
+    "line": 13,
+    "view": "removed",
+    "y": 272.5
+   }
+  },
+  {
+   "id": "DM2.42",
+   "seq": 42,
+   "page": 18,
+   "type": "Text+Highlight",
+   "xref": 1212,
+   "author": "David Mobley",
+   "created": "2026-09-01T22:41",
+   "comment": "How was it determined that 0.1 is a good threshold?",
+   "quote": "between successive snapshots below 0.1, so temperature is shaped only once the per-component signal is reliable.",
+   "quote_kind": "highlight",
+   "context": "Immediately after warmup the GMIC is unstable, because few products have been scored per reagent, so a Kullback–Leibler divergence check decides when the signal can be trusted. We set 𝑚𝑐= 1 until a component’s posteriors stabilise stabilize, measured by a mean Gaussian KL between successive snapshots below 0.1, so temperature is shaped only once the per-component signal is reliable.",
+   "replies": [],
+   "rect": [
+    541.2,
+    647.5,
+    565.2,
+    671.5
+   ],
+   "crop": "crops/DM2.42.png",
+   "crop_size": [
+    1440,
+    277
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 143,
+    "end_line": null,
+    "text": "We set $m_c=1$ until a component's posteriors stabilize, measured by a mean Gaussian KL between successive snapshots below $0.1$, so temperature is shaped only once the per-component signal is reliable.",
+    "score": 92.4,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 143,
+      "score": 98.4
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 142,
+      "score": 71.8
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 141,
+      "score": 57.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 150,
+    "state": "moved",
+    "checked": "2026-11-15"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The 0.1 threshold is a heuristic setting chosen by inspection, not tuned; the text now says so.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "source_ref": 1212,
+   "updated": "2026-11-15",
+   "diff": {
+    "page": 14,
+    "line": 28,
+    "view": "now",
+    "y": 565.8
+   }
+  },
+  {
+   "id": "DM2.43",
+   "seq": 43,
+   "page": 20,
+   "type": "Text+Highlight",
+   "xref": 1225,
+   "author": "David Mobley",
+   "created": "2026-09-04T23:00",
+   "comment": "Whast is the “it” here that is the heuristic and not a guarantee? Very confusing.",
+   "quote": "than",
+   "quote_kind": "line",
+   "context": "TACTICS TT-TS instead spends part of the evaluation budget on exactly these high-variance reagents, in the expectation that this recovers more top compounds per evaluation than committing every draw to the current leader; we treat it:as a heuristic rather than a guarantee.",
+   "replies": [],
+   "rect": [
+    538.9,
+    192.9,
+    562.9,
+    216.9
+   ],
+   "crop": "crops/DM2.43.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 156,
+    "end_line": null,
+    "text": "TACTICS TT-TS instead spends part of the evaluation budget on exactly these high-variance reagents, in the expectation that this recovers more top compounds per evaluation than committing every draw to the current leader; we treat it as a heuristic rather than a guarantee.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 156,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 166,
+      "score": 62.1
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 132,
+      "score": 56.9
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 156,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Split into two sentences; “it” is now “that expectation”, which we test empirically.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1225,
+   "diff": {
+    "page": 15,
+    "line": 6,
+    "view": "now",
+    "y": 622.2
+   }
+  },
+  {
+   "id": "DM2.44",
+   "seq": 44,
+   "page": 21,
+   "type": "Text+Highlight",
+   "xref": 1237,
+   "author": "David Mobley",
+   "created": "2026-09-04T23:02",
+   "comment": "First use of the word “contraction” in the paper so a “contraction factor” will not be clear without explanation.\n\nLikewise I don’t see that “expansion factor” is every introduced/explained; there are a couple/few mentions of “expansion” but none explain it clearly. And you’ve removed almost every mention of “variance expansion”.",
+   "quote": "The contraction factor",
+   "quote_kind": "highlight",
+   "context": "13) The contraction factor is fixed, whereas the expansion factor 𝑠expand begins at 1.5 and adapts during the search through Equation 17.",
+   "replies": [],
+   "rect": [
+    540.4,
+    100.6,
+    564.4,
+    124.6
+   ],
+   "crop": "crops/DM2.44.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 170,
+    "end_line": null,
+    "text": "The contraction factor is fixed, whereas the expansion factor $s_{\\text{expand}}$ begins at 1.5 and adapts during the search through @eq-ttadapt.",
+    "score": 99.3,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 170,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 172,
+      "score": 58.9
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 167,
+      "score": 58.2
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 178,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Both factors are now named and explained where the scaling is first described: expansion widens the explored component’s beliefs, and contraction (0.75) narrows the others.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1237,
+   "diff": {
+    "page": 16,
+    "line": 20,
+    "view": "now",
+    "y": 447.3
+   }
+  },
+  {
+   "id": "DM2.45",
+   "seq": 45,
+   "page": 21,
+   "type": "Text+Highlight",
+   "xref": 1238,
+   "author": "David Mobley",
+   "created": "2026-09-04T23:04",
+   "comment": "Is this the intrdouction of “expansion factor”? If so, isn’t it weird to intrdouce it AFTER you just discussed it in the paragraph above?",
+   "quote": "The expansion factor From its initial value of 1.5, 𝑠expand",
+   "quote_kind": "highlight",
+   "context": "From its initial value of 1.5, 𝑠expand adapts per component from a two-sample disagreement EMA 𝑑𝑐←𝑎1[𝑖(1) ≠𝑖(2)]+(1−𝑎)𝑑𝑐 (with 𝑎= 0.02): it grows when disagreement is scarce (𝑑𝑐< 0.3), relaxes toward 1 when disagreement saturates (𝑑𝑐> 0.8), and is clipped to [1,5],",
+   "replies": [],
+   "rect": [
+    544.6,
+    167.8,
+    568.6,
+    191.8
+   ],
+   "crop": "crops/DM2.45.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 173,
+    "end_line": null,
+    "text": "From its initial value of 1.5, $s_{\\text{expand}}$ adapts per component from a two-sample disagreement EMA $d_c\\leftarrow a\\,\\mathbf{1}[i^{(1)}\\neq i^{(2)}]+(1-a)\\,d_c$ (with $a=0.02$): it grows when disagreement is scarce ($d_c<0.3$), relaxes toward $1$ when disagreement saturates ($d_c>0.8$), and is clipped to $[1,5]$,",
+    "score": 93.5,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 173,
+      "score": 99.5
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 167,
+      "score": 55.3
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 160,
+      "score": 54.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 181,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The later paragraph now opens “The expansion factor adapts to how often the two draws disagree”, so the term is introduced before it is used.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1238,
+   "diff": {
+    "page": 16,
+    "line": 24,
+    "view": "now",
+    "y": 512.6
+   }
+  },
+  {
+   "id": "DM2.46",
+   "seq": 46,
+   "page": 23,
+   "type": "Text+Highlight",
+   "xref": 1243,
+   "author": "David Mobley",
+   "created": "2026-09-04T23:05",
+   "comment": "What does it mean to replay a score? Why not “reuse”?",
+   "quote": "we",
+   "quote_kind": "highlight",
+   "context": "Every product in each library had already been brute-force scored by Zhao et al. to define the ground truth, and we replay those scores rather than recomputing them; for each query the 𝑁 highest-scoring products are the targets to be recovered.",
+   "replies": [],
+   "rect": [
+    531.9,
+    135.4,
+    555.9,
+    159.4
+   ],
+   "crop": "crops/DM2.46.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 186,
+    "end_line": null,
+    "text": "Every product in each library had already been brute-force scored by Zhao et al. to define the ground truth, and we replay those scores rather than recomputing them; for each query the $N$ highest-scoring products are the targets to be recovered.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 186,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 191,
+      "score": 60.5
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 187,
+      "score": 56.2
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 194,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "“Replay” is now “reuse” here and in the Backmatter.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1243,
+   "diff": {
+    "page": 17,
+    "line": 9,
+    "view": "now",
+    "y": 698.9
+   }
+  },
+  {
+   "id": "DM2.47",
+   "seq": 47,
+   "page": 23,
+   "type": "Text+Highlight",
+   "xref": 1273,
+   "author": "David Mobley",
+   "created": "2026-09-04T23:05",
+   "comment": "Didn’t you JUST say this in the paragraph above?",
+   "quote": "The benchmark is a 20-library ROCS panel. It varies two structural axes by design: To benchmark TACTICS methods against legacy methods we used a benchmark dataset provided by al.11, in which every product was scored by ROCS similarity to each query molecule20,21.",
+   "quote_kind": "highlight",
+   "context": "𝑁= 25 to 𝑁= 250.: Libraries To benchmark TACTICS methods against legacy methods we used a benchmark dataset provided by Zhao et al.11, in which every product was scored by ROCS similarity to each query molecule20,21.",
+   "replies": [],
+   "rect": [
+    535.1,
+    252.5,
+    559.1,
+    276.5
+   ],
+   "crop": "crops/DM2.47.png",
+   "crop_size": [
+    1440,
+    323
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 191,
+    "end_line": null,
+    "text": "To benchmark TACTICS methods against legacy methods we used a benchmark dataset provided by Zhao et al. [@zhao2025], in which every product was scored by ROCS similarity to each query molecule [@rush2005; @hawkins2007].",
+    "score": 97.6,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 191,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 183,
+      "score": 63.9
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 185,
+      "score": 59.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 191,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The Libraries opener no longer restates that Zhao et al. scored every product, and the duplicate “We use those scores unchanged” sentence in Scoring function is cut.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1273,
+   "diff": {
+    "page": 18,
+    "line": 6,
+    "view": "removed",
+    "y": 186.0
+   }
+  },
+  {
+   "id": "DM2.48",
+   "seq": 48,
+   "page": 24,
+   "type": "Text+Highlight",
+   "xref": 1285,
+   "author": "David Mobley",
+   "created": "2026-09-04T23:09",
+   "comment": "“its native warmup regime”?",
+   "quote": "pairs the warmup regime native to",
+   "quote_kind": "highlight",
+   "context": "Each method pairs the warmup regime native to it with its own selection rule, so the panel tests these coupled choices rather than every cell of a warmup ×",
+   "replies": [],
+   "rect": [
+    542.6,
+    222.5,
+    566.6,
+    246.5
+   ],
+   "crop": "crops/DM2.48.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 212,
+    "end_line": null,
+    "text": "Each method pairs the warmup regime native to it with its own selection rule, so the panel tests these coupled choices rather than every cell of a warmup $\\times$ selection grid.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 212,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 221,
+      "score": 59.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 244,
+      "score": 57.9
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 218,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Now reads: each method is run with the warmup it was designed with, the Standard warmup for Legacy Greedy and the Enhanced warmup for the other three.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1285,
+   "diff": {
+    "page": 18,
+    "line": 35,
+    "view": "now",
+    "y": 670.6
+   }
+  },
+  {
+   "id": "DM2.49",
+   "seq": 49,
+   "page": 25,
+   "type": "Text+Highlight",
+   "xref": 1299,
+   "author": "David Mobley",
+   "created": "2026-09-07T18:49",
+   "comment": "I think you should make it more clear for people who don’t n ormally think about this - what are the hazards of doing so many separated paired t-tests? I assume it’s basically false positives become reasonably likely but I don’t think you’ve said this?",
+   "quote": "pairwise comparisons per library, so separate paired would inflate the family-wise error",
+   "quote_kind": "highlight",
+   "context": "With four methods there are six pairwise comparisons per library, so separate paired t-tests would inflate the family-wise error rate; following Ash et al.23 we instead use an omnibus:repeated- measures ANOVA",
+   "replies": [],
+   "rect": [
+    549.8,
+    660.9,
+    573.8,
+    684.9
+   ],
+   "crop": "crops/DM2.49.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 240,
+    "end_line": null,
+    "text": "With four methods there are six pairwise comparisons per library, so separate paired t-tests would inflate the family-wise error rate; following Ash et al. [@ash2025] we instead use an omnibus repeated-measures ANOVA with Tukey HSD correction, which controls it.",
+    "score": 95.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 240,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_introduction.qmd",
+      "line": 94,
+      "score": 62.9
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 212,
+      "score": 54.6
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 246,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Added: at a significance threshold of 0.05, the chance that at least one of six independent comparisons appears significant by chance alone is about 26% ($1 - 0.95^6$).",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1299,
+   "diff": {
+    "page": 20,
+    "line": 3,
+    "view": "now",
+    "y": 123.2
+   }
+  },
+  {
+   "id": "DM2.50",
+   "seq": 50,
+   "page": 26,
+   "type": "Text",
+   "xref": 1302,
+   "author": "David Mobley",
+   "created": "2026-09-07T18:50",
+   "comment": "I think this is first mention of ANOVA in this paragraph above; maybe explain what it is in a sentence? Otherwise the feel is just that you expect all readers to already know what this is. Most members of our group won’t, for example.\n\nSimilarly for Tukey HSD - what is it? What is it for? \n\n(And give a reference for more reading, otherwise you’re, again, basically saying “I assume all readers know what this is”)",
+   "quote": "Tukey",
+   "quote_kind": "line",
+   "context": "with Tukey HSD correction, which controls it.",
+   "replies": [],
+   "rect": [
+    541.2,
+    96.5,
+    565.2,
+    120.5
+   ],
+   "crop": "crops/DM2.50.png",
+   "crop_size": [
+    1440,
+    318
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 240,
+    "end_line": null,
+    "text": "With four methods there are six pairwise comparisons per library, so separate paired t-tests would inflate the family-wise error rate; following Ash et al. [@ash2025] we instead use an omnibus repeated-measures ANOVA with Tukey HSD correction, which controls it.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 240,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_methods.qmd",
+      "line": 246,
+      "score": 72.5
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 17,
+      "score": 64.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 246,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "ANOVA and Tukey HSD are spelled out with a one-clause explanation each. Ash et al. (method-comparison guidelines) and Tukey (1949) are given as further reading; no textbook reference was added.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1302,
+   "diff": {
+    "page": 20,
+    "line": 3,
+    "view": "now",
+    "y": 123.2
+   }
+  },
+  {
+   "id": "DM2.51",
+   "seq": 51,
+   "page": 26,
+   "type": "Text+Highlight",
+   "xref": 1316,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:06",
+   "comment": "“Both” here is vague; the logical reference would be “which pairs” but you must mean Tukey and ANOVA",
+   "quote": "Both",
+   "quote_kind": "highlight",
+   "context": "Both are computed with the statsmodels package31.:",
+   "replies": [],
+   "rect": [
+    534.6,
+    379.2,
+    558.6,
+    403.2
+   ],
+   "crop": "crops/DM2.51.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_methods.qmd",
+    "line": 247,
+    "end_line": null,
+    "text": "Both are computed with the statsmodels package [@seabold2010].",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_methods.qmd",
+      "line": 247,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 25,
+      "score": 62.9
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 7,
+      "score": 61.0
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_methods.qmd",
+    "line": 254,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to “Both tests are computed …”.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1316,
+   "diff": {
+    "page": 20,
+    "line": 22,
+    "view": "now",
+    "y": 408.0
+   }
+  },
+  {
+   "id": "DM2.52",
+   "seq": 52,
+   "page": 27,
+   "type": "Text+Highlight",
+   "xref": 1329,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:20",
+   "comment": "“and the” WHAT? Missingw words? Or is this meant to continue into the REsults below?",
+   "quote": "and :the",
+   "quote_kind": "highlight",
+   "context": "Top-250 is both: the harder test and :the",
+   "replies": [],
+   "rect": [
+    546.9,
+    171.6,
+    570.9,
+    195.6
+   ],
+   "crop": "crops/DM2.52.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 7,
+    "end_line": null,
+    "text": "Top-250 is both the harder test and the more representative one; recovery at the narrower top-100 window used by earlier work is given in SI Table S1.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 7,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 14,
+      "score": 69.7
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 18,
+      "score": 64.6
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 7,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "noted",
+   "response": "This note sat on struck-out §2.3 text in the diff. The clean sentence reads “Top-250 is both the harder test and the one that better represents what the screen is for”, so no change was made.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1329,
+   "diff": {
+    "page": 20,
+    "line": 32,
+    "view": "now",
+    "y": 583.3
+   }
+  },
+  {
+   "id": "DM2.53",
+   "seq": 53,
+   "page": 27,
+   "type": "Text+Highlight",
+   "xref": 1341,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:28",
+   "comment": "Grammar error, doesn’t fit with the rest of the sentence.",
+   "quote": "is given SI Table S1.:",
+   "quote_kind": "highlight",
+   "context": "one that better represents what the screen is for; recovery at the narrower:top-100 window used by earlier work is given in SI Table S1.:",
+   "replies": [],
+   "rect": [
+    525.6,
+    418.9,
+    549.6,
+    442.9
+   ],
+   "crop": "crops/DM2.53.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 7,
+    "end_line": null,
+    "text": "Top-250 is both the harder test and the more representative one; recovery at the narrower top-100 window used by earlier work is given in SI Table S1.",
+    "score": 85.3,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 7,
+      "score": 91.3
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 23,
+      "score": 63.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 18,
+      "score": 59.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 7,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "This note sat on struck-out text in the diff, but checking the sentence showed a real error: the top-100 recovery pointer cited SI Table S1 (the top-250 per-library table). It now points to SI Sec. S5, where the top-100 results are.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1341,
+   "diff": {
+    "page": 20,
+    "line": 32,
+    "view": "now",
+    "y": 583.3
+   }
+  },
+  {
+   "id": "DM2.54",
+   "seq": 54,
+   "page": 28,
+   "type": "Text+Highlight",
+   "xref": 1354,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:42",
+   "comment": "Sorry, what does “tougher” mean here? Better performing? Worse performing? More robust? IDK",
+   "quote": "tougher",
+   "quote_kind": "line",
+   "context": "On:three-component libraries Legacy RWS is the tougher baseline, and :TACTICS TT-TS overtakes it on a growing share of libraries as the window widens, reaching 8 of 10 at top-250, :.",
+   "replies": [],
+   "rect": [
+    533.1,
+    432.1,
+    557.1,
+    456.1
+   ],
+   "crop": "crops/DM2.54.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 22,
+    "end_line": null,
+    "text": "On three-component libraries Legacy RWS is the tougher baseline, and TACTICS TT-TS overtakes it on a growing share of libraries as the window widens, reaching 8 of 10 at top-250.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 22,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 21,
+      "score": 58.9
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 43,
+      "score": 58.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 22,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed “tougher” to “the higher-recovering legacy method”, the term used elsewhere in Results.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1354,
+   "diff": {
+    "page": 21,
+    "line": 14,
+    "view": "now",
+    "y": 293.3
+   }
+  },
+  {
+   "id": "DM2.55",
+   "seq": 55,
+   "page": 30,
+   "type": "Text",
+   "xref": 1365,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:45",
+   "comment": "“spent where it can no longer help” -> “wasted”?",
+   "quote": "at",
+   "quote_kind": "line",
+   "context": "Legacy RWS and Legacy Greedy separate only as the window widens past that point, and the reason is the fixed rotation a round-robin schedule keeps heating components whose reagents are already well separated, so at wide top-𝑁 that exploration is spent where it can no longer help.",
+   "replies": [],
+   "rect": [
+    530.3,
+    158.0,
+    554.3,
+    182.0
+   ],
+   "crop": "crops/DM2.55.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 40,
+    "end_line": null,
+    "text": "Legacy RWS and Legacy Greedy separate only as the window widens past that point, and the reason is the fixed rotation: a round-robin schedule keeps heating components whose reagents are already well separated, so at wide top-$N$ that exploration is spent where it can no longer help.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 40,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 41,
+      "score": 59.6
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 35,
+      "score": 59.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 40,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to \"that exploration is wasted\".",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1365,
+   "diff": {
+    "page": 22,
+    "line": 17,
+    "view": "now",
+    "y": 360.9
+   }
+  },
+  {
+   "id": "DM2.56",
+   "seq": 56,
+   "page": 30,
+   "type": "Text+Highlight",
+   "xref": 1372,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:47",
+   "comment": "“have similar performance”?",
+   "quote": "stay close together.",
+   "quote_kind": "highlight",
+   "context": "Steering the same roulette by GMIC rather than by a fixed rotation removes that wasted exploration, and the TACTICS lead over Legacy RWS therefore widens from +5.35% at top-100 to +7.40% at top-250 (SI Fig. S2, two-component panel).: On three-component libraries the three later methods stay close together.",
+   "replies": [],
+   "rect": [
+    535.3,
+    248.1,
+    559.3,
+    272.1
+   ],
+   "crop": "crops/DM2.56.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 41,
+    "end_line": null,
+    "text": "Steering the same roulette by GMIC rather than by a fixed rotation removes that wasted exploration, and the TACTICS lead over Legacy RWS therefore widens from +5.35% at top-100 to +7.40% at top-250 (SI Fig. S2, two-component panel).",
+    "score": 89.5,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 41,
+      "score": 95.5
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 43,
+      "score": 85.2
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 14,
+      "score": 64.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 41,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to “the three later methods perform similarly”.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1372,
+   "diff": {
+    "page": 22,
+    "line": 20,
+    "view": "now",
+    "y": 404.8
+   }
+  },
+  {
+   "id": "DM2.57",
+   "seq": 57,
+   "page": 31,
+   "type": "Text+Highlight",
+   "xref": 1383,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:48",
+   "comment": "“the advantage”",
+   "quote": "it",
+   "quote_kind": "highlight",
+   "context": "it grows, and grows almost linearly, so TACTICS helps most on exactly the libraries that are hardest to search (SI Fig. S4, SI Fig. S5).",
+   "replies": [],
+   "rect": [
+    534.7,
+    413.4,
+    558.7,
+    437.4
+   ],
+   "crop": "crops/DM2.57.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 55,
+    "end_line": null,
+    "text": "On three-component libraries it grows, and grows almost linearly, so TACTICS helps most on exactly the libraries that are hardest to search (SI Fig. S4, SI Fig. S5).",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 55,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 36,
+      "score": 66.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 44,
+      "score": 60.3
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 55,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The pronoun is gone; the sentence now names \"the advantage\" explicitly.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1383,
+   "diff": {
+    "page": 23,
+    "line": 4,
+    "view": "now",
+    "y": 133.4
+   }
+  },
+  {
+   "id": "DM2.58",
+   "seq": 58,
+   "page": 32,
+   "type": "Text+Highlight",
+   "xref": 1398,
+   "author": "David Mobley",
+   "created": "2026-09-07T19:52",
+   "comment": "“behave equivalently” is very unclear since the graphs clearly look different.\n\nohh nevermind it took me a bit to see that there’s a top row and a bottom row and that’s what we’re comparing here.",
+   "quote": "behave equivalently.",
+   "quote_kind": "highlight",
+   "context": "Figure 6. Recovery is robust to reagent diversity, and the two TACTICS methods behave equivalently.",
+   "replies": [],
+   "rect": [
+    532.7,
+    477.6,
+    556.7,
+    501.6
+   ],
+   "crop": "crops/DM2.58.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 58,
+    "end_line": null,
+    "text": "![**Recovery is robust to reagent diversity, and the two TACTICS methods behave equivalently.** Mean top-250 recovery against the number of unique reagents among a library's top-250 compounds (a proxy for reagent diversity); each point is a library, with its ordinary-least-squares fit. Rows are the two TACTICS selection methods, TACTICS TT-TS **(a, b)** and TACTICS RWS **(c, d)**; columns are the two library types, each compared against the higher-recovering legacy method for that type: two-component libraries versus Legacy Greedy **(a, c)** and three-component libraries versus Legacy RWS **(b, d)**. Recovery falls with diversity for every method, but more slowly for TACTICS, so its advantage over the higher-recovering legacy method is sustained on two-component libraries and grows with diversity on three-component libraries. The TACTICS TT-TS and TACTICS RWS rows are near-identical, so the mean-driven and variance-driven exploration levers give the same diversity-robust recovery. The per-regime Δ-recovery slopes are in SI Fig. S4 and SI Fig. S5.](figures/diversity/diversity_combined_4panel.png){#fig-div-combined}",
+    "score": 96.1,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 58,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 46,
+      "score": 69.2
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 62,
+      "score": 57.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 58,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The caption lead now says “(top and bottom rows)”, so it is clear which panels behave equivalently.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1398,
+   "diff": {
+    "page": 24,
+    "line": null,
+    "view": "now",
+    "y": 497.7
+   }
+  },
+  {
+   "id": "DM2.59",
+   "seq": 59,
+   "page": 34,
+   "type": "Text+Highlight",
+   "xref": 1413,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:21",
+   "comment": "missing space?",
+   "quote": "strong erpartners",
+   "quote_kind": "highlight",
+   "context": "Two mechanisms could produce it targeting the reagents that carry many top compounds (adaptive targeting), or building those reagents with strong erpartners (adaptive pairing).",
+   "replies": [],
+   "rect": [
+    533.0,
+    342.7,
+    557.0,
+    366.7
+   ],
+   "crop": "crops/DM2.59.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 76,
+    "end_line": null,
+    "text": "Two mechanisms could produce it: targeting the reagents that carry many top compounds (adaptive targeting), or building those reagents with stronger partners (adaptive pairing).",
+    "score": 98.4,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 76,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 115,
+      "score": 60.5
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 104,
+      "score": 57.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 79,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "noted",
+   "response": "This note sat on struck-out old text in the diff, not on the clean sentence. No change needed.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1413,
+   "diff": {
+    "page": 26,
+    "line": 2,
+    "view": "now",
+    "y": 104.2
+   }
+  },
+  {
+   "id": "DM2.60",
+   "seq": 60,
+   "page": 34,
+   "type": "Text+Highlight",
+   "xref": 1425,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:22",
+   "comment": "Would rephrase, probably something more like “Identifying which mechanism drives the difference in performance…”",
+   "quote": "Resolving either mechanism",
+   "quote_kind": "highlight",
+   "context": "Resolving either mechanism requires a way of saying which reagents are worth finding.",
+   "replies": [],
+   "rect": [
+    549.9,
+    414.8,
+    573.9,
+    438.8
+   ],
+   "crop": "crops/DM2.60.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 79,
+    "end_line": null,
+    "text": "Resolving either mechanism requires a way of saying which reagents are worth finding.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 79,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 110,
+      "score": 60.8
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 111,
+      "score": 57.9
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 82,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Rephrased as you suggest: “Identifying which mechanism drives the difference in performance …”.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1425,
+   "diff": {
+    "page": 26,
+    "line": 6,
+    "view": "now",
+    "y": 169.5
+   }
+  },
+  {
+   "id": "DM2.61",
+   "seq": 61,
+   "page": 34,
+   "type": "Text+Highlight",
+   "xref": 1429,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:22",
+   "comment": "“saying” -> “testing”??",
+   "quote": "of saying",
+   "quote_kind": "highlight",
+   "context": "Resolving either mechanism requires a way of saying which reagents are worth finding.",
+   "replies": [],
+   "rect": [
+    553.1,
+    445.4,
+    577.1,
+    469.4
+   ],
+   "crop": "crops/DM2.61.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 79,
+    "end_line": null,
+    "text": "Resolving either mechanism requires a way of saying which reagents are worth finding.",
+    "score": 100.0,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 79,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 110,
+      "score": 55.5
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 111,
+      "score": 53.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 82,
+    "state": "edited",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed “saying” to “testing” in the same sentence; it now reads that the test requires a measure of which reagents are worth finding.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1429,
+   "diff": {
+    "page": 26,
+    "line": 6,
+    "view": "now",
+    "y": 169.5
+   }
+  },
+  {
+   "id": "DM2.62",
+   "seq": 62,
+   "page": 35,
+   "type": "Text+Highlight",
+   "xref": 1451,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:24",
+   "comment": "Is “taking” the right word here? “spending” maybe?",
+   "quote": "score highly, taking",
+   "quote_kind": "highlight",
+   "context": "Counting the budget over reagent pairs makes the difference clear: grouping every evaluated pair by the mean-score percentiles of its two reagents (SI Fig. S8 S11), Legacy Greedy concentrates its budget on the corner:where both reagents ( score highly, taking 16.2% more of its budget it) there than TACTICS does, while TACTICS spends 5.5% more in each of the off-diagonal corners that combine one high-mean reagent with one low-mean corner partner.",
+   "replies": [],
+   "rect": [
+    550.9,
+    572.0,
+    574.9,
+    596.0
+   ],
+   "crop": "crops/DM2.62.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 102,
+    "end_line": null,
+    "text": "Counting the budget over reagent pairs makes the difference clear: grouping every evaluated pair by the mean-score percentiles of its two reagents (SI Fig. S11), Legacy Greedy concentrates its budget on the corner where both reagents score highly, taking 16.2% more of its budget there than TACTICS does, while TACTICS spends 5.5% more in each of the off-diagonal corners that combine one high-mean reagent with one low-mean partner.",
+    "score": 98.8,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 102,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 114,
+      "score": 58.8
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 104,
+      "score": 57.1
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 105,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Changed to \"spending\".",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1451,
+   "diff": {
+    "page": 27,
+    "line": 5,
+    "view": "now",
+    "y": 154.8
+   }
+  },
+  {
+   "id": "DM2.63",
+   "seq": 63,
+   "page": 36,
+   "type": "Text+Highlight",
+   "xref": 1455,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:26",
+   "comment": "You’re getting kind of close to horse racing again here - lots of statistics that are only somewhat different and it’s not totally clear if all of them are adding value. See also the paragraphs above and below this.",
+   "quote": "The gain in recovery over the stronger That reallocation accounts for about the 2.8% advantage over the higher-recovering: Legacy RWS baselineis 2.8%, and the per-tier view shows where it comes from. The recovery-rate gain why the other half is harder see. The per-product recovery rate:of TACTICS TT-TS over Legacy RWSis exceeds Legacy RWS’s by:a roughly uniform 5.4 to 5.5% across the low tiers and but:falls to 1.9% at the 16-or-more tier (SI Fig. S10 S13, panel a), which appears to say that:TACTICS helps the low-enrichment reagents most. That fall is a ceiling effect :It does not: the enriched reagents are sampled so heavily that Legacy RWS already recovers about 90% of them, leaving little room to improve very",
+   "quote_kind": "highlight",
+   "context": "That reallocation accounts for about half of the 2.8% advantage over the higher-recovering: Legacy RWS baselineis and the per-tier view shows why the other half is harder to see. The per-product recovery rate:of TACTICS TT-TS exceeds Legacy RWS’s by:a roughly uniform 5.4 to 5.5% across the low tiers but:falls to 1.9% at the 16-or-more tier (SI Fig. S13, panel a), which appears to say that:TACTICS helps the low-enrichment reagents most. :It does not: the enriched reagents are sampled so heavily that Legacy RWS already recovers about 90% of them, leaving very",
+   "replies": [],
+   "rect": [
+    554.0,
+    629.5,
+    578.0,
+    653.5
+   ],
+   "crop": "crops/DM2.63.png",
+   "crop_size": [
+    1440,
+    465
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 118,
+    "end_line": null,
+    "text": "The per-product recovery rate of TACTICS TT-TS exceeds Legacy RWS's by a roughly uniform 5.4 to 5.5% across the low tiers but falls to 1.9% at the 16-or-more tier (SI Fig. S13, panel a), which appears to say that TACTICS helps the low-enrichment reagents most.",
+    "score": 99.4,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 118,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 117,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 119,
+      "score": 86.7
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 121,
+    "state": "moved",
+    "checked": "2026-11-15"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Removed the per-tier recovery-rate statistics and condensed the paragraph to its point: Legacy RWS already recovers about 90% of the enriched tier, leaving little room for improvement there, yet that tier still supplies about half the advantage. The per-tier breakdown remains in SI Fig. S13.",
+   "links": {},
+   "group": null,
+   "proposal": {
+    "summary": "Thin the Sec. 3.5 statistics: Sec. 3.5.2 keeps the comparisons that carry the argument and the rest move to a new closing paragraph of SI Sec. S9. No number is dropped.",
+    "edits": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 97,
+      "old": "Both TACTICS and Legacy Greedy spend more of that budget on the enriched reagents than Legacy RWS does, and their allocations are nearly identical to each other: TACTICS gives the most-enriched reagents about 4 to 5% more of its budget than Legacy RWS does, whereas against Legacy Greedy the difference at every tier is close to zero.",
+      "new": "Both TACTICS and Legacy Greedy spend more of that budget on the enriched reagents than Legacy RWS does, and their allocations are nearly identical to each other: the difference between them is close to zero at every tier."
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 112,
+      "old": "On three-component libraries the ordering of the two legacy methods reverses, and Legacy RWS recovers more than Legacy Greedy at every top-$N$ window, by +2.6 to +4.3%.\nThe weaker link between mean score and enrichment described above is what causes this, although the mean does not fail everywhere: the most-enriched reagents still sit around the 94th percentile, and it is the lower tiers, at the 63rd through 85th, where the mean stops separating enriched reagents from ordinary ones.\nLegacy Greedy, which follows the mean score, is therefore pulled away from the enriched reagents and under-recovers even the value-heavy 16-or-more tier (86.5%, against 89.8% for Legacy RWS).",
+      "new": "On three-component libraries the ordering of the two legacy methods reverses, and Legacy RWS recovers more than Legacy Greedy at every top-$N$ window (Sec. 3.2).\nThe weaker link between mean score and enrichment described above is what causes this, although the mean does not fail everywhere: the most-enriched reagents still rank highly, and it is the lower tiers where the mean stops separating enriched reagents from ordinary ones.\nLegacy Greedy, which follows the mean score, is therefore pulled away from the enriched reagents and under-recovers even the value-heavy 16-or-more tier relative to Legacy RWS (SI Fig. S8, panel b; values in SI Sec. S9)."
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 117,
+      "old": "TACTICS finds those reagents through GMIC criticality instead of the mean score and concentrates its budget on them, giving the 16-or-more tier 4.9% more of its budget than Legacy RWS does and 5.4% more than Legacy Greedy, drawn off the lower tiers (SI Fig. S12).",
+      "new": "TACTICS finds those reagents through GMIC criticality instead of the mean score and concentrates its budget on them, giving the 16-or-more tier more of its budget than either legacy method (4.9% more than Legacy RWS), drawn off the lower tiers (SI Fig. S12)."
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 121,
+      "old": "The per-product recovery rate of TACTICS TT-TS exceeds Legacy RWS's by a roughly uniform 5.4 to 5.5% across the low tiers but falls to 1.9% at the 16-or-more tier (SI Fig. S13, panel a), which appears to say that TACTICS helps the low-enrichment reagents most.\nIt does not: the enriched reagents are sampled so heavily that Legacy RWS already recovers about 90% of them, leaving very little for TACTICS to add there.\nWeighting each tier's advantage by its share of the top-250 corrects the impression, since the 16-or-more tier supplies just over half of the total advantage while the least-enriched tiers contribute only a few percent each (SI Fig. S13, panel b), simply because that tier carries 57% of the value.\nIn absolute terms it contributes 1.4% of the 2.8% advantage (TACTICS TT-TS 85.6%, Legacy RWS 82.8%; the lead over Legacy Greedy is 5.5%).",
+      "new": "The per-product recovery rate of TACTICS TT-TS exceeds Legacy RWS's by a roughly uniform amount across the low tiers but by much less at the 16-or-more tier (SI Fig. S13, panel a; values in SI Sec. S9), which appears to say that TACTICS helps the low-enrichment reagents most.\nIt does not: the enriched reagents are sampled so heavily that Legacy RWS already recovers about 90% of them, leaving very little for TACTICS to add there.\nWeighting each tier's advantage by its share of the top-250 corrects the impression: the 16-or-more tier supplies just over half of the total advantage (SI Fig. S13, panel b), simply because it carries 57% of the value."
+     },
+     {
+      "file": "SI.qmd",
+      "line": 204,
+      "old": "This section collects the supporting figures: the enrichment structure of the two library types, the two-component budget allocation, the per-product recovery rate by enrichment tier for both library types, the recovery gain by pair asymmetry, and the tier-by-tier recovery gain on three-component libraries.",
+      "new": "This section collects the supporting figures: the enrichment structure of the two library types, the two-component budget allocation, the per-product recovery rate by enrichment tier for both library types, the recovery gain by pair asymmetry, and the tier-by-tier recovery gain on three-component libraries; the values behind the three-component comparisons of Sec. 3.5.2 close the section."
+     },
+     {
+      "file": "SI.qmd",
+      "line": 233,
+      "old": "\n# S10. Per-library recovery curves",
+      "new": "\nSec. 3.5.2 states several three-component comparisons qualitatively; their values are collected here.\nLegacy RWS recovers more than Legacy Greedy at every top-$N$ window, by +2.6 to +4.3% (@fig-improve-greedy, three-component panel).\nBy mean score the most-enriched reagents still sit around the 94th percentile, while the lower tiers sit at the 63rd through 85th (@fig-mech-arity, panel a).\nAt the 16-or-more tier the per-product recovery rate of Legacy Greedy is 86.5%, against 89.8% for Legacy RWS (@fig-si-recovery-rate, panel b).\nThe per-product recovery rate of TACTICS TT-TS exceeds Legacy RWS's by a roughly uniform 5.4 to 5.5% across the low tiers but by only 1.9% at the 16-or-more tier (@fig-mech-recovery-three, panel a).\nIn absolute terms the 16-or-more tier contributes 1.4% of the 2.8% advantage over Legacy RWS (TACTICS TT-TS 85.6%, Legacy RWS 82.8%; the lead over Legacy Greedy is 5.5%).\n\n# S10. Per-library recovery curves"
+     }
+    ],
+    "reply": "Agreed. Sec. 3.5.2 now keeps only the comparisons that carry the argument (the 2.8% advantage and the half of it from budget targeting, the 4.9% budget shift, the 57% value share and the 90% ceiling). The per-tier rates, the 16-or-more-tier recoveries, the absolute recoveries and the legacy-method range have moved to a new paragraph in SI Sec. S9, and one secondary Legacy RWS figure was cut from Sec. 3.5.1.",
+    "caveats": [
+     "85.6 / 82.8% (TT-TS lead over Greedy 5.5%) disagree with SI Table S1's three-component means 85.5 / 82.7 / 80.2 (lead 5.3%). Probably different averaging; confirm, or say in the SI sentence what they are averaged over.",
+     "The +4.3% upper bound here against \"about +4.2% at top-25\" in Sec. 3.2 (line 44): likely the same value rounded two ways.",
+     "Panel attributions in the SI paragraph (Fig. S8b, Fig. S6a, Fig. S2) are inferred from the captions, not checked against the data.",
+     "This also answers Remco's R38 (not in the ledger, so record it in his transcript)."
+    ],
+    "by": "drafter",
+    "state": "pending",
+    "created": "2026-11-01T21:14"
+   },
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-11-15",
+   "source_ref": 1455,
+   "diff": {
+    "page": 27,
+    "line": 38,
+    "view": "now",
+    "y": 674.6
+   }
+  },
+  {
+   "id": "DM2.64",
+   "seq": 64,
+   "page": 37,
+   "type": "Text+Highlight",
+   "xref": 1459,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:27",
+   "comment": "Need section labels? “Section 3.4”?",
+   "quote": "3.2:",
+   "quote_kind": "highlight",
+   "context": "Spending fewer evaluations re-exploring components it has already resolved is the architectural source of the ( budget result of:§3.1) 3.4 and the wide-top-𝑁 divergence of 3.2: more of the budget lands where recovery can still be gained.",
+   "replies": [],
+   "rect": [
+    541.7,
+    589.6,
+    565.7,
+    613.6
+   ],
+   "crop": "crops/DM2.64.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 133,
+    "end_line": null,
+    "text": "Spending fewer evaluations re-exploring components it has already resolved is the architectural source of the budget result of §3.4 and the wide-top-$N$ divergence of §3.2: more of the budget lands where recovery can still be gained.",
+    "score": 98.4,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 133,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 102,
+      "score": 51.6
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 94,
+      "score": 50.8
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 136,
+    "state": "moved",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "All 20 “§” references in the sections and SI are now “Sec.”, following the lab style.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1459,
+   "diff": {
+    "page": 28,
+    "line": 26,
+    "view": "now",
+    "y": 489.4
+   }
+  },
+  {
+   "id": "DM2.65",
+   "seq": 65,
+   "page": 39,
+   "type": "Text",
+   "xref": 1495,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:28",
+   "comment": "I think this sentence is too long/doing too much.",
+   "quote": "",
+   "quote_kind": "none",
+   "context": "",
+   "replies": [],
+   "rect": [
+    299.0,
+    -107.1,
+    323.0,
+    -83.1
+   ],
+   "crop": "crops/DM2.65.png",
+   "crop_size": [
+    1440,
+    77
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 141,
+    "end_line": null,
+    "text": "The four strategies in this benchmark run against one shared core and differ only in the selection step, the warmup, and the batch size (§2.1), which is what let us reproduce Klarich's greedy argmax and Zhao's roulette wheel alongside the two methods introduced here and compare all four at an equalized budget.",
+    "score": 98.6,
+    "method": "duplicate",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 141,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_conclusion.qmd",
+      "line": 4,
+      "score": 55.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 136,
+      "score": 54.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 141,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "duplicate",
+   "response": "",
+   "links": {
+    "duplicate_of": "DM2.66"
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [
+    "off_page",
+    "duplicate"
+   ],
+   "source_ref": 1495,
+   "diff": {
+    "page": 29,
+    "line": 2,
+    "view": "now",
+    "y": 104.2
+   }
+  },
+  {
+   "id": "DM2.66",
+   "seq": 66,
+   "page": 39,
+   "type": "Text+Highlight",
+   "xref": 1497,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:29",
+   "comment": "I think this sentence is too long/doing too much",
+   "quote": "baseline (Legacy RWS decays below it at wide top-N us reproduce Klarich’s greedy argmax and Zhao’s roulette wheel alongside two methods introduced here and compare all four at an equalized budget.",
+   "quote_kind": "highlight",
+   "context": "let us reproduce Klarich’s greedy argmax and Zhao’s roulette wheel alongside the two methods introduced here and compare all four at an equalized budget.",
+   "replies": [],
+   "rect": [
+    542.4,
+    250.3,
+    566.4,
+    274.3
+   ],
+   "crop": "crops/DM2.66.png",
+   "crop_size": [
+    1440,
+    287
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 141,
+    "end_line": null,
+    "text": "The four strategies in this benchmark run against one shared core and differ only in the selection step, the warmup, and the batch size (§2.1), which is what let us reproduce Klarich's greedy argmax and Zhao's roulette wheel alongside the two methods introduced here and compare all four at an equalized budget.",
+    "score": 98.6,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_results.qmd",
+      "line": 141,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_conclusion.qmd",
+      "line": 4,
+      "score": 55.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 136,
+      "score": 54.4
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 141,
+    "state": "gone",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "Split into two sentences, and “Klarich’s greedy argmax and Zhao’s roulette wheel” is now “Legacy Greedy and Legacy RWS”.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1497,
+   "diff": {
+    "page": 29,
+    "line": 2,
+    "view": "now",
+    "y": 104.2
+   }
+  },
+  {
+   "id": "DM2.67",
+   "seq": 67,
+   "page": 40,
+   "type": "Text",
+   "xref": 1518,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:36",
+   "comment": "Screens of “this kind”? What kind?",
+   "quote": "",
+   "quote_kind": "none",
+   "context": "",
+   "replies": [],
+   "rect": [
+    299.0,
+    -76.6,
+    323.0,
+    -52.6
+   ],
+   "crop": "crops/DM2.67.png",
+   "crop_size": [
+    1440,
+    115
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 152,
+    "text": "Screens of ultra-large make-on-demand collections are already run in practice, by docking [@lyu2019] and by shape-based methods coupled to active learning [@correy2025; @klarich2024].",
+    "score": null,
+    "method": "manual"
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 152,
+    "state": "same",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "duplicate",
+   "response": "",
+   "links": {
+    "duplicate_of": "DM2.68"
+   },
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [
+    "off_page",
+    "no_text"
+   ],
+   "source_ref": 1518,
+   "diff": {
+    "page": 29,
+    "line": 13,
+    "view": "now",
+    "y": 271.9
+   }
+  },
+  {
+   "id": "DM2.68",
+   "seq": 68,
+   "page": 40,
+   "type": "Text+Highlight",
+   "xref": 1514,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:36",
+   "comment": "“this kind”? what kind?",
+   "quote": "of kind",
+   "quote_kind": "highlight",
+   "context": "Screens of this kind are already run against commercial make-on-demand collections, by docking9 and by shape-based methods coupled to active learning10,19; the libraries used here were kept to a million products so that every product could be scored exhaustively, giving a ground truth against which recovery is measured.: TACTICS is a technique for prioritizing which compounds to score, and its aim is to spend a fixed evaluation budget where it recovers the most top compounds, which is the budget that matters when each prioritizing which compounds to test with experimental assays.",
+   "replies": [],
+   "rect": [
+    551.0,
+    104.8,
+    575.0,
+    128.8
+   ],
+   "crop": "crops/DM2.68.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_results.qmd",
+    "line": 152,
+    "text": "Screens of ultra-large make-on-demand collections are already run in practice, by docking [@lyu2019] and by shape-based methods coupled to active learning [@correy2025; @klarich2024].",
+    "score": null,
+    "method": "agent"
+   },
+   "current": {
+    "file": "sections/_results.qmd",
+    "line": 152,
+    "state": "same",
+    "checked": "2026-11-08"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "The sentence now names the screens: “Screens of ultra-large make-on-demand collections are already run in practice …”, and it is split in two.",
+   "links": {},
+   "group": null,
+   "proposal": null,
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-10-24",
+   "source_ref": 1514,
+   "diff": {
+    "page": 29,
+    "line": 13,
+    "view": "now",
+    "y": 271.9
+   }
+  },
+  {
+   "id": "DM2.69",
+   "seq": 69,
+   "page": 41,
+   "type": "Text",
+   "xref": 1534,
+   "author": "David Mobley",
+   "created": "2026-09-07T20:38",
+   "comment": "You’re getting back into “lots of stats” land here again.\n\nThe conclusion should not reiterate key findings — especially not details of results — but state the main take-aways. I would remove the numbers or dramatically reduce how many of them there are.",
+   "quote": "library.",
+   "quote_kind": "line",
+   "context": "Across 20 one-million-product ROCS libraries screened against 109 queries each, both methods:recovered more top com- pounds than Legacy Greedy10 and Legacy RWS11 on every library at the top-250 window, and neither was ever significantly worse than a legacy method on any library.",
+   "replies": [],
+   "rect": [
+    549.4,
+    301.9,
+    573.4,
+    325.9
+   ],
+   "crop": "crops/DM2.69.png",
+   "crop_size": [
+    1440,
+    276
+   ],
+   "anchor": {
+    "file": "sections/_conclusion.qmd",
+    "line": 4,
+    "end_line": null,
+    "text": "Across 20 one-million-product ROCS libraries screened against 109 queries each, both methods recovered more top compounds than Legacy Greedy [@klarich2024] and Legacy RWS [@zhao2025] on every library at the top-250 window, and neither was ever significantly worse than a legacy method on any library.",
+    "score": 98.3,
+    "method": "fuzzy",
+    "candidates": [
+     {
+      "file": "sections/_conclusion.qmd",
+      "line": 4,
+      "score": 100.0
+     },
+     {
+      "file": "sections/_conclusion.qmd",
+      "line": 11,
+      "score": 65.0
+     },
+     {
+      "file": "sections/_results.qmd",
+      "line": 137,
+      "score": 60.5
+     }
+    ]
+   },
+   "current": {
+    "file": "sections/_conclusion.qmd",
+    "line": 4,
+    "state": "same",
+    "checked": "2026-11-15"
+   },
+   "kind": null,
+   "status": "applied",
+   "response": "I have removed most of the references to the statistics and have shortened the conclusion to convey the main points.",
+   "links": {},
+   "group": null,
+   "proposal": {
+    "summary": "Conclusion with no numbers, claims only: 7 sentences and 243 words, down from 10 and 428. Heading and future-work sentence unchanged.",
+    "edits": [
+     {
+      "file": "sections/_conclusion.qmd",
+      "line": 3,
+      "old": "We introduced TACTICS, a TS framework for ligand-based combinatorial screening whose two adaptive selection methods, TACTICS RWS and TACTICS TT-TS, decide where to explore from the evidence a search has accumulated rather than from a fixed rule, measuring how well the reagents of each reaction component can already be told apart and directing exploration toward the components that remain unresolved.\nAcross 20 one-million-product ROCS libraries screened against 109 queries each, both methods recovered more top compounds than Legacy Greedy [@klarich2024] and Legacy RWS [@zhao2025] on every library at the top-250 window, and neither was ever significantly worse than a legacy method on any library.\nThe lead over Legacy RWS grew as the recovery window widened, from +2.2% at top-25 to +5.1% at top-250, and the advantage over the better legacy method on each library grew as the evaluation budget fell, reaching +7.0% at a 1% budget against +5.1% at 2%.\nMeasuring each of the later methods against a common Legacy Greedy baseline also exposed a previously undocumented weakness in Legacy RWS, whose gain over Legacy Greedy decays as the recovery window widens on two-component libraries and turns negative by top-250 (−2.28%), because its fixed round-robin rotation keeps exploring components whose reagents are already resolved.\nAt the reagent level the advantage came from concentrating the evaluation budget on the reagents that carry many top compounds and from building those reagents with partners a greedy search would not choose, and which of the two operated was set by how sharply a reagent's mean score separated the productive reagents from the rest.\nOn two-component libraries that pairing effect alone is worth 5.1% more recovery than Legacy Greedy and 7.4% more than Legacy RWS, while on three-component libraries budget targeting supplies about half of the 2.8% advantage over the higher-recovering Legacy RWS baseline.\nOn similarity scoring the two selection methods proved interchangeable.\nWith ligand-based screening either of the selection strategies can be run on any library, without the dilemma of having to select a particular strategy for a prospective search.\nWe showed that the TACTICS methods can be relied on to recover more top compounds than the legacy methods, consistently across wider top-$N$ windows, across greater reagent diversity among a query's hits, and across every library in the panel.",
+      "new": "We introduced TACTICS, a TS framework for ligand-based combinatorial screening whose two adaptive selection methods, TACTICS RWS and TACTICS TT-TS, use the evidence a search has accumulated to direct exploration toward the reaction components whose reagents cannot yet be told apart.\nBoth methods recovered more top compounds than Legacy Greedy [@klarich2024] and Legacy RWS [@zhao2025] on every library at the widest recovery window, and neither was ever significantly worse than a legacy method on any library.\nTheir lead over Legacy RWS grew as the recovery window widened, their advantage was largest at the tightest evaluation budget, and it held as a query's top compounds spread across more reagents.\nUnder shape-based scoring the two TACTICS methods proved interchangeable.\nAt the reagent level the advantage came from concentrating the evaluation budget on the reagents that carry many top compounds (adaptive targeting) and from building those reagents with partners a greedy search would not choose (adaptive pairing).\nAdaptive pairing alone carried the advantage on two-component libraries, where a reagent's mean score already picks out those reagents; on three-component libraries the mean score separates them less cleanly, and there both mechanisms appeared to contribute."
+     }
+    ],
+    "reply": "We agree, and have rewritten the Conclusion to state the main take-aways with no numbers and at a little over half its former length; the figures now appear only in Results and Discussion.",
+    "caveats": [
+     "Results contradicts itself on three-component libraries: Sec. 3.6 (_results.qmd:138) calls targeting \"the operative one\", while Sec. 3.5.2 says it supplies about half. This follows 3.5.2; align line 138.",
+     "Dropped: the Legacy RWS wide-window weakness. Number-free version if wanted after the third sentence: \"On two-component libraries Legacy RWS fell below Legacy Greedy only at windows wider than the one earlier work reported.\"",
+     "This also answers Jespers W10 (Conclusion too long); record it in reviews/2026-08-05_jespers.md.",
+     "It reverses the 2026-08-03 STATUS writing decision that the Conclusion carries the numbers."
+    ],
+    "by": "drafter",
+    "state": "pending",
+    "created": "2026-11-01T21:14"
+   },
+   "resolved_in": null,
+   "flags": [],
+   "updated": "2026-11-17",
+   "source_ref": 1534,
+   "diff": {
+    "page": 30,
+    "line": 6,
+    "view": "now",
+    "y": 162.7
+   }
+  }
+ ]
+}

@@ -141,7 +141,7 @@
 
 % ==================================================================
 % ChemRxiv-style single-column preprint look for the TACTICS manuscript.
-% Times body + math (renders the equations cleanly), a Helvetica-like
+% Times body (TeX Gyre Termes), a Helvetica-like
 % sans for accent-coloured headings, a ruled accent title block, and
 % slightly looser line spacing. The target journal (RSC Digital
 % Discovery) requires no template at initial submission, so this is a
@@ -150,15 +150,21 @@
 % Rendered with LuaLaTeX (see _quarto.yml: pdf-engine: lualatex).
 % ==================================================================
 
-% --- Fonts: Times body+math; Helvetica-like sans for headings ------
-\usepackage{mathptmx}
-\usepackage[scaled=0.92]{helvet}
+% --- Fonts: Times body; Helvetica-like sans for headings -----------
+% Quarto's LuaLaTeX template loads unicode-math (and so fontspec, TU
+% encoding). The Type 1 packages mathptmx/helvet define no TU shapes,
+% so under LuaLaTeX every ptm/phv request fell back SILENTLY to Latin
+% Modern Regular: no Times, no sans headings, and no bold or italic
+% anywhere (verified in the PDFs of 2026-08-02 to 09-06). Load the TeX Gyre
+% clones through fontspec instead. Math stays Latin Modern Math.
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}[Scale=0.92]
 
 % --- Render literal Unicode used in the prose ----------------------
-% mathptmx has no Unicode text glyphs for Greek / math symbols, so a
-% bare μ / σ / β / √ / ⁹ in TEXT mode (not inside $...$) is silently
-% dropped under LuaLaTeX. Map each to its proper LaTeX form so the PDF
-% prose matches the HTML. (Display equations use $...$ and are fine.)
+% Written for mathptmx, which had no Unicode text glyphs, so a bare
+% μ / σ / β / √ / ⁹ in TEXT mode was silently dropped. Kept under
+% Termes: mapping each to its math form keeps these symbols in the math
+% font, matching the $...$ equations. (Display equations are fine.)
 \usepackage{newunicodechar}
 \newunicodechar{α}{\ensuremath{\alpha}}
 \newunicodechar{β}{\ensuremath{\beta}}
@@ -201,7 +207,7 @@
 \titleformat{\subsection}
   {\sffamily\normalsize\bfseries\color{accent}}{}{0em}{}
 \titleformat{\subsubsection}
-  {\sffamily\normalsize\itshape\color{accentsoft}}{}{0em}{}
+  {\sffamily\normalsize\bfseries\itshape\color{accentsoft}}{}{0em}{}
 \titlespacing*{\section}{0pt}{1.5\baselineskip}{0.45\baselineskip}
 \titlespacing*{\subsection}{0pt}{1.1\baselineskip}{0.3\baselineskip}
 
@@ -221,7 +227,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{black!60}Adaptive Thompson Sampling for Ligand-Based Methods}
+\fancyhead[L]{\footnotesize\sffamily\color{black!60}TACTICS: Adaptive Thompson Sampling for Ligand-Based Methods}
 \fancyhead[R]{\footnotesize\sffamily\color{black!60}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -270,7 +276,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Supporting Information: Adaptive Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries},
+  pdftitle={Supporting Information for TACTICS: An Adaptive Thompson Sampling Approach That Recovers More Top Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge Libraries},
   pdfauthor={Aakankschit Nandkeolyar; Remco L. van den Broek; Donald J. M. van Pinxteren; Gerard J. P. van Westen; Willem Jespers; David L. Mobley},
   colorlinks=true,
   linkcolor={blue},
@@ -280,13 +286,13 @@
   pdfcreator={LaTeX via pandoc}}
 
 
-\title{Supporting Information: Adaptive Thompson Sampling Recovers More
-Top Compounds with Fewer Evaluations in Ligand-Based Screening of
-Ultralarge Libraries}
+\title{Supporting Information for TACTICS: An Adaptive Thompson Sampling
+Approach That Recovers More Top Compounds with Fewer Evaluations in
+Ligand-Based Screening of Ultralarge Libraries}
 \author{Aakankschit Nandkeolyar \and Remco L. van den Broek \and Donald
 J. M. van Pinxteren \and Gerard J. P. van Westen \and Willem
 Jespers \and David L. Mobley}
-\date{2026-08-02}
+\date{2026-11-17}
 \begin{document}
 % ==================================================================
 % Detailed single-column title block for the TACTICS preprint.
@@ -300,9 +306,10 @@ Jespers \and David L. Mobley}
 %   - date, a rule, then the abstract.
 % ==================================================================
 \begin{center}
-{\sffamily\bfseries\color{accent}\LARGE Supporting Information: Adaptive
-Thompson Sampling Recovers More Top Compounds with Fewer Evaluations in
-Ligand-Based Screening of Ultralarge Libraries\par}
+{\sffamily\bfseries\color{accent}\LARGE Supporting Information for
+TACTICS: An Adaptive Thompson Sampling Approach That Recovers More Top
+Compounds with Fewer Evaluations in Ligand-Based Screening of Ultralarge
+Libraries\par}
 \vskip 0.85em
 {\large%
 Aakankschit Nandkeolyar\textsuperscript{1},\enspace Remco L. van den
@@ -324,7 +331,7 @@ of Chemistry, University of California, Irvine\par}
 {\small\textsuperscript{*}\,Correspondence:\ %
 \href{mailto:w.jespers@rug.nl}{w.jespers@rug.nl}\quad \href{mailto:dmobley@uci.edu}{dmobley@uci.edu}\quad \par}
 \vskip 0.25em
-{\small\color{black!55}2026-08-02\par}
+{\small\color{black!55}2026-11-17\par}
 \end{center}
 \vskip 0.5em
 {\color{rulegray}\hrule height 0.8pt}
@@ -340,8 +347,8 @@ update}\label{s1.-derivation-of-the-reagent-belief-update}
 
 Each reagent \(r_{c,i}\) carries a Gaussian belief
 \(\mathcal{N}(\mu_{c,i},\sigma_{c,i}^2)\) over its latent quality,
-updated as the products containing it are scored (§2.1). The belief has
-two components governed by different rules: the variance follows a
+updated as the products containing it are scored (Sec. 2.1). The belief
+has two components governed by different rules: the variance follows a
 Normal--Normal conjugate update, while the mean is a Boltzmann-weighted
 running average, the ``rich-get-richer'' weighting of Zhao et
 al.\textsuperscript{1}. We give the model and both updates here; reagent
@@ -355,10 +362,10 @@ pools their scores across all reagents, giving a global mean
 initialized from these same global moments,
 \[ \mu^{(0)} = m_{\mathrm{glob}}, \qquad \sigma^{2(0)} = \sigma_0^2 = v_{\mathrm{glob}}, \]
 with fixed observation variance \(\sigma_0^2 = v_{\mathrm{glob}}\) and
-Boltzmann scale \(\sigma_s = s_{\mathrm{glob}}\). Each reagent's own
-warmup scores are then folded in through the updates below, so the
-per-reagent beliefs differentiate from a common starting point using the
-reagent's own data rather than the prior.
+Boltzmann temperature \(T_{\mathrm{glob}} = s_{\mathrm{glob}}\). Each
+reagent's own warmup scores are then folded in through the updates
+below, so the per-reagent beliefs differentiate from a common starting
+point using the reagent's own data rather than the prior.
 
 \textbf{Variance: Normal--Normal conjugate update.} Treating each score
 as a noisy observation of the reagent's quality with fixed observation
@@ -372,20 +379,22 @@ appeared in, not on their scores: a more-sampled reagent carries a
 narrower belief.
 
 \textbf{Mean: Boltzmann-weighted moving average.} The mean is a running
-weighted average in which each observation \(x\) receives weight
-\(w=\exp(x/\sigma_s)\), so higher-scoring products contribute more,
-\[ w = \exp(x/\sigma_s), \qquad W^{(t+1)} = W^{(t)} + w, \qquad \mu^{(t+1)} = \mu^{(t)} + \frac{w}{W^{(t+1)}}\big(x-\mu^{(t)}\big), \]
+weighted average in which each observation \(x\) receives the Boltzmann
+weight \(w=\exp(-E/T_{\mathrm{glob}})=\exp(x/T_{\mathrm{glob}})\) at
+\(E=-x\), so higher-scoring products contribute more,
+\[ w = \exp(x/T_{\mathrm{glob}}), \qquad W^{(t+1)} = W^{(t)} + w, \qquad \mu^{(t+1)} = \mu^{(t)} + \frac{w}{W^{(t+1)}}\big(x-\mu^{(t)}\big), \]
 with the running weight sum initialized at
-\(W^{(0)}=\exp(\mu^{(0)}/\sigma_s)\) so the prior enters as one
+\(W^{(0)}=\exp(\mu^{(0)}/T_{\mathrm{glob}})\) so the prior enters as one
 pseudo-observation at \(m_{\mathrm{glob}}\). Unrolling the recursion
 gives the closed form
-\[ \mu^{(t)} = \frac{W^{(0)}\,m_{\mathrm{glob}} + \sum_{s=1}^{t}\exp(x_s/\sigma_s)\,x_s}{W^{(0)} + \sum_{s=1}^{t}\exp(x_s/\sigma_s)}, \]
+\[ \mu^{(t)} = \frac{W^{(0)}\,m_{\mathrm{glob}} + \sum_{s=1}^{t}\exp(x_s/T_{\mathrm{glob}})\,x_s}{W^{(0)} + \sum_{s=1}^{t}\exp(x_s/T_{\mathrm{glob}})}, \]
 a Boltzmann-weighted mean of the reagent's observed scores. When the
 weights are equal this reduces to the uniform posterior mean of Klarich
 et al.\textsuperscript{2}; the exponential weighting is the enhancement
 of Zhao et al.\textsuperscript{1}, which pulls the estimate toward a
-reagent's high-scoring products. For a minimize objective the weight is
-\(\exp(-x/\sigma_s)\).
+reagent's high-scoring products. For a minimize objective the score is
+the energy itself, \(E=x\), and the weight is
+\(\exp(-x/T_{\mathrm{glob}})\).
 
 \textbf{Belief used by the selection strategies.} Each reagent therefore
 enters the search with a mean set by the Boltzmann-weighted average of
@@ -393,13 +402,13 @@ its warmup scores and a variance \(v_{\mathrm{glob}}/(N+1)\) fixed by
 its warmup count. Because the variance update is conjugate and
 independent of the score weighting, the posterior variance stays
 calibrated across reagents, the property the GMIC criticality signal
-(§2.1) relies on.
+(Sec. 2.1) relies on.
 
 \section{S2. Aggregate recovery gains across the top-N
 range}\label{s2.-aggregate-recovery-gains-across-the-top-n-range}
 
-The main text reports that the TACTICS advantage widens with top-N
-(§3.1). Figure S~\ref{fig-perlib} shows the aggregate difference in
+The main text reports that the TACTICS advantage widens with top-N (Sec.
+3.1). Figure S~\ref{fig-perlib} shows the aggregate difference in
 recovery between TACTICS TT-TS and each legacy method across the full
 top-N range, resolving the same trend the main text summarizes at single
 windows.
@@ -424,7 +433,7 @@ it against Legacy RWS.}
 
 Figure S~\ref{fig-improve-greedy} places all three later methods on a
 common Legacy Greedy baseline, the increase-in-recovery view discussed
-in §3.2.
+in Sec. 3.2.
 
 \begin{figure}[H]
 
@@ -545,7 +554,7 @@ smaller gap than the top-250 sweep but the same monotonic trend.
 budget}\label{s6.-per-library-recovery-at-the-2-budget}
 
 Table S~\ref{tbl-perlib-recovery} gives the full per-library recovery
-table underlying the aggregate results of §3.1. Recovery is the mean
+table underlying the aggregate results of Sec. 3.1. Recovery is the mean
 over 109 queries × 20 replicates at the canonical 2\% budget. The Δ
 column is the best-TACTICS method minus the best-Legacy method for each
 library, with within-library Tukey HSD significance on that pair; the
@@ -741,11 +750,11 @@ methods}\label{s8.-batch-size-robustness-of-the-adaptive-methods}
 
 The two adaptive methods (TACTICS RWS and TACTICS TT-TS) draw a batch of
 products from the selected component each cycle before updating their
-beliefs and the criticality signal (§2.1). To confirm that this batch
-size is not a hidden tuning lever, we re-ran the full benchmark at batch
-sizes of 5, 10, 25, and 50 products per cycle and compared them to the
-100 used throughout the main text, on the same 20 ROCS libraries (109
-queries, 20 replicates) at the canonical 2\% evaluation budget.
+beliefs and the criticality signal (Sec. 2.1). To confirm that this
+batch size is not a hidden tuning lever, we re-ran the full benchmark at
+batch sizes of 5, 10, 25, and 50 products per cycle and compared them to
+the 100 used throughout the main text, on the same 20 ROCS libraries
+(109 queries, 20 replicates) at the canonical 2\% evaluation budget.
 
 Recovery is flat across the tested range (Table S~\ref{tbl-batch}). From
 batch 5 to batch 100 the top-250 recovery spans 0.4\% for TACTICS RWS
@@ -765,11 +774,11 @@ step, rather than a determinant of recovery.
 \caption{Top-250 recovery (\%, mean ± 95\% CI across the 20 ROCS
 libraries, matching the error convention of the main-text figures) for
 the two adaptive methods at five batch sizes, at the 2\% evaluation
-budget. The batch-size means span ≤ 0.4\% and lie within each other's
-confidence intervals, so batch size is not a tuning lever; 100 products
-per cycle is the value used throughout the main text. Legacy Greedy is
-intrinsically batch-1, and Legacy RWS uses a fixed 100 products per
-thermal cycle, so their batch sizes were not
+budget. The batch-size means span \(\le\) 0.4\% and lie within each
+other's confidence intervals, so batch size is not a tuning lever; 100
+products per cycle is the value used throughout the main text. Legacy
+Greedy is intrinsically batch-1, and Legacy RWS uses a fixed 100
+products per thermal cycle, so their batch sizes were not
 varied.}\label{tbl-batch}\tabularnewline
 \toprule\noalign{}
 Batch size & TACTICS RWS & TACTICS TT-TS \\
@@ -791,13 +800,13 @@ Batch size & TACTICS RWS & TACTICS TT-TS \\
 \section{S9. Reagent-level mechanism: supporting
 figures}\label{s9.-reagent-level-mechanism-supporting-figures}
 
-The main text (§3.5) shows that TACTICS recovers more top compounds by
-targeting the enriched reagents and building them with strong partners.
-This section collects the supporting figures: the enrichment structure
-of the two library types, the two-component budget allocation, the
-per-product recovery rate by enrichment tier for both library types, the
-recovery gain by pair asymmetry, and the tier-by-tier recovery gain on
-three-component libraries.
+The main text (Sec. 3.5) shows that TACTICS recovers more top compounds
+by targeting the enriched reagents and building them with strong
+partners. This section collects the supporting figures: the enrichment
+structure of the two library types, the two-component budget allocation,
+the per-product recovery rate by enrichment tier for both library types,
+the recovery gain by pair asymmetry, and the tier-by-tier recovery gain
+on three-component libraries.
 
 Figure S~\ref{fig-mech-arity} reports how strongly a reagent's mean
 score reflects its enrichment. For each enrichment tier (a reagent's
@@ -912,10 +921,10 @@ pairing-budget figure.}
 
 Figure S~\ref{fig-mech-recovery} through Figure
 S~\ref{fig-mech-recovery-three} are the reagent-level mechanism figures
-behind §3.5. On two-component libraries, TACTICS recovers more of each
-enrichment tier's products than Legacy Greedy at nearly identical budget
-(Figure S~\ref{fig-mech-recovery}) because it builds different reagent
-pairs (Figure S~\ref{fig-mech-pairmatrix}). On three-component
+behind Sec. 3.5. On two-component libraries, TACTICS recovers more of
+each enrichment tier's products than Legacy Greedy at nearly identical
+budget (Figure S~\ref{fig-mech-recovery}) because it builds different
+reagent pairs (Figure S~\ref{fig-mech-pairmatrix}). On three-component
 libraries, TACTICS out-funds both legacy methods on the value-carrying
 reagents (Figure S~\ref{fig-mech-budget-3comp}), and the resulting
 recovery gain concentrates on the most-enriched tier (Figure
@@ -1010,7 +1019,7 @@ value, while the least-enriched tiers contribute a few percent each.}
 curves}\label{s10.-per-library-recovery-curves}
 
 For readers who want the individual-library data behind the aggregate
-curves of §3.1 and the per-library recovery of Table
+curves of Sec. 3.1 and the per-library recovery of Table
 S~\ref{tbl-perlib-recovery}, Figure S~\ref{fig-perlib-2comp} and Figure
 S~\ref{fig-perlib-3comp} give each library's mean recovery against the
 top-N threshold for all four methods. Recovery is the mean over the

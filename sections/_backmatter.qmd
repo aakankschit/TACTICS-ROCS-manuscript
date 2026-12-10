@@ -17,7 +17,7 @@ The TACTICS Python package is available on PyPI as [`chem-tactics`](https://pypi
 All code, scripts, and derived benchmark outputs needed to reproduce the analyses, figures, and tables in this study, together with the Quarto manuscript source, are openly available at <https://github.com/aakankschit/TACTICS-ROCS-manuscript>.
 The 20 ROCS combinatorial libraries (reaction SMARTS, reagent sets, and precomputed exhaustive-search ROCS score tables across 109 queries) were originally published and released under the MIT License by Zhao et al. [@zhao2025] at <https://github.com/PatWalters/TS_2025>, building on the Thompson sampling implementation of Klarich et al. [@klarich2024] (<https://github.com/PatWalters/TS>).
 For reproducible automated retrieval with SHA-256 verification, these unchanged ROCS benchmark inputs and score tables are mirrored with upstream attribution in the public `TACTICS-Benchmark` repository at <https://github.com/aakankschit/TACTICS-Benchmark> (commit `40831e1`).
-Because this benchmark replays those precomputed ground-truth scores, all results reported here can be reproduced with open-source software alone; generating ROCS scores for new libraries or query structures instead requires ROCS and OMEGA, which are commercially licensed from OpenEye, Cadence Molecular Sciences.
+Because this benchmark reuses those precomputed ground-truth scores, all results reported here can be reproduced with open-source software alone; generating ROCS scores for new libraries or query structures instead requires ROCS and OMEGA, which are commercially licensed from OpenEye, Cadence Molecular Sciences.
 Additional supporting analyses and tables are provided in the Electronic Supplementary Information (ESI).
 
 # Acknowledgements

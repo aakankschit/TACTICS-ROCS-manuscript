@@ -152,6 +152,7 @@ The Δ column is the best-TACTICS method minus the best-Legacy method for each l
 
 @tbl-libraries lists the reaction and reagent composition of every benchmark library.
 The panel comprises 10 two-component and 10 three-component ROCS similarity libraries, each enumerated with RDKit [@rdkit] to exactly 1,000,000 products ($1000^2$ and $100^3$); the identifiers are the score-file keys used in the figures throughout the main text and this document.
+The reaction SMARTS, reagent sets, and precomputed exhaustive-search ROCS score tables for all 20 libraries were adopted unchanged from Zhao et al. [@zhao2025] and are mirrored for reproducible retrieval at <https://github.com/aakankschit/TACTICS-Benchmark> (commit `40831e1`).
 
 | Library | Reaction (reactants) | Comp. | Reagents per comp. | Products |
 |:--|:--|:-:|:-:|--:|

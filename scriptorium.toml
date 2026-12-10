@@ -28,3 +28,15 @@ font_size_pt = 7
 width_cm = 8.0
 height_cm = 4.0
 text_max_chars = 250
+
+[coauthors.RB]
+github = "rlvandenbroek"
+
+[coauthors.DM]
+github = "davidlmobley"
+
+[coauthors.WJ]
+github = "jesperswillem"
+
+[coauthors.AN]
+github = "aakankschit"

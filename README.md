@@ -1,93 +1,53 @@
-# TACTICS Paper 1
+# TACTICS for ligand-based screening
 
-Drafting source **and** reproducibility code for the TACTICS Paper 1 manuscript.
-Target journal: RSC Digital Discovery.
+How many of the top-scoring products in a combinatorial library can you find with a fixed evaluation budget? This repository accompanies the [TACTICS ROCS preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013350/v1).
 
-This repository is structured as a single self-contained artifact: the Quarto
-manuscript (`manuscript.qmd`), the reproducibility code that generates every
-figure (`code/`), and the small bundled data needed to run that code
-(`data/`). Large benchmark scoring data lives on Zenodo and is fetched on
-demand.
+## Explore the results
 
-## Quickstart
+Open [the interactive walkthrough](walkthrough/index.html) in a browser after downloading the checkout. Compare four search methods across 20 reaction libraries, switch between top-100 and top-250 recovery, and inspect the calculation. The walkthrough works offline.
 
-### Building the manuscript
+## Run one query
+
+From the repository root, run the commands below in a fresh environment. The manuscript benchmark pins the search engine to `chem-tactics==1.1.0`. Precomputed scores from the Zhao et al. ROCS benchmark let you replay the search without an OpenEye license.
 
 ```bash
-quarto preview manuscript.qmd            # live HTML preview
-quarto render manuscript.qmd --to pdf    # render to PDF
-quarto render manuscript.qmd             # all configured formats
-```
-
-Editor: [Positron](https://positron.posit.co/) (built-in Quarto Visual Editor).
-
-### Reproducing the benchmark and figures
-
-```bash
-# 1. Environment
 conda env create -f code/environment.yml
 conda activate tactics-paper1
-# (or: pip install -r code/requirements.txt in your own venv)
-
-# 2. Smoke test (verifies the 28-library configuration is consistent)
-cd code && pytest tests/ -v && cd ..
-
-# 3. Fetch ~3.2 GB of benchmark scoring data from Zenodo
-python data/download_scores.py
-
-# 4. Run the benchmark (1% budget; ~16 h on 48 cores, resumable)
-python code/run_benchmark.py --workers 48 --output-dir outputs/run1 \
-    --budget-fraction 0.01
-
-# 5. Post-hoc statistical analysis
-python code/run_posthoc.py --output-dir outputs/run1
-
-# 6. Half-budget union recovery (optional; Discussion §X)
-python code/run_union_recovery.py \
-    --benchmark-1pct outputs/run1 \
-    --benchmark-2pct outputs/run2pct
-
-# 7. Regenerate every figure used in the manuscript
-python code/make_figures.py --output-dir outputs/run1
-#   PDFs land in figures/. The .qmd then references them via Quarto syntax.
-
-# 8. Re-render the manuscript to pick up the new figures
-quarto render manuscript.qmd
+python data/download_scores.py --only orru
+python code/run_benchmark.py --libraries orru --queries-per-lib 1 \
+  --methods 'Legacy Enhanced-RWS,TT-TS' --replicates 1 \
+  --workers 1 --budget-fraction 0.02 --output-dir outputs/orru-demo
 ```
 
-See `code/README.md` for runner details (worker counts, library subsets,
-resumability with `--skip-existing`).
+Expect two trial records in `outputs/orru-demo/manifest.parquet` and scored product IDs in `outputs/orru-demo/search/orru/orru.parquet`. The walkthrough includes Python to calculate recovery from those IDs. Use a fresh output directory for a new run.
 
-## Layout
+## Run the paper's primary comparison
 
-| Path                | Purpose                                                     |
-|---------------------|-------------------------------------------------------------|
-| `manuscript.qmd`    | Single-file Quarto draft, one sentence per line             |
-| `references.bib`    | BibTeX bibliography                                         |
-| `_quarto.yml`       | Project config (formats, bibliography, citation style)      |
-| `figures/`          | Rendered figure PDFs — produced by `code/make_figures.py`   |
-| `code/`             | Reproducibility scripts (benchmark, posthoc, figures)       |
-| `data/reagents/`    | Small reagent .smi files (~6 MB, bundled in-repo)           |
-| `data/reactions.csv`| Reaction-SMARTS table                                       |
-| `data/scores/`      | Score parquets (~3.2 GB; fetched by `data/download_scores.py`) |
-| `data/download_scores.py` | Zenodo fetcher for `data/scores/`                     |
-| `outputs/`          | Benchmark + posthoc artifacts (gitignored)                  |
-| `reviews/`          | Collaborator feedback transcripts                           |
-| `CLAUDE.md`         | Context for Claude Code working in this repo                |
+The primary comparison covers 20 libraries, 109 queries per library, 20 replicates and four methods. Each search has a 20,000-evaluation budget. The method filter below selects the four methods reported in the paper. The runner also supports a fifth greedy control.
 
-## Companion code repository
+```bash
+python data/download_scores.py
+python -m pytest code/tests -q
+python code/run_benchmark.py --methods 'Legacy,Enhanced-RWS,TT-TS' --estimate
+python code/run_benchmark.py --methods 'Legacy,Enhanced-RWS,TT-TS' \
+  --workers 32 --budget-fraction 0.02 --output-dir outputs/rocs-2pct
+python code/run_posthoc.py --output-dir outputs/rocs-2pct
+```
 
-[`chem-tactics`](https://github.com/aakankschit/TACTICS) — the Python package
-this manuscript describes. The `code/` subdirectory here pins to
-`chem-tactics==1.1.0`, which is the version that produced the benchmark
-reported in the manuscript.
+The downloader verifies each file against the SHA-256 recorded for a pinned revision of [TACTICS-Benchmark](https://github.com/aakankschit/TACTICS-Benchmark). The upstream scores and reaction libraries come from [Zhao et al.](https://github.com/PatWalters/TS_2025). To inspect sizes and URLs before downloading, use `python data/download_scores.py --dry-run`.
 
-## Citation
+## Manuscript and code
 
-On manuscript acceptance, this repository will be deposited on Zenodo and
-issued a DOI. Cite both the paper and the Zenodo DOI when re-using the
-benchmark or analysis code.
+| Path | Contents |
+| --- | --- |
+| `manuscript.qmd`, `sections/`, `SI.qmd` | Quarto manuscript and supporting information |
+| `figures/` | Manuscript and supporting figures |
+| `code/` | Paper-specific runner, analysis and plotting scripts |
+| `data/` | Reagents, reactions, score manifest and downloader |
+| `walkthrough/` | Standalone interactive article |
+
+Preview the manuscript with `quarto preview manuscript.qmd`. Render the supporting information separately with `quarto render SI.qmd`. For applying the current search engine to a new library, see the [TACTICS package documentation](https://aakankschit.github.io/TACTICS/).
 
 ## License
 
-To be determined; expected MIT for code, CC-BY for prose.
+The license for this manuscript repository is pending.

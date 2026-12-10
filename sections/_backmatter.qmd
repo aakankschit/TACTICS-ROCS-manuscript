@@ -1,11 +1,24 @@
-# Data and code availability
+# Author contributions
 
-The TACTICS Python package is available on PyPI as [`chem-TACTICS`](https://pypi.org/project/chem-tactics/), and its source can be found at <https://github.com/aakankschit/TACTICS>.
-The repository that holds all of the code and data needed to replicate the results of this study can be found at <https://github.com/aakankschit/TACTICS-ROCS-manuscript>.
-The repository also holds the derived benchmark outputs from which every figure and table in this work is regenerated, together with the manuscript source in Quarto.
-The 20 ROCS libraries and the exhaustive-search scores that define the ground truth were adopted unchanged from Zhao et al., who release them with their publication [@zhao2025].
-Because the benchmark reuses those precomputed scores, every result reported here can be reproduced from that data with the scripts provided; generating scores for a new library instead requires ROCS and OMEGA, which are licensed from OpenEye Scientific Software.
-The Supporting Information is provided as a separate document.
+A.N.: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review & editing.
+R.L.v.d.B.: Methodology, Validation, Writing -- review & editing.
+D.J.M.v.P.: Methodology, Validation, Writing -- review & editing.
+G.J.P.v.W.: Conceptualization, Supervision, Funding acquisition, Writing -- review & editing.
+W.J.: Conceptualization, Methodology, Supervision, Funding acquisition, Writing -- review & editing.
+D.L.M.: Conceptualization, Methodology, Resources, Supervision, Project administration, Funding acquisition, Writing -- review & editing.
+
+# Conflicts of interest
+
+The authors declare no conflict of interest.
+
+# Data availability
+
+The TACTICS Python package is available on PyPI as [`chem-tactics`](https://pypi.org/project/chem-tactics/) under the MIT License, and its source code is hosted at <https://github.com/aakankschit/TACTICS> (the benchmarks in this study use `chem-tactics==1.1.0`).
+All code, scripts, and derived benchmark outputs needed to reproduce the analyses, figures, and tables in this study, together with the Quarto manuscript source, are openly available at <https://github.com/aakankschit/TACTICS-ROCS-manuscript>.
+The 20 ROCS combinatorial libraries (reaction SMARTS, reagent sets, and precomputed exhaustive-search ROCS score tables across 109 queries) were originally published and released under the MIT License by Zhao et al. [@zhao2025] at <https://github.com/PatWalters/TS_2025>, building on the Thompson sampling implementation of Klarich et al. [@klarich2024] (<https://github.com/PatWalters/TS>).
+For reproducible automated retrieval with SHA-256 verification, these unchanged ROCS benchmark inputs and score tables are mirrored with upstream attribution in the public `TACTICS-Benchmark` repository at <https://github.com/aakankschit/TACTICS-Benchmark> (commit `40831e1`).
+Because this benchmark replays those precomputed ground-truth scores, all results reported here can be reproduced with open-source software alone; generating ROCS scores for new libraries or query structures instead requires ROCS and OMEGA, which are commercially licensed from OpenEye, Cadence Molecular Sciences.
+Additional supporting analyses and tables are provided in the Electronic Supplementary Information (ESI).
 
 # Acknowledgements
 

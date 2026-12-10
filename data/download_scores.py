@@ -1,215 +1,80 @@
 #!/usr/bin/env python
-"""Fetch score parquets for the TACTICS Paper 1 (ROCS) benchmark.
-
-Score parquets total ~2.6 GB across the 20 ROCS libraries (smallest ~98 MB,
-largest ~139 MB) and are deposited on Zenodo as a separate artifact from this
-code repository. This script downloads them into ../data/scores/.
-
-  After Zenodo deposit:
-    python data/download_scores.py
-
-  From a local mirror (useful for development or air-gapped clusters):
-    python data/download_scores.py --source file:///path/to/local/scores
-
-  Download only specific libraries:
-    python data/download_scores.py --only rxn206,betti
-
-Configuration
--------------
-The Zenodo DOI is hard-coded below as `ZENODO_DOI`. If you forked this repo
-or have an updated deposit, override it via:
-
-    python data/download_scores.py --doi 10.5281/zenodo.XXXXXXX
-
-The first thing this script does is check whether the file is already
-present and has the expected SHA-256; existing-and-correct files are
-skipped (re-running is safe).
-"""
+"""Download the paper's ROCS score tables and verify their Git LFS SHA-256 hashes."""
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
-from urllib.parse import urljoin
 from urllib.request import urlopen
-
-# -----------------------------------------------------------------------------
-# Configuration
-# -----------------------------------------------------------------------------
-# TODO: replace with the actual Zenodo DOI on manuscript acceptance.
-ZENODO_DOI = "10.5281/zenodo.PLACEHOLDER"
-
-# Files to download — the 20 ROCS libraries. Mirrors config.LIBRARIES.
-# SHA-256 sums are filled in by the deposit process — leave None for now to
-# skip integrity checking.
-EXPECTED_FILES: dict[str, dict] = {
-    # lib_id: {"size_mb": int, "sha256": str | None}
-    "amide-suzuki":               {"size_mb": 117, "sha256": None},
-    "betti":                      {"size_mb": 129, "sha256": None},
-    "dobener":                    {"size_mb": 118, "sha256": None},
-    "groebke-blackburn-bienayme": {"size_mb": 133, "sha256": None},
-    "mannich":                    {"size_mb": 129, "sha256": None},
-    "niementowski":               {"size_mb": 131, "sha256": None},
-    "orru":                       {"size_mb": 98,  "sha256": None},
-    "passerini":                  {"size_mb": 121, "sha256": None},
-    "petasis":                    {"size_mb": 112, "sha256": None},
-    "poparov":                    {"size_mb": 113, "sha256": None},
-    "rxn101":                     {"size_mb": 135, "sha256": None},
-    "rxn102a":                    {"size_mb": 138, "sha256": None},
-    "rxn108b":                    {"size_mb": 139, "sha256": None},
-    "rxn111b":                    {"size_mb": 139, "sha256": None},
-    "rxn114b":                    {"size_mb": 135, "sha256": None},
-    "rxn203":                     {"size_mb": 135, "sha256": None},
-    "rxn205":                     {"size_mb": 135, "sha256": None},
-    "rxn206":                     {"size_mb": 136, "sha256": None},
-    "rxn207":                     {"size_mb": 133, "sha256": None},
-    "rxn208":                     {"size_mb": 137, "sha256": None},
-}
-
-
-# -----------------------------------------------------------------------------
-# Helpers
-# -----------------------------------------------------------------------------
 
 DATA_DIR = Path(__file__).resolve().parent
 SCORES_DIR = DATA_DIR / "scores"
+DATA_REVISION = "40831e116ad9f23aea55df90f92c4cd84b0ce00f"
+PUBLIC_BASE = f"https://media.githubusercontent.com/media/aakankschit/TACTICS-Benchmark/{DATA_REVISION}/libraries"
 
 
-def zenodo_base(doi: str) -> str:
-    """Build the Zenodo files-download URL from a DOI like 10.5281/zenodo.X."""
-    record_id = doi.rsplit(".", 1)[-1]
-    return f"https://zenodo.org/records/{record_id}/files/"
+def matches(path, entry):
+    if not path.is_file() or path.stat().st_size != entry["size_bytes"]:
+        return False
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest() == entry["sha256"]
 
 
-def sha256_of(path: Path, chunk: int = 1 << 20) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        while True:
-            data = f.read(chunk)
-            if not data:
-                break
-            h.update(data)
-    return h.hexdigest()
+def fetch(url, path, entry):
+    if matches(path, entry):
+        print(f"Verified {path.name}")
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        staged = Path(tmp.name)
+    try:
+        with urlopen(url, timeout=120) as response, staged.open("wb") as output:
+            shutil.copyfileobj(response, output, length=1024 * 1024)
+        if not matches(staged, entry):
+            raise ValueError("size or SHA-256 differs from the paper dataset")
+        staged.replace(path)
+        print(f"Downloaded and verified {path.name}")
+    finally:
+        staged.unlink(missing_ok=True)
 
-
-def download(url: str, out_path: Path) -> None:
-    """Stream `url` to `out_path` with a simple progress indicator."""
-    print(f"  downloading {url}")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = out_path.with_suffix(out_path.suffix + ".part")
-    with urlopen(url) as resp, open(tmp_path, "wb") as f:
-        total_bytes = int(resp.headers.get("Content-Length", 0))
-        downloaded = 0
-        last_pct = -1
-        while True:
-            chunk = resp.read(1 << 20)
-            if not chunk:
-                break
-            f.write(chunk)
-            downloaded += len(chunk)
-            if total_bytes > 0:
-                pct = int(100 * downloaded / total_bytes)
-                if pct != last_pct:
-                    print(f"    {pct}%", end="\r", flush=True)
-                    last_pct = pct
-    tmp_path.rename(out_path)
-    if total_bytes > 0:
-        print()  # final newline after progress
-
-
-# -----------------------------------------------------------------------------
-# Main
-# -----------------------------------------------------------------------------
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument(
-        "--source", type=str, default=None,
-        help="Override base URL. file:///path/to/scores/ for local copies; "
-             "if unset, derives from --doi.",
-    )
-    parser.add_argument(
-        "--doi", type=str, default=ZENODO_DOI,
-        help=f"Zenodo DOI (default {ZENODO_DOI}).",
-    )
-    parser.add_argument(
-        "--only", type=str, default=None,
-        help="Comma-separated lib_ids to download (default: all 20 ROCS).",
-    )
-    parser.add_argument(
-        "--dry-run", action="store_true",
-        help="Print what would be downloaded, then exit.",
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    mirror = parser.add_mutually_exclusive_group()
+    mirror.add_argument("--source", help="Flat mirror URL, e.g. file:///path/to/scores/")
+    mirror.add_argument("--doi", help="Alternative Zenodo deposit DOI for the same files")
+    parser.add_argument("--only", help="Comma-separated library IDs (default: all 20)")
+    parser.add_argument("--dry-run", action="store_true", help="List files and URLs without downloading")
     args = parser.parse_args()
-
-    if args.source:
-        base_url = args.source if args.source.endswith("/") else args.source + "/"
-    else:
-        if "PLACEHOLDER" in args.doi:
-            print(f"ERROR: Zenodo DOI is a placeholder ({args.doi}).")
-            print("  Either update ZENODO_DOI in this script after the deposit is")
-            print("  created, or pass --source <URL> to use a local mirror.")
-            sys.exit(1)
-        base_url = zenodo_base(args.doi)
-
-    # Filter the file list.
-    files = dict(EXPECTED_FILES)
-    if args.only:
-        wanted = set(args.only.split(","))
-        files = {k: v for k, v in files.items() if k in wanted}
-
-    total_mb = sum(v["size_mb"] for v in files.values())
-    print("=" * 70)
-    print("TACTICS Paper 1 (ROCS) — score-data downloader")
-    print("=" * 70)
-    print(f"  Source:      {base_url}")
-    print(f"  Destination: {SCORES_DIR}")
-    print(f"  {len(files)} files, ~{total_mb:,} MB total")
-    print()
-
-    if args.dry_run:
-        for lib_id, meta in files.items():
-            print(f"  {lib_id:35s}  {meta['size_mb']:>5d} MB")
-        return
-
-    n_ok = n_skipped = n_failed = 0
-    for lib_id, meta in files.items():
-        url = urljoin(base_url, f"{lib_id}.parquet")
-        out_path = SCORES_DIR / f"{lib_id}.parquet"
-
-        # Skip if present and either size-matched or sha-matched.
-        if out_path.exists():
-            on_disk_mb = out_path.stat().st_size // (1024 ** 2)
-            if meta["sha256"] is not None and sha256_of(out_path) == meta["sha256"]:
-                print(f"  ✓ {lib_id} ({on_disk_mb} MB, sha256 matches)")
-                n_skipped += 1
-                continue
-            # No checksum available; trust if size is roughly right.
-            if meta["sha256"] is None and abs(on_disk_mb - meta["size_mb"]) <= 1:
-                print(f"  ✓ {lib_id} ({on_disk_mb} MB, size matches; no sha256)")
-                n_skipped += 1
-                continue
-
+    manifest = json.loads((DATA_DIR / "score_manifest.json").read_text())
+    names = [name.strip() for name in args.only.split(",")] if args.only else list(manifest)
+    unknown = set(names) - manifest.keys()
+    if unknown:
+        parser.error(f"unknown libraries: {sorted(unknown)}")
+    base = args.source
+    if args.doi:
+        record = args.doi.rsplit(".", 1)[-1]
+        if not record.isdigit():
+            parser.error("--doi requires a numeric Zenodo record ID")
+        base = f"https://zenodo.org/records/{record}/files"
+    failed = False
+    for name in names:
+        filename = f"{name}.parquet"
+        url = f"{base.rstrip('/')}/{filename}" if base else f"{PUBLIC_BASE}/{name}/scores/{filename}"
+        if args.dry_run:
+            print(f"{name}  {manifest[name]['size_bytes']:,} bytes  {url}")
+            continue
         try:
-            download(url, out_path)
-            n_ok += 1
-            if meta["sha256"] is not None:
-                got = sha256_of(out_path)
-                if got != meta["sha256"]:
-                    print(f"    WARNING: sha256 mismatch for {lib_id}")
-                    print(f"      expected: {meta['sha256']}")
-                    print(f"      got:      {got}")
-        except Exception as e:
-            print(f"  ✗ {lib_id}: {e}")
-            n_failed += 1
-
-    print(f"\n  Downloaded: {n_ok}  |  Skipped (already-present): {n_skipped}  |  Failed: {n_failed}")
-    if n_failed:
-        print("  Re-run this script to retry failed downloads.")
-        sys.exit(2)
+            fetch(url, SCORES_DIR / filename, manifest[name])
+        except (OSError, ValueError) as exc:
+            print(f"{filename}: {exc}", file=sys.stderr)
+            failed = True
+    return int(failed)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

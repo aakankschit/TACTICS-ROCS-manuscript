@@ -19,6 +19,7 @@ Run from the `code/` directory:
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -44,61 +45,16 @@ def test_library_ids_unique():
 
 
 def test_expected_library_count():
-    """The benchmark set is 28 libraries.
-
-    Update this when libraries are intentionally added/removed.
-    """
-    assert len(config.LIBRARIES) == 28
-
-
-def test_minimize_partition():
-    """Exactly 8 docking libraries, 20 ROCS libraries."""
-    minimize = [s for s in config.LIBRARIES if s.is_minimize]
-    maximize = [s for s in config.LIBRARIES if not s.is_minimize]
-    assert len(minimize) == 8, [s.lib_id for s in minimize]
-    assert len(maximize) == 20, [s.lib_id for s in maximize]
+    """The published panel contains twenty ROCS libraries."""
+    assert len(config.LIBRARIES) == 20
+    assert all(not spec.is_minimize for spec in config.LIBRARIES)
+    manifest = json.loads((CODE_DIR.parent / "data" / "score_manifest.json").read_text())
+    assert set(manifest) == {spec.lib_id for spec in config.LIBRARIES}
 
 
 def test_name_key_rule():
-    """The name_key rule yields the documented value for known edge cases."""
-    cases = {
-        # Hybrid libraries → folder_name (the base lib's name).
-        "adenine_hybrid":     "adenine",
-        "thrombin_hybrid":    "thrombin",
-        "amide_hybrid":       "amide",
-        "quinazoline_hybrid": "quinazoline",
-        # Hyphenated ROCS libraries → lib_id (preserves the hyphen).
-        "amide-suzuki":               "amide-suzuki",
-        "groebke-blackburn-bienayme": "groebke-blackburn-bienayme",
-        # Single-token libs → lib_id == folder_name == name_key (identity).
-        "rxn206":  "rxn206",
-        "adenine": "adenine",
-    }
-    for lib_id, expected in cases.items():
-        spec = config.get_library(lib_id)
-        assert spec.name_key == expected, (
-            f"{lib_id!r}: expected name_key={expected!r}, got {spec.name_key!r}"
-        )
-
-
-def test_hybrid_libraries_are_minimize():
-    """All `_hybrid` libraries are docking (minimize)."""
-    for spec in config.LIBRARIES:
-        if spec.lib_id.endswith("_hybrid"):
-            assert spec.is_minimize, (
-                f"{spec.lib_id!r} is _hybrid but not marked is_minimize"
-            )
-
-
-def test_hybrid_folder_points_at_base_library():
-    """Each _hybrid library's folder_name points at a non-hybrid LibrarySpec."""
-    base_ids = {s.lib_id for s in config.LIBRARIES if not s.lib_id.endswith("_hybrid")}
-    for spec in config.LIBRARIES:
-        if spec.lib_id.endswith("_hybrid"):
-            assert spec.folder_name in base_ids, (
-                f"{spec.lib_id!r}: folder_name {spec.folder_name!r} is not a "
-                f"declared base library"
-            )
+    for lib_id in ["amide-suzuki", "groebke-blackburn-bienayme", "rxn206"]:
+        assert config.get_library(lib_id).name_key == lib_id
 
 
 def test_method_count():
@@ -156,6 +112,8 @@ def reaction_smarts(data_dirs):
 def test_resolve_library(lib_id, data_dirs, reaction_smarts):
     """Every declared library resolves without errors (catches lib_id drift)."""
     scores_dir, reagents_dir, _ = data_dirs
+    if not (scores_dir / f"{lib_id}.parquet").exists():
+        pytest.skip(f"Optional score table for {lib_id} has not been downloaded")
     resolved = config.resolve_library(
         lib_id, scores_dir, reagents_dir, reaction_smarts,
     )
@@ -171,8 +129,5 @@ def test_discover_libraries_matches_declared(data_dirs):
     """If all data is present, discover_libraries returns every LibrarySpec."""
     scores_dir, reagents_dir, _ = data_dirs
     discovered = set(config.discover_libraries(scores_dir, reagents_dir))
-    declared = {s.lib_id for s in config.LIBRARIES}
-    missing_on_disk = declared - discovered
-    assert not missing_on_disk, (
-        f"Declared but missing data: {sorted(missing_on_disk)}"
-    )
+    staged = {s.lib_id for s in config.LIBRARIES if (scores_dir / f"{s.lib_id}.parquet").exists()}
+    assert discovered == staged

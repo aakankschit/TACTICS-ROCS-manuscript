@@ -1,0 +1,82 @@
+{
+  "amide-suzuki": {
+    "size_bytes": 121807084,
+    "sha256": "1aed9fe24f924ff4bb164b10fdbbc476d6628b1acba1df62165b403caa8aa8ec"
+  },
+  "betti": {
+    "size_bytes": 134705670,
+    "sha256": "4b1c86ee82c1df9096c0e99c2b6bf899eaa79f0486fc3a65d033cfa504b6a781"
+  },
+  "dobener": {
+    "size_bytes": 123036303,
+    "sha256": "61530b941484ed9a503b81f3ab15df990e4e14228824e4e68f7d25fc5f45e0c8"
+  },
+  "groebke-blackburn-bienayme": {
+    "size_bytes": 138837079,
+    "sha256": "fa51986a4eb682afc17a667e426563f8aad39ac41f9a2a944a974fd4cb7c2865"
+  },
+  "mannich": {
+    "size_bytes": 134830513,
+    "sha256": "3bacaffaf005421bd3015c78489e08e4ef74f5aac95b64dc5e1a71ff50b57926"
+  },
+  "niementowski": {
+    "size_bytes": 136332095,
+    "sha256": "e2b5be4fc97bd2c0dee24b77f1733c493a3c7589f761f9f2e7d14a938e26be53"
+  },
+  "orru": {
+    "size_bytes": 102442039,
+    "sha256": "55ce7c73716dd8e68814e7ef1f7b198ef2f0c9fa782e3f3fcaef06c9e9da72e1"
+  },
+  "passerini": {
+    "size_bytes": 125850066,
+    "sha256": "0b5cc2a813fd25ccce2064797a970ff3a2e0ab23b6f686078daa073d29704388"
+  },
+  "petasis": {
+    "size_bytes": 117355762,
+    "sha256": "103098bad339b53da5396002f52bbaeecfcd9d0a840e3088ccdf5d339a368ec5"
+  },
+  "poparov": {
+    "size_bytes": 117716768,
+    "sha256": "0cbfcaa6b3a6ee8371985cedcee01807cf3d14d272392a9e13e266df5a2ad923"
+  },
+  "rxn101": {
+    "size_bytes": 140648061,
+    "sha256": "f7e6a4e7da381f20805829657e6882f930ac220209e14fee1520958d764e0c5a"
+  },
+  "rxn102a": {
+    "size_bytes": 143693712,
+    "sha256": "167d01cbd2ae0779474ab7c6a637d2a8654a574159304daa28e14b7e3f8f37b6"
+  },
+  "rxn108b": {
+    "size_bytes": 145682133,
+    "sha256": "9bda03d3bf8f7496d8c14c99b13195e6d7fdb89144ef0084f66ca35646a76a79"
+  },
+  "rxn111b": {
+    "size_bytes": 144808515,
+    "sha256": "9b021f7eacb0b9e62d4c383b46a7cf81fcc0680ebdffbe189731bc9dc918370f"
+  },
+  "rxn114b": {
+    "size_bytes": 140664283,
+    "sha256": "d3b9552772b90f6b8158f3da55685317eae1f20a111f339a87e1b0df7752b104"
+  },
+  "rxn203": {
+    "size_bytes": 141038583,
+    "sha256": "0185a45790968d69e977e38cebc42edb6109cfc8ef1de47f5e7c9edf419e765c"
+  },
+  "rxn205": {
+    "size_bytes": 140581742,
+    "sha256": "3fe09c6d3fe2b888430e9fb618210ce08d8a0ae6e27a37178b68f41273b89a46"
+  },
+  "rxn206": {
+    "size_bytes": 141849683,
+    "sha256": "52933ff86b3424b48a74027b0c06e5f90e2a6af80dbaa150d7443854b3eba4de"
+  },
+  "rxn207": {
+    "size_bytes": 138653350,
+    "sha256": "3099ad49af689889fb14bf33156357f15a01c4897625fa3b0cfc59b5d168d275"
+  },
+  "rxn208": {
+    "size_bytes": 143532391,
+    "sha256": "c18e8dcbade74e170efc714e04a4a5c7ebcf2b25374d452f25c17241b4fd80d7"
+  }
+}

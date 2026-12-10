@@ -156,4 +156,4 @@ The panel is therefore limited to libraries of this size, and it covers only the
 Testing on larger libraries and on other library structures would strengthen these results.
 
 TACTICS is a technique for prioritizing which compounds to score, and its aim is to spend a fixed evaluation budget where it recovers the most top compounds, which is the budget that matters when each prioritizing which compounds to test with experimental assays.
-This is the operative constraint for ultra-large make-on-demand libraries, whose $10^{9}$--$10^{13}$ enumerable products dwarf any synthesizable subset [@warr2022; @grygorenko2020]; reaching the same recovery in fewer evaluations directly lowers the downstream synthesis-and-assay cost [@ash2025; @graff2021].
+This is the operative constraint for ultra-large make-on-demand libraries, whose $10^{9}$--$10^{13}$ enumerable products vastly outnumber any synthesizable subset [@warr2022; @grygorenko2020]; reaching the same recovery in fewer evaluations directly lowers the downstream synthesis-and-assay cost [@ash2025; @graff2021].

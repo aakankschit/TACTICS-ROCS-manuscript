@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which building block would you try next? · TACTICS</title>
+<style>
+  :root { color-scheme: light; --ink:#173532; --teal:#006b64; --line:#c7d7d0 }
+  * { box-sizing:border-box }
+  body { margin:0; background:#faf9f4; color:var(--ink); font:17px/1.6 system-ui,sans-serif }
+  main { margin:auto; max-width:850px; padding:clamp(20px,5vw,58px) clamp(16px,5vw,48px) }
+  h1,h2 { font-family:Georgia,serif; font-weight:500; line-height:1.12; text-wrap:balance }
+  h1 { font-size:clamp(2.5rem,6vw,4rem); margin:12px 0 18px } h2 { margin:36px 0 12px }
+  a { color:var(--teal) } .controls { display:flex; gap:12px; flex-wrap:wrap }
+  label { display:grid; gap:3px; font-size:.9rem; font-weight:650 }
+  select { padding:7px; font:inherit; border:1px solid #70938a; background:white; color:var(--ink) }
+  .panel { padding:clamp(14px,4vw,26px); border:1px solid var(--line); background:white }
+  table { border-collapse:collapse; width:100%; margin-top:16px; font-size:.94rem }
+  th,td { text-align:left; padding:8px 3px; border-bottom:1px solid var(--line) }
+  th:last-child,td:last-child { text-align:right; font-variant-numeric:tabular-nums }
+  .track { background:#e9efec; height:9px; width:100%; min-width:38px }
+  .fill { background:var(--teal); height:100% } .legacy { background:#727b78 }
+  .note { font-size:.9rem } pre { overflow:auto; padding:14px; background:#eaf0eb; font-size:.85rem }
+  summary { cursor:pointer; color:var(--teal); font-weight:650 } footer { border-top:1px solid var(--line); margin-top:2rem }
+</style>
+<main>
+<h1>Which building block would you try next?</h1>
+<p>Imagine a reaction with 1,000 building blocks on each side. You can make a million different products, but you have the budget to score just 20,000. How many of the 250 closest matches to your query can you find?</p>
+<p>Thompson sampling learns about a building block each time a product containing it is scored. Suppose the scores already distinguish the best reagents on the first side of the reaction, while several on the second side still look equally promising. A fixed rotation spends turns exploring both sides. TACTICS uses the evidence to concentrate exploration on the side where those extra evaluations can still change the ranking.</p>
+<h2>Try the comparison</h2>
+<p>Start with rxn108b, then try the Doebner reaction. The evaluation budget stays at 2%. Change the recovery window to see how often each method finds members of the true top 100 or 250, as ranked by exhaustive ROCS scoring.</p>
+<div class="panel">
+<div class="controls">
+<label>Reaction library<select id="library"></select></label>
+<label>Recovery window<select id="window"><option value="250">Top 250</option><option value="100">Top 100</option></select></label>
+</div>
+<div aria-live="polite">
+<table><thead><tr><th scope="col">Method</th><th scope="col">Recovery</th><th scope="col">Mean</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="difference"></p>
+</div>
+<p class="note">Each value averages 109 queries and 20 replicates. Bars run from 0 to 100%. Differences between displayed means use the rounded table values.</p>
+</div>
+<h2>What changes between methods?</h2>
+<p>Klarich and colleagues introduced reagent-level Thompson sampling for this screening problem. Zhao and colleagues added roulette wheel selection (RWS), rotating exploration across components. TACTICS RWS uses the separation between reagent score estimates, relative to their uncertainty, to decide where and how strongly to explore. TACTICS Top-Two Thompson Sampling (TT-TS) draws two candidate winners. When the draws disagree, the challenger can be tried in the next product.</p>
+<h2>Run a search on a single query</h2>
+<p>The table shows the archived benchmark. To run a fresh example, start at the root of the manuscript checkout with Python 3.11 or the supplied Conda environment. Orru needs one score file (about 98 MiB). The runner looks up precomputed ROCS scores, so this example can run without an OpenEye license.</p>
+<pre><code>conda env create -f code/environment.yml
+conda activate tactics-paper1
+python data/download_scores.py --only orru
+python code/run_benchmark.py --libraries orru --queries-per-lib 1 \
+  --methods 'Legacy Enhanced-RWS,TT-TS' --replicates 1 \
+  --workers 1 --budget-fraction 0.02 --output-dir outputs/orru-demo</code></pre>
+<p>Use a fresh output directory for each example. The two trials share a 20,000-evaluation budget. Individual runs vary. To calculate recovery for each trial, compare its top-scoring product IDs with the exhaustive ranking for the same query.</p>
+<details><summary>Show the Python calculation</summary>
+<pre><code>import polars as pl
+
+scores = pl.read_parquet("data/scores/orru.parquet", columns=["Name", "query_001"])
+reference = set(scores.sort("query_001", descending=True).head(250)["Name"])
+search = pl.read_parquet("outputs/orru-demo/search/orru/orru.parquet")
+for (method,), trial in search.group_by("method"):
+    ranked = trial.filter(pl.col("score").is_not_nan()).sort("score", descending=True)
+    hits = len(reference.intersection(ranked.head(250)["Name"]))
+    print(f"{method}: {hits}/250 ({hits / 250:.1%})")</code></pre>
+</details>
+<footer><p class="note">Data from the TACTICS ROCS benchmark, 2% budget, per-library recovery analysis accompanying SI Table S1. <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013350/v1">TACTICS preprint</a> · <a href="https://doi.org/10.1021/acs.jcim.3c01790">Klarich et al.</a> · <a href="https://github.com/PatWalters/TS_2025">Zhao et al. benchmark</a> · <a href="https://github.com/aakankschit/TACTICS">TACTICS package</a></p></footer>
+</main>
+<script id="data" type="application/json">
+[
+{"id": "rxn101", "label": "rxn101", "components": 2, "100": [79.7, 79.8, 85.7, 86.4], "250": [76.9, 74.2, 82.1, 83.0]},
+{"id": "rxn102a", "label": "rxn102a", "components": 2, "100": [84.1, 85.1, 88.9, 89.4], "250": [81.0, 80.1, 85.6, 86.3]},
+{"id": "rxn108b", "label": "rxn108b", "components": 2, "100": [76.2, 76.4, 83.3, 83.6], "250": [72.6, 71.0, 79.8, 80.3]},
+{"id": "rxn111b", "label": "rxn111b", "components": 2, "100": [85.7, 86.4, 89.6, 89.7], "250": [83.5, 82.5, 87.6, 88.0]},
+{"id": "rxn114b", "label": "rxn114b", "components": 2, "100": [74.8, 74.2, 78.6, 79.0], "250": [71.0, 68.7, 74.5, 75.2]},
+{"id": "rxn203", "label": "rxn203", "components": 2, "100": [77.5, 76.2, 80.5, 81.4], "250": [73.6, 70.2, 76.1, 77.2]},
+{"id": "rxn205", "label": "rxn205", "components": 2, "100": [83.2, 84.1, 87.5, 88.2], "250": [81.2, 80.3, 85.5, 86.4]},
+{"id": "rxn206", "label": "rxn206", "components": 2, "100": [80.3, 78.8, 85.5, 86.2], "250": [76.1, 72.1, 81.1, 82.3]},
+{"id": "rxn207", "label": "rxn207", "components": 2, "100": [82.7, 79.4, 85.1, 85.8], "250": [79.2, 73.8, 81.4, 82.4]},
+{"id": "rxn208", "label": "rxn208", "components": 2, "100": [84.1, 85.3, 88.7, 89.2], "250": [81.8, 81.4, 86.4, 87.0]},
+{"id": "amide-suzuki", "label": "amide-suzuki", "components": 3, "100": [79.3, 84.0, 84.6, 86.3], "250": [77.5, 81.8, 82.9, 84.6]},
+{"id": "betti", "label": "betti", "components": 3, "100": [85.1, 87.9, 90.6, 90.3], "250": [83.7, 84.9, 88.7, 88.4]},
+{"id": "dobener", "label": "Doebner", "components": 3, "100": [86.1, 88.4, 88.2, 88.6], "250": [86.4, 87.5, 87.7, 88.2]},
+{"id": "groebke-blackburn-bienayme", "label": "groebke-blackburn-bienayme", "components": 3, "100": [88.1, 90.6, 91.5, 92.1], "250": [88.0, 90.0, 91.3, 91.8]},
+{"id": "mannich", "label": "mannich", "components": 3, "100": [72.8, 77.4, 80.7, 81.5], "250": [70.5, 73.4, 77.5, 78.5]},
+{"id": "niementowski", "label": "niementowski", "components": 3, "100": [82.6, 84.3, 85.5, 86.1], "250": [82.4, 82.9, 85.0, 85.5]},
+{"id": "orru", "label": "Orru", "components": 3, "100": [84.6, 86.6, 86.5, 86.2], "250": [83.5, 84.4, 84.9, 85.3]},
+{"id": "passerini", "label": "passerini", "components": 3, "100": [85.7, 87.3, 88.8, 89.6], "250": [84.0, 84.9, 87.1, 88.2]},
+{"id": "petasis", "label": "petasis", "components": 3, "100": [77.9, 83.8, 83.7, 84.7], "250": [75.3, 79.8, 80.7, 82.2]},
+{"id": "poparov", "label": "Povarov", "components": 3, "100": [72.9, 81.8, 84.3, 84.5], "250": [70.4, 77.9, 81.3, 81.8]}
+]
+</script>
+<script>
+const libraries = JSON.parse(document.querySelector("#data").textContent);
+const picker = document.querySelector("#library");
+const windowPicker = document.querySelector("#window");
+const methods = ["Legacy Greedy", "Legacy RWS", "TACTICS RWS", "TACTICS TT-TS"];
+for (const lib of libraries) {
+  picker.add(new Option(lib.label + " (" + lib.components + " components)", lib.id));
+}
+picker.value = "rxn108b";
+function update() {
+  const lib = libraries.find(item => item.id === picker.value);
+  const values = lib[windowPicker.value];
+  const rows = document.querySelector("#rows");
+  rows.replaceChildren();
+  values.forEach((value, i) => {
+    const row = rows.insertRow();
+    row.insertCell().textContent = methods[i];
+    const track = document.createElement("div");
+    track.className = "track";
+    track.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("div");
+    bar.className = i < 2 ? "fill legacy" : "fill";
+    bar.style.width = value + "%";
+    track.append(bar);
+    row.insertCell().append(track);
+    row.insertCell().textContent = value.toFixed(1) + "%";
+  });
+  const gap = values[3] - values[1];
+  const direction = Math.abs(gap) < 0.05 ? "level with" : gap > 0 ? "above" : "below";
+  const amount = direction === "level with" ? "" : Math.abs(gap).toFixed(1) + " percentage points ";
+  document.querySelector("#difference").textContent =
+    "On this library, TT-TS is " + amount + direction + " Legacy RWS for top-" + windowPicker.value + " recovery.";
+}
+picker.addEventListener("change", update);
+windowPicker.addEventListener("change", update);
+update();
+</script>
+</html>
